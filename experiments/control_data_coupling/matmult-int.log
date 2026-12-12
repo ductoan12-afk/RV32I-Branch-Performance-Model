@@ -1,0 +1,50 @@
+Benchmark: matmult-int
+ROI instructions: 1286800
+Base architecture: ArchitectureConfig(name='C2', branch_stage='ID', id_forwarding=('EX', 'WB'), branch_penalty=2, jump_penalty=3, ex_forwarding=('MEM', 'WB'), rf_wb_bypass=True, common_load_use_guard=True, startup_overhead=None)
+
+===========================================================================
+RF_WB_BYPASS = True
+===========================================================================
+ Penalty      TotalS     BranchS    NonBranchS     StopS
+       1      197160      190760          6400         0
+       2      197160      190760          6400         0
+       3      197160      190760          6400         0
+
+Delta total stalls:
+P1 - P2: 0
+P2 - P3: 0
+
+Instructions with changed stalls:
+P1 vs P2: 0
+P2 vs P3: 0
+
+First differing instructions:
+None
+
+===========================================================================
+RF_WB_BYPASS = False
+===========================================================================
+ Penalty      TotalS     BranchS    NonBranchS     StopS
+       1      210677      190760         19917         0
+       2      204243      190760         13483         0
+       3      204243      190760         13483         0
+
+Delta total stalls:
+P1 - P2: 6434
+P2 - P3: 0
+
+Instructions with changed stalls:
+P1 vs P2: 6434
+P2 vs P3: 0
+
+First differing instructions:
+718478 0x80000540 LB 1 0 0
+718484 0x80000540 LB 1 0 0
+718490 0x80000540 LB 1 0 0
+718496 0x80000540 LB 1 0 0
+718502 0x80000540 LB 1 0 0
+718508 0x80000540 LB 1 0 0
+718514 0x80000540 LB 1 0 0
+718520 0x80000540 LB 1 0 0
+718526 0x80000540 LB 1 0 0
+718532 0x80000540 LB 1 0 0

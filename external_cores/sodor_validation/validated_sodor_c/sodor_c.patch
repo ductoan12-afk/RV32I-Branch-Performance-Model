@@ -1,0 +1,143 @@
+diff --git a/src/main/scala/sodor/rv32_5stage/cpath.scala b/src/main/scala/sodor/rv32_5stage/cpath.scala
+index f4f6887..806381f 100644
+--- a/src/main/scala/sodor/rv32_5stage/cpath.scala
++++ b/src/main/scala/sodor/rv32_5stage/cpath.scala
+@@ -24,6 +24,7 @@ class CtlToDatIo extends Bundle()
+    val dec_stall  = Output(Bool())    // stall IF/DEC stages (due to hazards)
+    val full_stall = Output(Bool())    // stall entire pipeline (due to D$ misses)
+    val exe_pc_sel = Output(UInt(2.W))
++   val dec_br_redirect = Output(Bool())
+    val br_type    = Output(UInt(4.W))
+    val if_kill    = Output(Bool())
+    val dec_kill   = Output(Bool())
+@@ -250,11 +251,53 @@ class CtlPath(implicit val conf: SodorCoreParams) extends Module
+    full_stall := !((dmem_val && io.dmem.resp.valid) || !dmem_val)
+ 
+ 
++
++   // SODOR_C: early conditional branch resolution.
++
++   val dec_cond_branch =
++      (cs_br_type === BR_EQ)  ||
++      (cs_br_type === BR_NE)  ||
++      (cs_br_type === BR_LT)  ||
++      (cs_br_type === BR_GE)  ||
++      (cs_br_type === BR_LTU) ||
++      (cs_br_type === BR_GEU)
++
++   val dec_br_taken = MuxLookup(
++      cs_br_type, false.B
++   )(Seq(
++      BR_EQ  -> io.dat.dec_br_eq,
++      BR_NE  -> !io.dat.dec_br_eq,
++      BR_LT  -> io.dat.dec_br_lt,
++      BR_GE  -> !io.dat.dec_br_lt,
++      BR_LTU -> io.dat.dec_br_ltu,
++      BR_GEU -> !io.dat.dec_br_ltu
++   ))
++
++   // Preserve the original EX exception path for
++   // misaligned branch targets.
++
++   val dec_br_early =
++      dec_cond_branch && io.dat.dec_br_aligned
++
++   val dec_br_redirect =
++      io.dat.dec_valid &&
++      cs_val_inst &&
++      dec_br_early &&
++      dec_br_taken &&
++      !stall &&
++      !full_stall &&
++      (ctrl_exe_pc_sel === PC_4) &&
++      !io.ctl.pipeline_kill
++
++   io.ctl.dec_br_redirect := dec_br_redirect
++
+    io.ctl.dec_stall  := stall // stall if, dec stage (pipeline hazard)
+    io.ctl.full_stall := full_stall // stall entire pipeline (cache miss)
+    io.ctl.exe_pc_sel := ctrl_exe_pc_sel
+-   io.ctl.br_type    := cs_br_type
+-   io.ctl.if_kill    := ifkill
++   io.ctl.br_type    :=
++      Mux(dec_br_early, BR_N, cs_br_type)
++   io.ctl.if_kill    :=
++      ifkill || dec_br_redirect
+    io.ctl.dec_kill   := deckill
+    io.ctl.op1_sel    := cs_op1_sel
+    io.ctl.op2_sel    := cs_op2_sel
+diff --git a/src/main/scala/sodor/rv32_5stage/dpath.scala b/src/main/scala/sodor/rv32_5stage/dpath.scala
+index 5168125..dbd3eca 100644
+--- a/src/main/scala/sodor/rv32_5stage/dpath.scala
++++ b/src/main/scala/sodor/rv32_5stage/dpath.scala
+@@ -23,6 +23,12 @@ class DatToCtlIo(implicit val conf: SodorCoreParams) extends Bundle()
+ {
+    val dec_inst    = Output(UInt(conf.xprlen.W))
+    val dec_valid   = Output(Bool())
++
++   // SODOR_C: ID-stage branch comparison.
++   val dec_br_eq      = Output(Bool())
++   val dec_br_lt      = Output(Bool())
++   val dec_br_ltu     = Output(Bool())
++   val dec_br_aligned = Output(Bool())
+    val exe_br_eq   = Output(Bool())
+    val exe_br_lt   = Output(Bool())
+    val exe_br_ltu  = Output(Bool())
+@@ -120,6 +126,7 @@ class DatPath(implicit val p: Parameters, val conf: SodorCoreParams) extends Mod
+    //**********************************
+    // Instruction Fetch Stage
+    val if_pc_next          = Wire(UInt(32.W))
++   val dec_br_target       = Wire(UInt(32.W))
+    val exe_brjmp_target    = Wire(UInt(32.W))
+    val exe_jump_reg_target = Wire(UInt(32.W))
+    val exception_target    = Wire(UInt(32.W))
+@@ -165,8 +172,18 @@ class DatPath(implicit val p: Parameters, val conf: SodorCoreParams) extends Mod
+                  Mux(io.ctl.exe_pc_sel === PC_JALR,   exe_jump_reg_target,
+                  /*Mux(io.ctl.exe_pc_sel === PC_EXC*/ exception_target)))
+ 
++   // SODOR_C: redirect from ID only when
++   // the original EX/exception path is inactive.
++
++   when (io.ctl.dec_br_redirect)
++   {
++      if_pc_next := dec_br_target
++   }
++
+    // for a fencei, refetch the if_pc (assuming no stall, no branch, and no exception)
+-   when (io.ctl.fencei && io.ctl.exe_pc_sel === PC_4 &&
++   when (io.ctl.fencei &&
++          !io.ctl.dec_br_redirect &&
++          io.ctl.exe_pc_sel === PC_4 &&
+          !io.ctl.dec_stall && !io.ctl.full_stall && !io.ctl.pipeline_kill)
+    {
+       if_pc_next := if_reg_pc
+@@ -245,6 +262,12 @@ class DatPath(implicit val p: Parameters, val conf: SodorCoreParams) extends Mod
+    val imm_utype_sext  = Cat(imm_utype, Fill(12,0.U))
+    val imm_ujtype_sext = Cat(Fill(11,imm_ujtype(19)), imm_ujtype, 0.U)
+ 
++   // SODOR_C: conditional branch target at ID.
++   dec_br_target := dec_reg_pc + imm_sbtype_sext
++
++   io.dat.dec_br_aligned :=
++      !dec_br_target(1, 0).orR
++
+    // Operand 2 Mux
+    val dec_alu_op2 = MuxCase(0.U, Array(
+                (io.ctl.op2_sel === OP2_RS2)    -> rf_rs2_data,
+@@ -501,6 +524,16 @@ class DatPath(implicit val p: Parameters, val conf: SodorCoreParams) extends Mod
+    // datapath to controlpath outputs
+    io.dat.dec_valid  := dec_reg_valid
+    io.dat.dec_inst   := dec_reg_inst
++
++   // Compare the original forwarded ID operands.
++   io.dat.dec_br_eq :=
++      dec_op1_data === dec_rs2_data
++
++   io.dat.dec_br_lt :=
++      dec_op1_data.asSInt < dec_rs2_data.asSInt
++
++   io.dat.dec_br_ltu :=
++      dec_op1_data < dec_rs2_data
+    io.dat.exe_br_eq  := (exe_reg_op1_data === exe_reg_rs2_data)
+    io.dat.exe_br_lt  := (exe_reg_op1_data.asSInt < exe_reg_rs2_data.asSInt)
+    io.dat.exe_br_ltu := (exe_reg_op1_data.asUInt < exe_reg_rs2_data.asUInt)

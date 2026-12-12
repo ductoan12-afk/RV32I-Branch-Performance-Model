@@ -1,0 +1,50 @@
+Benchmark: ud
+ROI instructions: 988177
+Base architecture: ArchitectureConfig(name='C2', branch_stage='ID', id_forwarding=('EX', 'WB'), branch_penalty=2, jump_penalty=3, ex_forwarding=('MEM', 'WB'), rf_wb_bypass=True, common_load_use_guard=True, startup_overhead=None)
+
+===========================================================================
+RF_WB_BYPASS = True
+===========================================================================
+ Penalty      TotalS     BranchS    NonBranchS     StopS
+       1       67968       66316          1652         0
+       2       67968       66316          1652         0
+       3       67968       66316          1652         0
+
+Delta total stalls:
+P1 - P2: 0
+P2 - P3: 0
+
+Instructions with changed stalls:
+P1 vs P2: 0
+P2 vs P3: 0
+
+First differing instructions:
+None
+
+===========================================================================
+RF_WB_BYPASS = False
+===========================================================================
+ Penalty      TotalS     BranchS    NonBranchS     StopS
+       1      112573       66316         46257         0
+       2      103369       66316         37053         0
+       3      103369       66316         37053         0
+
+Delta total stalls:
+P1 - P2: 9204
+P2 - P3: 0
+
+Instructions with changed stalls:
+P1 vs P2: 9204
+P2 vs P3: 0
+
+First differing instructions:
+6221 0x800006d0 SW 1 0 0
+6228 0x800006d0 SW 1 0 0
+6235 0x800006d0 SW 1 0 0
+6242 0x800006d0 SW 1 0 0
+6249 0x800006d0 SW 1 0 0
+6259 0x800006bc ADDI 1 0 0
+6266 0x800006d0 SW 1 0 0
+6427 0x800006d0 SW 1 0 0
+6434 0x800006d0 SW 1 0 0
+6441 0x800006d0 SW 1 0 0

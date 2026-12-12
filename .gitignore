@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.dcp
+*.jou
+.Xil/
+*.cache/
+*.runs/
+*.sim/
+obj_*/
+.env

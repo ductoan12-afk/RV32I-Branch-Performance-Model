@@ -1,0 +1,29 @@
+CPU  Stall BranchS StopS DeltaS Cycles CPI
+A    19068   10584     0      0 1381092 1.387541
+C    19068   10584     0      0 1302259 1.308340
+C1   95424   86940     0  76356 1378615 1.385053
+C2   114828  106344     0  95760 1398019 1.404547
+C3   218652  210168     0 199584 1501843 1.508856
+	Command being timed: "python3 model_m2.py /home/ductoan/Branch_Performance_Model/traces/spike/embench_1m/slre.csv --baseline-cycles 1381092"
+	User time (seconds): 41.23
+	System time (seconds): 0.37
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:41.62
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 546556
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 137288
+	Voluntary context switches: 1
+	Involuntary context switches: 145
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

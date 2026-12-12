@@ -1,0 +1,886 @@
+Copyright 1986-2019 Xilinx, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2019.2 (win64) Build 2708876 Wed Nov  6 21:40:23 MST 2019
+| Date         : Sat Dec 12 15:19:16 2026
+| Host         : Pluto running 64-bit major release  (build 9200)
+| Command      : report_timing -max_paths 10 -file C:/fpga_lab4_dt/reports/CPU_C1_138MHz/CPU_C1_top10_paths.rpt
+| Design       : rv32i_top_mmio_demo_vc707
+| Device       : 7vx485t-ffg1761
+| Speed File   : -2  PRODUCTION 1.12 2014-09-11
+----------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.025ns  (required time - arrival time)
+  Source:                 u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Destination:            u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[5]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Path Group:             clk_out1_clk_wiz_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.246ns  (clk_out1_clk_wiz_0 rise@7.246ns - clk_out1_clk_wiz_0 rise@0.000ns)
+  Data Path Delay:        6.864ns  (logic 2.533ns (36.903%)  route 4.331ns (63.097%))
+  Logic Levels:           12  (CARRY4=2 LUT3=1 LUT4=1 LUT5=3 LUT6=5)
+  Clock Path Skew:        -0.072ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.063ns = ( 6.183 - 7.246 ) 
+    Source Clock Delay      (SCD):    -1.638ns
+    Clock Pessimism Removal (CPR):    -0.646ns
+  Clock Uncertainty:      0.085ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.155ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    E19                                               0.000     0.000 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     0.000    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.954     0.954 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           1.081     2.035    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.309    -5.274 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.697    -3.577    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.093    -3.484 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.847    -1.638    u_cpu_demo/Data_MMIO_unit/Data_RAM/clk_out1
+    RAMB36_X1Y15         RAMB36E1                                     r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y15         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[1])
+                                                      1.800     0.162 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/DOBDO[1]
+                         net (fo=1, routed)           0.558     0.721    u_cpu_demo/Data_MMIO_unit/Data_RAM/rd_word_q[31]
+    SLICE_X16Y73         LUT5 (Prop_lut5_I3_O)        0.043     0.764 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5/O
+                         net (fo=3, routed)           0.354     1.118    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5_n_0
+    SLICE_X8Y73          LUT3 (Prop_lut3_I0_O)        0.043     1.161 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7/O
+                         net (fo=3, routed)           0.193     1.354    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7_n_0
+    SLICE_X11Y73         LUT6 (Prop_lut6_I2_O)        0.043     1.397 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3/O
+                         net (fo=16, routed)          0.387     1.784    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3_n_0
+    SLICE_X9Y75          LUT6 (Prop_lut6_I2_O)        0.043     1.827 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[18]_i_1/O
+                         net (fo=2, routed)           0.194     2.022    u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__1_i_6[10]
+    SLICE_X8Y76          LUT5 (Prop_lut5_I1_O)        0.043     2.065 r  u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__0_i_39/O
+                         net (fo=2, routed)           0.328     2.393    u_cpu_demo/Datapath/reg_id_if_pipeline/ResultM[18]
+    SLICE_X10Y76         LUT6 (Prop_lut6_I5_O)        0.043     2.436 r  u_cpu_demo/Datapath/reg_id_if_pipeline/EqualD_carry__0_i_12/O
+                         net (fo=4, routed)           0.364     2.800    u_cpu_demo/Datapath/reg_id_if_pipeline/Src2D[18]
+    SLICE_X13Y76         LUT4 (Prop_lut4_I0_O)        0.043     2.843 r  u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD_carry__1_i_3/O
+                         net (fo=2, routed)           0.419     3.262    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2_0[1]
+    SLICE_X15Y76         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.250     3.512 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1/CO[3]
+                         net (fo=1, routed)           0.000     3.512    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1_n_0
+    SLICE_X15Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053     3.565 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2/CO[3]
+                         net (fo=1, routed)           0.450     4.015    u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD
+    SLICE_X15Y78         LUT6 (Prop_lut6_I0_O)        0.043     4.058 r  u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2/O
+                         net (fo=3, routed)           0.196     4.254    u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2_n_0
+    SLICE_X12Y78         LUT5 (Prop_lut5_I1_O)        0.043     4.297 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_4/O
+                         net (fo=131, routed)         0.429     4.726    u_cpu_demo/Datapath/reg_id_if_pipeline/FlushD
+    SLICE_X11Y81         LUT6 (Prop_lut6_I1_O)        0.043     4.769 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1/O
+                         net (fo=94, routed)          0.457     5.226    u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1_n_0
+    SLICE_X15Y79         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[5]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      7.246     7.246 r  
+    E19                                               0.000     7.246 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     7.246    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.851     8.097 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.986     9.083    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -6.234     2.849 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.566     4.415    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.083     4.498 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.685     6.183    u_cpu_demo/Datapath/reg_id_if_pipeline/clk_out1
+    SLICE_X15Y79         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[5]/C
+                         clock pessimism             -0.646     5.537    
+                         clock uncertainty           -0.085     5.452    
+    SLICE_X15Y79         FDCE (Setup_fdce_C_CE)      -0.201     5.251    u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[5]
+  -------------------------------------------------------------------
+                         required time                          5.251    
+                         arrival time                          -5.226    
+  -------------------------------------------------------------------
+                         slack                                  0.025    
+
+Slack (MET) :             0.025ns  (required time - arrival time)
+  Source:                 u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Destination:            u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[6]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Path Group:             clk_out1_clk_wiz_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.246ns  (clk_out1_clk_wiz_0 rise@7.246ns - clk_out1_clk_wiz_0 rise@0.000ns)
+  Data Path Delay:        6.864ns  (logic 2.533ns (36.903%)  route 4.331ns (63.097%))
+  Logic Levels:           12  (CARRY4=2 LUT3=1 LUT4=1 LUT5=3 LUT6=5)
+  Clock Path Skew:        -0.072ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.063ns = ( 6.183 - 7.246 ) 
+    Source Clock Delay      (SCD):    -1.638ns
+    Clock Pessimism Removal (CPR):    -0.646ns
+  Clock Uncertainty:      0.085ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.155ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    E19                                               0.000     0.000 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     0.000    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.954     0.954 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           1.081     2.035    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.309    -5.274 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.697    -3.577    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.093    -3.484 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.847    -1.638    u_cpu_demo/Data_MMIO_unit/Data_RAM/clk_out1
+    RAMB36_X1Y15         RAMB36E1                                     r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y15         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[1])
+                                                      1.800     0.162 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/DOBDO[1]
+                         net (fo=1, routed)           0.558     0.721    u_cpu_demo/Data_MMIO_unit/Data_RAM/rd_word_q[31]
+    SLICE_X16Y73         LUT5 (Prop_lut5_I3_O)        0.043     0.764 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5/O
+                         net (fo=3, routed)           0.354     1.118    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5_n_0
+    SLICE_X8Y73          LUT3 (Prop_lut3_I0_O)        0.043     1.161 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7/O
+                         net (fo=3, routed)           0.193     1.354    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7_n_0
+    SLICE_X11Y73         LUT6 (Prop_lut6_I2_O)        0.043     1.397 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3/O
+                         net (fo=16, routed)          0.387     1.784    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3_n_0
+    SLICE_X9Y75          LUT6 (Prop_lut6_I2_O)        0.043     1.827 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[18]_i_1/O
+                         net (fo=2, routed)           0.194     2.022    u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__1_i_6[10]
+    SLICE_X8Y76          LUT5 (Prop_lut5_I1_O)        0.043     2.065 r  u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__0_i_39/O
+                         net (fo=2, routed)           0.328     2.393    u_cpu_demo/Datapath/reg_id_if_pipeline/ResultM[18]
+    SLICE_X10Y76         LUT6 (Prop_lut6_I5_O)        0.043     2.436 r  u_cpu_demo/Datapath/reg_id_if_pipeline/EqualD_carry__0_i_12/O
+                         net (fo=4, routed)           0.364     2.800    u_cpu_demo/Datapath/reg_id_if_pipeline/Src2D[18]
+    SLICE_X13Y76         LUT4 (Prop_lut4_I0_O)        0.043     2.843 r  u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD_carry__1_i_3/O
+                         net (fo=2, routed)           0.419     3.262    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2_0[1]
+    SLICE_X15Y76         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.250     3.512 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1/CO[3]
+                         net (fo=1, routed)           0.000     3.512    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1_n_0
+    SLICE_X15Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053     3.565 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2/CO[3]
+                         net (fo=1, routed)           0.450     4.015    u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD
+    SLICE_X15Y78         LUT6 (Prop_lut6_I0_O)        0.043     4.058 r  u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2/O
+                         net (fo=3, routed)           0.196     4.254    u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2_n_0
+    SLICE_X12Y78         LUT5 (Prop_lut5_I1_O)        0.043     4.297 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_4/O
+                         net (fo=131, routed)         0.429     4.726    u_cpu_demo/Datapath/reg_id_if_pipeline/FlushD
+    SLICE_X11Y81         LUT6 (Prop_lut6_I1_O)        0.043     4.769 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1/O
+                         net (fo=94, routed)          0.457     5.226    u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1_n_0
+    SLICE_X15Y79         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[6]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      7.246     7.246 r  
+    E19                                               0.000     7.246 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     7.246    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.851     8.097 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.986     9.083    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -6.234     2.849 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.566     4.415    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.083     4.498 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.685     6.183    u_cpu_demo/Datapath/reg_id_if_pipeline/clk_out1
+    SLICE_X15Y79         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[6]/C
+                         clock pessimism             -0.646     5.537    
+                         clock uncertainty           -0.085     5.452    
+    SLICE_X15Y79         FDCE (Setup_fdce_C_CE)      -0.201     5.251    u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[6]
+  -------------------------------------------------------------------
+                         required time                          5.251    
+                         arrival time                          -5.226    
+  -------------------------------------------------------------------
+                         slack                                  0.025    
+
+Slack (MET) :             0.025ns  (required time - arrival time)
+  Source:                 u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Destination:            u_cpu_demo/Datapath/reg_id_if_pipeline/PCPlus4D_reg[7]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Path Group:             clk_out1_clk_wiz_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.246ns  (clk_out1_clk_wiz_0 rise@7.246ns - clk_out1_clk_wiz_0 rise@0.000ns)
+  Data Path Delay:        6.864ns  (logic 2.533ns (36.903%)  route 4.331ns (63.097%))
+  Logic Levels:           12  (CARRY4=2 LUT3=1 LUT4=1 LUT5=3 LUT6=5)
+  Clock Path Skew:        -0.072ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.063ns = ( 6.183 - 7.246 ) 
+    Source Clock Delay      (SCD):    -1.638ns
+    Clock Pessimism Removal (CPR):    -0.646ns
+  Clock Uncertainty:      0.085ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.155ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    E19                                               0.000     0.000 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     0.000    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.954     0.954 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           1.081     2.035    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.309    -5.274 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.697    -3.577    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.093    -3.484 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.847    -1.638    u_cpu_demo/Data_MMIO_unit/Data_RAM/clk_out1
+    RAMB36_X1Y15         RAMB36E1                                     r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y15         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[1])
+                                                      1.800     0.162 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/DOBDO[1]
+                         net (fo=1, routed)           0.558     0.721    u_cpu_demo/Data_MMIO_unit/Data_RAM/rd_word_q[31]
+    SLICE_X16Y73         LUT5 (Prop_lut5_I3_O)        0.043     0.764 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5/O
+                         net (fo=3, routed)           0.354     1.118    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5_n_0
+    SLICE_X8Y73          LUT3 (Prop_lut3_I0_O)        0.043     1.161 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7/O
+                         net (fo=3, routed)           0.193     1.354    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7_n_0
+    SLICE_X11Y73         LUT6 (Prop_lut6_I2_O)        0.043     1.397 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3/O
+                         net (fo=16, routed)          0.387     1.784    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3_n_0
+    SLICE_X9Y75          LUT6 (Prop_lut6_I2_O)        0.043     1.827 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[18]_i_1/O
+                         net (fo=2, routed)           0.194     2.022    u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__1_i_6[10]
+    SLICE_X8Y76          LUT5 (Prop_lut5_I1_O)        0.043     2.065 r  u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__0_i_39/O
+                         net (fo=2, routed)           0.328     2.393    u_cpu_demo/Datapath/reg_id_if_pipeline/ResultM[18]
+    SLICE_X10Y76         LUT6 (Prop_lut6_I5_O)        0.043     2.436 r  u_cpu_demo/Datapath/reg_id_if_pipeline/EqualD_carry__0_i_12/O
+                         net (fo=4, routed)           0.364     2.800    u_cpu_demo/Datapath/reg_id_if_pipeline/Src2D[18]
+    SLICE_X13Y76         LUT4 (Prop_lut4_I0_O)        0.043     2.843 r  u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD_carry__1_i_3/O
+                         net (fo=2, routed)           0.419     3.262    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2_0[1]
+    SLICE_X15Y76         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.250     3.512 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1/CO[3]
+                         net (fo=1, routed)           0.000     3.512    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1_n_0
+    SLICE_X15Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053     3.565 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2/CO[3]
+                         net (fo=1, routed)           0.450     4.015    u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD
+    SLICE_X15Y78         LUT6 (Prop_lut6_I0_O)        0.043     4.058 r  u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2/O
+                         net (fo=3, routed)           0.196     4.254    u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2_n_0
+    SLICE_X12Y78         LUT5 (Prop_lut5_I1_O)        0.043     4.297 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_4/O
+                         net (fo=131, routed)         0.429     4.726    u_cpu_demo/Datapath/reg_id_if_pipeline/FlushD
+    SLICE_X11Y81         LUT6 (Prop_lut6_I1_O)        0.043     4.769 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1/O
+                         net (fo=94, routed)          0.457     5.226    u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1_n_0
+    SLICE_X15Y79         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/PCPlus4D_reg[7]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      7.246     7.246 r  
+    E19                                               0.000     7.246 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     7.246    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.851     8.097 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.986     9.083    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -6.234     2.849 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.566     4.415    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.083     4.498 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.685     6.183    u_cpu_demo/Datapath/reg_id_if_pipeline/clk_out1
+    SLICE_X15Y79         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/PCPlus4D_reg[7]/C
+                         clock pessimism             -0.646     5.537    
+                         clock uncertainty           -0.085     5.452    
+    SLICE_X15Y79         FDCE (Setup_fdce_C_CE)      -0.201     5.251    u_cpu_demo/Datapath/reg_id_if_pipeline/PCPlus4D_reg[7]
+  -------------------------------------------------------------------
+                         required time                          5.251    
+                         arrival time                          -5.226    
+  -------------------------------------------------------------------
+                         slack                                  0.025    
+
+Slack (MET) :             0.038ns  (required time - arrival time)
+  Source:                 u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Destination:            u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[21]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Path Group:             clk_out1_clk_wiz_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.246ns  (clk_out1_clk_wiz_0 rise@7.246ns - clk_out1_clk_wiz_0 rise@0.000ns)
+  Data Path Delay:        6.852ns  (logic 2.533ns (36.967%)  route 4.319ns (63.033%))
+  Logic Levels:           12  (CARRY4=2 LUT3=1 LUT4=1 LUT5=3 LUT6=5)
+  Clock Path Skew:        -0.071ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.062ns = ( 6.184 - 7.246 ) 
+    Source Clock Delay      (SCD):    -1.638ns
+    Clock Pessimism Removal (CPR):    -0.646ns
+  Clock Uncertainty:      0.085ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.155ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    E19                                               0.000     0.000 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     0.000    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.954     0.954 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           1.081     2.035    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.309    -5.274 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.697    -3.577    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.093    -3.484 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.847    -1.638    u_cpu_demo/Data_MMIO_unit/Data_RAM/clk_out1
+    RAMB36_X1Y15         RAMB36E1                                     r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y15         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[1])
+                                                      1.800     0.162 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/DOBDO[1]
+                         net (fo=1, routed)           0.558     0.721    u_cpu_demo/Data_MMIO_unit/Data_RAM/rd_word_q[31]
+    SLICE_X16Y73         LUT5 (Prop_lut5_I3_O)        0.043     0.764 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5/O
+                         net (fo=3, routed)           0.354     1.118    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5_n_0
+    SLICE_X8Y73          LUT3 (Prop_lut3_I0_O)        0.043     1.161 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7/O
+                         net (fo=3, routed)           0.193     1.354    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7_n_0
+    SLICE_X11Y73         LUT6 (Prop_lut6_I2_O)        0.043     1.397 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3/O
+                         net (fo=16, routed)          0.387     1.784    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3_n_0
+    SLICE_X9Y75          LUT6 (Prop_lut6_I2_O)        0.043     1.827 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[18]_i_1/O
+                         net (fo=2, routed)           0.194     2.022    u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__1_i_6[10]
+    SLICE_X8Y76          LUT5 (Prop_lut5_I1_O)        0.043     2.065 r  u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__0_i_39/O
+                         net (fo=2, routed)           0.328     2.393    u_cpu_demo/Datapath/reg_id_if_pipeline/ResultM[18]
+    SLICE_X10Y76         LUT6 (Prop_lut6_I5_O)        0.043     2.436 r  u_cpu_demo/Datapath/reg_id_if_pipeline/EqualD_carry__0_i_12/O
+                         net (fo=4, routed)           0.364     2.800    u_cpu_demo/Datapath/reg_id_if_pipeline/Src2D[18]
+    SLICE_X13Y76         LUT4 (Prop_lut4_I0_O)        0.043     2.843 r  u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD_carry__1_i_3/O
+                         net (fo=2, routed)           0.419     3.262    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2_0[1]
+    SLICE_X15Y76         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.250     3.512 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1/CO[3]
+                         net (fo=1, routed)           0.000     3.512    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1_n_0
+    SLICE_X15Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053     3.565 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2/CO[3]
+                         net (fo=1, routed)           0.450     4.015    u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD
+    SLICE_X15Y78         LUT6 (Prop_lut6_I0_O)        0.043     4.058 r  u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2/O
+                         net (fo=3, routed)           0.196     4.254    u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2_n_0
+    SLICE_X12Y78         LUT5 (Prop_lut5_I1_O)        0.043     4.297 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_4/O
+                         net (fo=131, routed)         0.429     4.726    u_cpu_demo/Datapath/reg_id_if_pipeline/FlushD
+    SLICE_X11Y81         LUT6 (Prop_lut6_I1_O)        0.043     4.769 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1/O
+                         net (fo=94, routed)          0.445     5.214    u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1_n_0
+    SLICE_X15Y80         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[21]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      7.246     7.246 r  
+    E19                                               0.000     7.246 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     7.246    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.851     8.097 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.986     9.083    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -6.234     2.849 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.566     4.415    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.083     4.498 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.686     6.184    u_cpu_demo/Datapath/reg_id_if_pipeline/clk_out1
+    SLICE_X15Y80         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[21]/C
+                         clock pessimism             -0.646     5.538    
+                         clock uncertainty           -0.085     5.453    
+    SLICE_X15Y80         FDCE (Setup_fdce_C_CE)      -0.201     5.252    u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[21]
+  -------------------------------------------------------------------
+                         required time                          5.252    
+                         arrival time                          -5.214    
+  -------------------------------------------------------------------
+                         slack                                  0.038    
+
+Slack (MET) :             0.038ns  (required time - arrival time)
+  Source:                 u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Destination:            u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[22]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Path Group:             clk_out1_clk_wiz_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.246ns  (clk_out1_clk_wiz_0 rise@7.246ns - clk_out1_clk_wiz_0 rise@0.000ns)
+  Data Path Delay:        6.852ns  (logic 2.533ns (36.967%)  route 4.319ns (63.033%))
+  Logic Levels:           12  (CARRY4=2 LUT3=1 LUT4=1 LUT5=3 LUT6=5)
+  Clock Path Skew:        -0.071ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.062ns = ( 6.184 - 7.246 ) 
+    Source Clock Delay      (SCD):    -1.638ns
+    Clock Pessimism Removal (CPR):    -0.646ns
+  Clock Uncertainty:      0.085ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.155ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    E19                                               0.000     0.000 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     0.000    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.954     0.954 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           1.081     2.035    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.309    -5.274 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.697    -3.577    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.093    -3.484 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.847    -1.638    u_cpu_demo/Data_MMIO_unit/Data_RAM/clk_out1
+    RAMB36_X1Y15         RAMB36E1                                     r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y15         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[1])
+                                                      1.800     0.162 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/DOBDO[1]
+                         net (fo=1, routed)           0.558     0.721    u_cpu_demo/Data_MMIO_unit/Data_RAM/rd_word_q[31]
+    SLICE_X16Y73         LUT5 (Prop_lut5_I3_O)        0.043     0.764 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5/O
+                         net (fo=3, routed)           0.354     1.118    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5_n_0
+    SLICE_X8Y73          LUT3 (Prop_lut3_I0_O)        0.043     1.161 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7/O
+                         net (fo=3, routed)           0.193     1.354    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7_n_0
+    SLICE_X11Y73         LUT6 (Prop_lut6_I2_O)        0.043     1.397 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3/O
+                         net (fo=16, routed)          0.387     1.784    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3_n_0
+    SLICE_X9Y75          LUT6 (Prop_lut6_I2_O)        0.043     1.827 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[18]_i_1/O
+                         net (fo=2, routed)           0.194     2.022    u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__1_i_6[10]
+    SLICE_X8Y76          LUT5 (Prop_lut5_I1_O)        0.043     2.065 r  u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__0_i_39/O
+                         net (fo=2, routed)           0.328     2.393    u_cpu_demo/Datapath/reg_id_if_pipeline/ResultM[18]
+    SLICE_X10Y76         LUT6 (Prop_lut6_I5_O)        0.043     2.436 r  u_cpu_demo/Datapath/reg_id_if_pipeline/EqualD_carry__0_i_12/O
+                         net (fo=4, routed)           0.364     2.800    u_cpu_demo/Datapath/reg_id_if_pipeline/Src2D[18]
+    SLICE_X13Y76         LUT4 (Prop_lut4_I0_O)        0.043     2.843 r  u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD_carry__1_i_3/O
+                         net (fo=2, routed)           0.419     3.262    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2_0[1]
+    SLICE_X15Y76         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.250     3.512 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1/CO[3]
+                         net (fo=1, routed)           0.000     3.512    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1_n_0
+    SLICE_X15Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053     3.565 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2/CO[3]
+                         net (fo=1, routed)           0.450     4.015    u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD
+    SLICE_X15Y78         LUT6 (Prop_lut6_I0_O)        0.043     4.058 r  u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2/O
+                         net (fo=3, routed)           0.196     4.254    u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2_n_0
+    SLICE_X12Y78         LUT5 (Prop_lut5_I1_O)        0.043     4.297 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_4/O
+                         net (fo=131, routed)         0.429     4.726    u_cpu_demo/Datapath/reg_id_if_pipeline/FlushD
+    SLICE_X11Y81         LUT6 (Prop_lut6_I1_O)        0.043     4.769 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1/O
+                         net (fo=94, routed)          0.445     5.214    u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1_n_0
+    SLICE_X15Y80         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[22]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      7.246     7.246 r  
+    E19                                               0.000     7.246 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     7.246    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.851     8.097 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.986     9.083    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -6.234     2.849 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.566     4.415    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.083     4.498 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.686     6.184    u_cpu_demo/Datapath/reg_id_if_pipeline/clk_out1
+    SLICE_X15Y80         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[22]/C
+                         clock pessimism             -0.646     5.538    
+                         clock uncertainty           -0.085     5.453    
+    SLICE_X15Y80         FDCE (Setup_fdce_C_CE)      -0.201     5.252    u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[22]
+  -------------------------------------------------------------------
+                         required time                          5.252    
+                         arrival time                          -5.214    
+  -------------------------------------------------------------------
+                         slack                                  0.038    
+
+Slack (MET) :             0.038ns  (required time - arrival time)
+  Source:                 u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Destination:            u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[23]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Path Group:             clk_out1_clk_wiz_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.246ns  (clk_out1_clk_wiz_0 rise@7.246ns - clk_out1_clk_wiz_0 rise@0.000ns)
+  Data Path Delay:        6.852ns  (logic 2.533ns (36.967%)  route 4.319ns (63.033%))
+  Logic Levels:           12  (CARRY4=2 LUT3=1 LUT4=1 LUT5=3 LUT6=5)
+  Clock Path Skew:        -0.071ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.062ns = ( 6.184 - 7.246 ) 
+    Source Clock Delay      (SCD):    -1.638ns
+    Clock Pessimism Removal (CPR):    -0.646ns
+  Clock Uncertainty:      0.085ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.155ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    E19                                               0.000     0.000 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     0.000    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.954     0.954 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           1.081     2.035    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.309    -5.274 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.697    -3.577    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.093    -3.484 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.847    -1.638    u_cpu_demo/Data_MMIO_unit/Data_RAM/clk_out1
+    RAMB36_X1Y15         RAMB36E1                                     r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y15         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[1])
+                                                      1.800     0.162 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/DOBDO[1]
+                         net (fo=1, routed)           0.558     0.721    u_cpu_demo/Data_MMIO_unit/Data_RAM/rd_word_q[31]
+    SLICE_X16Y73         LUT5 (Prop_lut5_I3_O)        0.043     0.764 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5/O
+                         net (fo=3, routed)           0.354     1.118    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5_n_0
+    SLICE_X8Y73          LUT3 (Prop_lut3_I0_O)        0.043     1.161 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7/O
+                         net (fo=3, routed)           0.193     1.354    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7_n_0
+    SLICE_X11Y73         LUT6 (Prop_lut6_I2_O)        0.043     1.397 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3/O
+                         net (fo=16, routed)          0.387     1.784    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3_n_0
+    SLICE_X9Y75          LUT6 (Prop_lut6_I2_O)        0.043     1.827 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[18]_i_1/O
+                         net (fo=2, routed)           0.194     2.022    u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__1_i_6[10]
+    SLICE_X8Y76          LUT5 (Prop_lut5_I1_O)        0.043     2.065 r  u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__0_i_39/O
+                         net (fo=2, routed)           0.328     2.393    u_cpu_demo/Datapath/reg_id_if_pipeline/ResultM[18]
+    SLICE_X10Y76         LUT6 (Prop_lut6_I5_O)        0.043     2.436 r  u_cpu_demo/Datapath/reg_id_if_pipeline/EqualD_carry__0_i_12/O
+                         net (fo=4, routed)           0.364     2.800    u_cpu_demo/Datapath/reg_id_if_pipeline/Src2D[18]
+    SLICE_X13Y76         LUT4 (Prop_lut4_I0_O)        0.043     2.843 r  u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD_carry__1_i_3/O
+                         net (fo=2, routed)           0.419     3.262    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2_0[1]
+    SLICE_X15Y76         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.250     3.512 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1/CO[3]
+                         net (fo=1, routed)           0.000     3.512    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1_n_0
+    SLICE_X15Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053     3.565 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2/CO[3]
+                         net (fo=1, routed)           0.450     4.015    u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD
+    SLICE_X15Y78         LUT6 (Prop_lut6_I0_O)        0.043     4.058 r  u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2/O
+                         net (fo=3, routed)           0.196     4.254    u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2_n_0
+    SLICE_X12Y78         LUT5 (Prop_lut5_I1_O)        0.043     4.297 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_4/O
+                         net (fo=131, routed)         0.429     4.726    u_cpu_demo/Datapath/reg_id_if_pipeline/FlushD
+    SLICE_X11Y81         LUT6 (Prop_lut6_I1_O)        0.043     4.769 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1/O
+                         net (fo=94, routed)          0.445     5.214    u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1_n_0
+    SLICE_X15Y80         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[23]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      7.246     7.246 r  
+    E19                                               0.000     7.246 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     7.246    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.851     8.097 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.986     9.083    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -6.234     2.849 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.566     4.415    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.083     4.498 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.686     6.184    u_cpu_demo/Datapath/reg_id_if_pipeline/clk_out1
+    SLICE_X15Y80         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[23]/C
+                         clock pessimism             -0.646     5.538    
+                         clock uncertainty           -0.085     5.453    
+    SLICE_X15Y80         FDCE (Setup_fdce_C_CE)      -0.201     5.252    u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[23]
+  -------------------------------------------------------------------
+                         required time                          5.252    
+                         arrival time                          -5.214    
+  -------------------------------------------------------------------
+                         slack                                  0.038    
+
+Slack (MET) :             0.038ns  (required time - arrival time)
+  Source:                 u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Destination:            u_cpu_demo/Datapath/reg_id_if_pipeline/PCD_reg[24]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Path Group:             clk_out1_clk_wiz_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.246ns  (clk_out1_clk_wiz_0 rise@7.246ns - clk_out1_clk_wiz_0 rise@0.000ns)
+  Data Path Delay:        6.852ns  (logic 2.533ns (36.967%)  route 4.319ns (63.033%))
+  Logic Levels:           12  (CARRY4=2 LUT3=1 LUT4=1 LUT5=3 LUT6=5)
+  Clock Path Skew:        -0.071ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.062ns = ( 6.184 - 7.246 ) 
+    Source Clock Delay      (SCD):    -1.638ns
+    Clock Pessimism Removal (CPR):    -0.646ns
+  Clock Uncertainty:      0.085ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.155ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    E19                                               0.000     0.000 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     0.000    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.954     0.954 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           1.081     2.035    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.309    -5.274 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.697    -3.577    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.093    -3.484 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.847    -1.638    u_cpu_demo/Data_MMIO_unit/Data_RAM/clk_out1
+    RAMB36_X1Y15         RAMB36E1                                     r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y15         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[1])
+                                                      1.800     0.162 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/DOBDO[1]
+                         net (fo=1, routed)           0.558     0.721    u_cpu_demo/Data_MMIO_unit/Data_RAM/rd_word_q[31]
+    SLICE_X16Y73         LUT5 (Prop_lut5_I3_O)        0.043     0.764 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5/O
+                         net (fo=3, routed)           0.354     1.118    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5_n_0
+    SLICE_X8Y73          LUT3 (Prop_lut3_I0_O)        0.043     1.161 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7/O
+                         net (fo=3, routed)           0.193     1.354    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7_n_0
+    SLICE_X11Y73         LUT6 (Prop_lut6_I2_O)        0.043     1.397 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3/O
+                         net (fo=16, routed)          0.387     1.784    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3_n_0
+    SLICE_X9Y75          LUT6 (Prop_lut6_I2_O)        0.043     1.827 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[18]_i_1/O
+                         net (fo=2, routed)           0.194     2.022    u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__1_i_6[10]
+    SLICE_X8Y76          LUT5 (Prop_lut5_I1_O)        0.043     2.065 r  u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__0_i_39/O
+                         net (fo=2, routed)           0.328     2.393    u_cpu_demo/Datapath/reg_id_if_pipeline/ResultM[18]
+    SLICE_X10Y76         LUT6 (Prop_lut6_I5_O)        0.043     2.436 r  u_cpu_demo/Datapath/reg_id_if_pipeline/EqualD_carry__0_i_12/O
+                         net (fo=4, routed)           0.364     2.800    u_cpu_demo/Datapath/reg_id_if_pipeline/Src2D[18]
+    SLICE_X13Y76         LUT4 (Prop_lut4_I0_O)        0.043     2.843 r  u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD_carry__1_i_3/O
+                         net (fo=2, routed)           0.419     3.262    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2_0[1]
+    SLICE_X15Y76         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.250     3.512 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1/CO[3]
+                         net (fo=1, routed)           0.000     3.512    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1_n_0
+    SLICE_X15Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053     3.565 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2/CO[3]
+                         net (fo=1, routed)           0.450     4.015    u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD
+    SLICE_X15Y78         LUT6 (Prop_lut6_I0_O)        0.043     4.058 r  u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2/O
+                         net (fo=3, routed)           0.196     4.254    u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2_n_0
+    SLICE_X12Y78         LUT5 (Prop_lut5_I1_O)        0.043     4.297 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_4/O
+                         net (fo=131, routed)         0.429     4.726    u_cpu_demo/Datapath/reg_id_if_pipeline/FlushD
+    SLICE_X11Y81         LUT6 (Prop_lut6_I1_O)        0.043     4.769 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1/O
+                         net (fo=94, routed)          0.445     5.214    u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1_n_0
+    SLICE_X15Y80         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/PCD_reg[24]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      7.246     7.246 r  
+    E19                                               0.000     7.246 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     7.246    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.851     8.097 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.986     9.083    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -6.234     2.849 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.566     4.415    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.083     4.498 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.686     6.184    u_cpu_demo/Datapath/reg_id_if_pipeline/clk_out1
+    SLICE_X15Y80         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/PCD_reg[24]/C
+                         clock pessimism             -0.646     5.538    
+                         clock uncertainty           -0.085     5.453    
+    SLICE_X15Y80         FDCE (Setup_fdce_C_CE)      -0.201     5.252    u_cpu_demo/Datapath/reg_id_if_pipeline/PCD_reg[24]
+  -------------------------------------------------------------------
+                         required time                          5.252    
+                         arrival time                          -5.214    
+  -------------------------------------------------------------------
+                         slack                                  0.038    
+
+Slack (MET) :             0.051ns  (required time - arrival time)
+  Source:                 u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Destination:            u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[24]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Path Group:             clk_out1_clk_wiz_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.246ns  (clk_out1_clk_wiz_0 rise@7.246ns - clk_out1_clk_wiz_0 rise@0.000ns)
+  Data Path Delay:        6.838ns  (logic 2.533ns (37.046%)  route 4.305ns (62.954%))
+  Logic Levels:           12  (CARRY4=2 LUT3=1 LUT4=1 LUT5=3 LUT6=5)
+  Clock Path Skew:        -0.072ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.063ns = ( 6.183 - 7.246 ) 
+    Source Clock Delay      (SCD):    -1.638ns
+    Clock Pessimism Removal (CPR):    -0.646ns
+  Clock Uncertainty:      0.085ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.155ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    E19                                               0.000     0.000 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     0.000    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.954     0.954 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           1.081     2.035    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.309    -5.274 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.697    -3.577    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.093    -3.484 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.847    -1.638    u_cpu_demo/Data_MMIO_unit/Data_RAM/clk_out1
+    RAMB36_X1Y15         RAMB36E1                                     r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y15         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[1])
+                                                      1.800     0.162 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/DOBDO[1]
+                         net (fo=1, routed)           0.558     0.721    u_cpu_demo/Data_MMIO_unit/Data_RAM/rd_word_q[31]
+    SLICE_X16Y73         LUT5 (Prop_lut5_I3_O)        0.043     0.764 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5/O
+                         net (fo=3, routed)           0.354     1.118    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5_n_0
+    SLICE_X8Y73          LUT3 (Prop_lut3_I0_O)        0.043     1.161 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7/O
+                         net (fo=3, routed)           0.193     1.354    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7_n_0
+    SLICE_X11Y73         LUT6 (Prop_lut6_I2_O)        0.043     1.397 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3/O
+                         net (fo=16, routed)          0.387     1.784    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3_n_0
+    SLICE_X9Y75          LUT6 (Prop_lut6_I2_O)        0.043     1.827 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[18]_i_1/O
+                         net (fo=2, routed)           0.194     2.022    u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__1_i_6[10]
+    SLICE_X8Y76          LUT5 (Prop_lut5_I1_O)        0.043     2.065 r  u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__0_i_39/O
+                         net (fo=2, routed)           0.328     2.393    u_cpu_demo/Datapath/reg_id_if_pipeline/ResultM[18]
+    SLICE_X10Y76         LUT6 (Prop_lut6_I5_O)        0.043     2.436 r  u_cpu_demo/Datapath/reg_id_if_pipeline/EqualD_carry__0_i_12/O
+                         net (fo=4, routed)           0.364     2.800    u_cpu_demo/Datapath/reg_id_if_pipeline/Src2D[18]
+    SLICE_X13Y76         LUT4 (Prop_lut4_I0_O)        0.043     2.843 r  u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD_carry__1_i_3/O
+                         net (fo=2, routed)           0.419     3.262    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2_0[1]
+    SLICE_X15Y76         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.250     3.512 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1/CO[3]
+                         net (fo=1, routed)           0.000     3.512    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1_n_0
+    SLICE_X15Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053     3.565 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2/CO[3]
+                         net (fo=1, routed)           0.450     4.015    u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD
+    SLICE_X15Y78         LUT6 (Prop_lut6_I0_O)        0.043     4.058 r  u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2/O
+                         net (fo=3, routed)           0.196     4.254    u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2_n_0
+    SLICE_X12Y78         LUT5 (Prop_lut5_I1_O)        0.043     4.297 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_4/O
+                         net (fo=131, routed)         0.429     4.726    u_cpu_demo/Datapath/reg_id_if_pipeline/FlushD
+    SLICE_X11Y81         LUT6 (Prop_lut6_I1_O)        0.043     4.769 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1/O
+                         net (fo=94, routed)          0.431     5.200    u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1_n_0
+    SLICE_X11Y79         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[24]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      7.246     7.246 r  
+    E19                                               0.000     7.246 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     7.246    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.851     8.097 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.986     9.083    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -6.234     2.849 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.566     4.415    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.083     4.498 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.685     6.183    u_cpu_demo/Datapath/reg_id_if_pipeline/clk_out1
+    SLICE_X11Y79         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[24]/C
+                         clock pessimism             -0.646     5.537    
+                         clock uncertainty           -0.085     5.452    
+    SLICE_X11Y79         FDCE (Setup_fdce_C_CE)      -0.201     5.251    u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[24]
+  -------------------------------------------------------------------
+                         required time                          5.251    
+                         arrival time                          -5.200    
+  -------------------------------------------------------------------
+                         slack                                  0.051    
+
+Slack (MET) :             0.051ns  (required time - arrival time)
+  Source:                 u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Destination:            u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[25]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Path Group:             clk_out1_clk_wiz_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.246ns  (clk_out1_clk_wiz_0 rise@7.246ns - clk_out1_clk_wiz_0 rise@0.000ns)
+  Data Path Delay:        6.838ns  (logic 2.533ns (37.046%)  route 4.305ns (62.954%))
+  Logic Levels:           12  (CARRY4=2 LUT3=1 LUT4=1 LUT5=3 LUT6=5)
+  Clock Path Skew:        -0.072ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.063ns = ( 6.183 - 7.246 ) 
+    Source Clock Delay      (SCD):    -1.638ns
+    Clock Pessimism Removal (CPR):    -0.646ns
+  Clock Uncertainty:      0.085ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.155ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    E19                                               0.000     0.000 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     0.000    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.954     0.954 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           1.081     2.035    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.309    -5.274 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.697    -3.577    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.093    -3.484 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.847    -1.638    u_cpu_demo/Data_MMIO_unit/Data_RAM/clk_out1
+    RAMB36_X1Y15         RAMB36E1                                     r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y15         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[1])
+                                                      1.800     0.162 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/DOBDO[1]
+                         net (fo=1, routed)           0.558     0.721    u_cpu_demo/Data_MMIO_unit/Data_RAM/rd_word_q[31]
+    SLICE_X16Y73         LUT5 (Prop_lut5_I3_O)        0.043     0.764 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5/O
+                         net (fo=3, routed)           0.354     1.118    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5_n_0
+    SLICE_X8Y73          LUT3 (Prop_lut3_I0_O)        0.043     1.161 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7/O
+                         net (fo=3, routed)           0.193     1.354    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7_n_0
+    SLICE_X11Y73         LUT6 (Prop_lut6_I2_O)        0.043     1.397 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3/O
+                         net (fo=16, routed)          0.387     1.784    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3_n_0
+    SLICE_X9Y75          LUT6 (Prop_lut6_I2_O)        0.043     1.827 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[18]_i_1/O
+                         net (fo=2, routed)           0.194     2.022    u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__1_i_6[10]
+    SLICE_X8Y76          LUT5 (Prop_lut5_I1_O)        0.043     2.065 r  u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__0_i_39/O
+                         net (fo=2, routed)           0.328     2.393    u_cpu_demo/Datapath/reg_id_if_pipeline/ResultM[18]
+    SLICE_X10Y76         LUT6 (Prop_lut6_I5_O)        0.043     2.436 r  u_cpu_demo/Datapath/reg_id_if_pipeline/EqualD_carry__0_i_12/O
+                         net (fo=4, routed)           0.364     2.800    u_cpu_demo/Datapath/reg_id_if_pipeline/Src2D[18]
+    SLICE_X13Y76         LUT4 (Prop_lut4_I0_O)        0.043     2.843 r  u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD_carry__1_i_3/O
+                         net (fo=2, routed)           0.419     3.262    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2_0[1]
+    SLICE_X15Y76         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.250     3.512 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1/CO[3]
+                         net (fo=1, routed)           0.000     3.512    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1_n_0
+    SLICE_X15Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053     3.565 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2/CO[3]
+                         net (fo=1, routed)           0.450     4.015    u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD
+    SLICE_X15Y78         LUT6 (Prop_lut6_I0_O)        0.043     4.058 r  u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2/O
+                         net (fo=3, routed)           0.196     4.254    u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2_n_0
+    SLICE_X12Y78         LUT5 (Prop_lut5_I1_O)        0.043     4.297 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_4/O
+                         net (fo=131, routed)         0.429     4.726    u_cpu_demo/Datapath/reg_id_if_pipeline/FlushD
+    SLICE_X11Y81         LUT6 (Prop_lut6_I1_O)        0.043     4.769 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1/O
+                         net (fo=94, routed)          0.431     5.200    u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1_n_0
+    SLICE_X11Y79         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[25]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      7.246     7.246 r  
+    E19                                               0.000     7.246 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     7.246    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.851     8.097 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.986     9.083    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -6.234     2.849 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.566     4.415    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.083     4.498 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.685     6.183    u_cpu_demo/Datapath/reg_id_if_pipeline/clk_out1
+    SLICE_X11Y79         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[25]/C
+                         clock pessimism             -0.646     5.537    
+                         clock uncertainty           -0.085     5.452    
+    SLICE_X11Y79         FDCE (Setup_fdce_C_CE)      -0.201     5.251    u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD_reg[25]
+  -------------------------------------------------------------------
+                         required time                          5.251    
+                         arrival time                          -5.200    
+  -------------------------------------------------------------------
+                         slack                                  0.051    
+
+Slack (MET) :             0.051ns  (required time - arrival time)
+  Source:                 u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Destination:            u_cpu_demo/Datapath/reg_id_if_pipeline/PCD_reg[30]/CE
+                            (rising edge-triggered cell FDCE clocked by clk_out1_clk_wiz_0  {rise@0.000ns fall@3.623ns period=7.246ns})
+  Path Group:             clk_out1_clk_wiz_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            7.246ns  (clk_out1_clk_wiz_0 rise@7.246ns - clk_out1_clk_wiz_0 rise@0.000ns)
+  Data Path Delay:        6.838ns  (logic 2.533ns (37.046%)  route 4.305ns (62.954%))
+  Logic Levels:           12  (CARRY4=2 LUT3=1 LUT4=1 LUT5=3 LUT6=5)
+  Clock Path Skew:        -0.072ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.063ns = ( 6.183 - 7.246 ) 
+    Source Clock Delay      (SCD):    -1.638ns
+    Clock Pessimism Removal (CPR):    -0.646ns
+  Clock Uncertainty:      0.085ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.155ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      0.000     0.000 r  
+    E19                                               0.000     0.000 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     0.000    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.954     0.954 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           1.081     2.035    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.309    -5.274 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.697    -3.577    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.093    -3.484 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.847    -1.638    u_cpu_demo/Data_MMIO_unit/Data_RAM/clk_out1
+    RAMB36_X1Y15         RAMB36E1                                     r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X1Y15         RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_DOBDO[1])
+                                                      1.800     0.162 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/RAM_reg_3_3/DOBDO[1]
+                         net (fo=1, routed)           0.558     0.721    u_cpu_demo/Data_MMIO_unit/Data_RAM/rd_word_q[31]
+    SLICE_X16Y73         LUT5 (Prop_lut5_I3_O)        0.043     0.764 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5/O
+                         net (fo=3, routed)           0.354     1.118    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_5_n_0
+    SLICE_X8Y73          LUT3 (Prop_lut3_I0_O)        0.043     1.161 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7/O
+                         net (fo=3, routed)           0.193     1.354    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_7_n_0
+    SLICE_X11Y73         LUT6 (Prop_lut6_I2_O)        0.043     1.397 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3/O
+                         net (fo=16, routed)          0.387     1.784    u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[31]_i_3_n_0
+    SLICE_X9Y75          LUT6 (Prop_lut6_I2_O)        0.043     1.827 r  u_cpu_demo/Data_MMIO_unit/Data_RAM/ReadDataW[18]_i_1/O
+                         net (fo=2, routed)           0.194     2.022    u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__1_i_6[10]
+    SLICE_X8Y76          LUT5 (Prop_lut5_I1_O)        0.043     2.065 r  u_cpu_demo/Datapath/reg_ex_mem_pipeline/EqualD_carry__0_i_39/O
+                         net (fo=2, routed)           0.328     2.393    u_cpu_demo/Datapath/reg_id_if_pipeline/ResultM[18]
+    SLICE_X10Y76         LUT6 (Prop_lut6_I5_O)        0.043     2.436 r  u_cpu_demo/Datapath/reg_id_if_pipeline/EqualD_carry__0_i_12/O
+                         net (fo=4, routed)           0.364     2.800    u_cpu_demo/Datapath/reg_id_if_pipeline/Src2D[18]
+    SLICE_X13Y76         LUT4 (Prop_lut4_I0_O)        0.043     2.843 r  u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD_carry__1_i_3/O
+                         net (fo=2, routed)           0.419     3.262    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2_0[1]
+    SLICE_X15Y76         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.250     3.512 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1/CO[3]
+                         net (fo=1, routed)           0.000     3.512    u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__1_n_0
+    SLICE_X15Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053     3.565 r  u_cpu_demo/Datapath/Branch_ComparatorD/LessSignedD_carry__2/CO[3]
+                         net (fo=1, routed)           0.450     4.015    u_cpu_demo/Datapath/reg_id_if_pipeline/LessSignedD
+    SLICE_X15Y78         LUT6 (Prop_lut6_I0_O)        0.043     4.058 r  u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2/O
+                         net (fo=3, routed)           0.196     4.254    u_cpu_demo/Datapath/reg_id_if_pipeline/branch_taken_e_mon_i_2_n_0
+    SLICE_X12Y78         LUT5 (Prop_lut5_I1_O)        0.043     4.297 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_4/O
+                         net (fo=131, routed)         0.429     4.726    u_cpu_demo/Datapath/reg_id_if_pipeline/FlushD
+    SLICE_X11Y81         LUT6 (Prop_lut6_I1_O)        0.043     4.769 r  u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1/O
+                         net (fo=94, routed)          0.431     5.200    u_cpu_demo/Datapath/reg_id_if_pipeline/InstrD[31]_i_1_n_0
+    SLICE_X11Y79         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/PCD_reg[30]/CE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_out1_clk_wiz_0 rise edge)
+                                                      7.246     7.246 r  
+    E19                                               0.000     7.246 r  sysclk_p (IN)
+                         net (fo=0)                   0.000     7.246    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_p
+    E19                  IBUFDS (Prop_ibufds_I_O)     0.851     8.097 r  u_cpu_demo/u_clk_wiz_0/inst/clkin1_ibufgds/O
+                         net (fo=1, routed)           0.986     9.083    u_cpu_demo/u_clk_wiz_0/inst/clk_in1_clk_wiz_0
+    MMCME2_ADV_X1Y5      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -6.234     2.849 r  u_cpu_demo/u_clk_wiz_0/inst/mmcm_adv_inst/CLKOUT0
+                         net (fo=1, routed)           1.566     4.415    u_cpu_demo/u_clk_wiz_0/inst/clk_out1_clk_wiz_0
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.083     4.498 r  u_cpu_demo/u_clk_wiz_0/inst/clkout1_buf/O
+                         net (fo=3459, routed)        1.685     6.183    u_cpu_demo/Datapath/reg_id_if_pipeline/clk_out1
+    SLICE_X11Y79         FDCE                                         r  u_cpu_demo/Datapath/reg_id_if_pipeline/PCD_reg[30]/C
+                         clock pessimism             -0.646     5.537    
+                         clock uncertainty           -0.085     5.452    
+    SLICE_X11Y79         FDCE (Setup_fdce_C_CE)      -0.201     5.251    u_cpu_demo/Datapath/reg_id_if_pipeline/PCD_reg[30]
+  -------------------------------------------------------------------
+                         required time                          5.251    
+                         arrival time                          -5.200    
+  -------------------------------------------------------------------
+                         slack                                  0.051    
+
+
+
+

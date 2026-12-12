@@ -1,0 +1,599 @@
+
+========== aha-mont64 ==========
+LOAD VMA=0x80000000 LMA=0x80000000 FILESZ=3568 MEMSZ=3568
+LOAD VMA=0x80008000 LMA=0x80000df0 FILESZ=0 MEMSZ=24
+Entry: 0x80000000
+Created: benchmark_images/aha-mont64.hex
+Memory size: 65536 bytes
+START: cycle=31658
+
+===== SODOR RESULT =====
+Cycles       = 1131298
+Retired      = 957161
+Branches     = 150771
+Taken        = 112657
+Total stall  = 53398
+Branch stall = 53398
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c2_benchmark.sv:271: Verilog $finish
+===== TRACE COMPARISON =====
+Matched instructions = 983891
+ROI retired          = 957161
+ROI branches         = 150771
+ROI taken            = 112657
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS
+aha-mont64: FUNCTIONAL AND TRACE PASS
+
+========== crc32 ==========
+LOAD VMA=0x80000000 LMA=0x80000000 FILESZ=1900 MEMSZ=1900
+LOAD VMA=0x80008000 LMA=0x8000076c FILESZ=0 MEMSZ=4
+Entry: 0x80000000
+Created: benchmark_images/crc32.hex
+Memory size: 65536 bytes
+START: cycle=44146
+
+===== SODOR RESULT =====
+Cycles       = 1189285
+Retired      = 995632
+Branches     = 27676
+Taken        = 27647
+Total stall  = 55296
+Branch stall = 27648
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c2_benchmark.sv:271: Verilog $finish
+===== TRACE COMPARISON =====
+Matched instructions = 1032578
+ROI retired          = 995632
+ROI branches         = 27676
+ROI taken            = 27647
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS
+crc32: FUNCTIONAL AND TRACE PASS
+
+========== edn ==========
+LOAD VMA=0x80000000 LMA=0x80000000 FILESZ=5116 MEMSZ=5116
+LOAD VMA=0x80008000 LMA=0x800013fc FILESZ=0 MEMSZ=1612
+Entry: 0x80000000
+Created: benchmark_images/edn.hex
+Memory size: 65536 bytes
+START: cycle=1218802
+
+===== SODOR RESULT =====
+Cycles       = 1216333
+Retired      = 854776
+Branches     = 282653
+Taken        = 195853
+Total stall  = 139314
+Branch stall = 139303
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c2_benchmark.sv:271: Verilog $finish
+===== TRACE COMPARISON =====
+Matched instructions = 1711198
+ROI retired          = 854776
+ROI branches         = 282653
+ROI taken            = 195853
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS
+edn: FUNCTIONAL AND TRACE PASS
+
+========== huffbench ==========
+LOAD VMA=0x80000000 LMA=0x80000000 FILESZ=3804 MEMSZ=3804
+LOAD VMA=0x80008000 LMA=0x80000edc FILESZ=0 MEMSZ=8704
+Entry: 0x80000000
+Created: benchmark_images/huffbench.hex
+Memory size: 65536 bytes
+START: cycle=323822
+
+===== SODOR RESULT =====
+Cycles       = 1242725
+Retired      = 993900
+Branches     = 212997
+Taken        = 136067
+Total stall  = 77604
+Branch stall = 58840
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c2_benchmark.sv:271: Verilog $finish
+===== TRACE COMPARISON =====
+Matched instructions = 1251140
+ROI retired          = 993900
+ROI branches         = 212997
+ROI taken            = 136067
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS
+huffbench: FUNCTIONAL AND TRACE PASS
+
+========== matmult-int ==========
+LOAD VMA=0x80000000 LMA=0x80000000 FILESZ=3244 MEMSZ=3244
+LOAD VMA=0x80008000 LMA=0x80000cac FILESZ=0 MEMSZ=8004
+Entry: 0x80000000
+Created: benchmark_images/matmult-int.hex
+Memory size: 65536 bytes
+START: cycle=1025110
+
+===== SODOR RESULT =====
+Cycles       = 1833669
+Retired      = 1286800
+Branches     = 403167
+Taken        = 285675
+Total stall  = 197160
+Branch stall = 190760
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c2_benchmark.sv:271: Verilog $finish
+===== TRACE COMPARISON =====
+Matched instructions = 2005237
+ROI retired          = 1286800
+ROI branches         = 403167
+ROI taken            = 285675
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS
+matmult-int: FUNCTIONAL AND TRACE PASS
+
+========== minver ==========
+LOAD VMA=0x80000000 LMA=0x80000000 FILESZ=10580 MEMSZ=10580
+LOAD VMA=0x80008000 LMA=0x80002954 FILESZ=36 MEMSZ=148
+Entry: 0x80000000
+Created: benchmark_images/minver.hex
+Memory size: 65536 bytes
+START: cycle=34073
+
+===== SODOR RESULT =====
+Cycles       = 1382253
+Retired      = 1004921
+Branches     = 277120
+Taken        = 181465
+Total stall  = 125419
+Branch stall = 119720
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c2_benchmark.sv:271: Verilog $finish
+===== TRACE COMPARISON =====
+Matched instructions = 1029682
+ROI retired          = 1004921
+ROI branches         = 277120
+ROI taken            = 181465
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS
+minver: FUNCTIONAL AND TRACE PASS
+
+========== nettle-aes ==========
+LOAD VMA=0x80000000 LMA=0x80000000 FILESZ=14814 MEMSZ=14814
+LOAD VMA=0x80008000 LMA=0x800039e0 FILESZ=544 MEMSZ=1544
+Entry: 0x80000000
+Created: benchmark_images/nettle-aes.hex
+Memory size: 65536 bytes
+START: cycle=65769
+
+===== SODOR RESULT =====
+Cycles       = 1069746
+Retired      = 1024262
+Branches     = 40206
+Taken        = 19991
+Total stall  = 10931
+Branch stall = 10931
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c2_benchmark.sv:271: Verilog $finish
+===== TRACE COMPARISON =====
+Matched instructions = 1086422
+ROI retired          = 1024262
+ROI branches         = 40206
+ROI taken            = 19991
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS
+nettle-aes: FUNCTIONAL AND TRACE PASS
+
+========== nettle-sha256 ==========
+LOAD VMA=0x80000000 LMA=0x80000000 FILESZ=8108 MEMSZ=8108
+LOAD VMA=0x80008000 LMA=0x80001fac FILESZ=88 MEMSZ=120
+Entry: 0x80000000
+Created: benchmark_images/nettle-sha256.hex
+Memory size: 65536 bytes
+START: cycle=10214
+
+===== SODOR RESULT =====
+Cycles       = 1066221
+Retired      = 1000548
+Branches     = 30133
+Taken        = 27755
+Total stall  = 32940
+Branch stall = 14580
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c2_benchmark.sv:271: Verilog $finish
+===== TRACE COMPARISON =====
+Matched instructions = 1010046
+ROI retired          = 1000548
+ROI branches         = 30133
+ROI taken            = 27755
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS
+nettle-sha256: FUNCTIONAL AND TRACE PASS
+
+========== nsichneu ==========
+LOAD VMA=0x80000000 LMA=0x80000000 FILESZ=20296 MEMSZ=20296
+LOAD VMA=0x80008000 LMA=0x80004f48 FILESZ=8 MEMSZ=68
+Entry: 0x80000000
+Created: benchmark_images/nsichneu.hex
+Memory size: 65536 bytes
+START: cycle=3805
+
+===== SODOR RESULT =====
+Cycles       = 1944585
+Retired      = 981755
+Branches     = 337501
+Taken        = 81540
+Total stall  = 673920
+Branch stall = 673920
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c2_benchmark.sv:271: Verilog $finish
+===== TRACE COMPARISON =====
+Matched instructions = 983714
+ROI retired          = 981755
+ROI branches         = 337501
+ROI taken            = 81540
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS
+nsichneu: FUNCTIONAL AND TRACE PASS
+
+========== picojpeg ==========
+LOAD VMA=0x80000000 LMA=0x80000000 FILESZ=18328 MEMSZ=18328
+LOAD VMA=0x80008000 LMA=0x80004798 FILESZ=0 MEMSZ=2420
+Entry: 0x80000000
+Created: benchmark_images/picojpeg.hex
+Memory size: 65536 bytes
+START: cycle=834699
+
+===== SODOR RESULT =====
+Cycles       = 831018
+Retired      = 728604
+Branches     = 70496
+Taken        = 56392
+Total stall  = 25276
+Branch stall = 24192
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c2_benchmark.sv:271: Verilog $finish
+===== TRACE COMPARISON =====
+Matched instructions = 1459662
+ROI retired          = 728604
+ROI branches         = 70496
+ROI taken            = 56392
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS
+picojpeg: FUNCTIONAL AND TRACE PASS
+
+========== qrduino ==========
+LOAD VMA=0x80000000 LMA=0x80000000 FILESZ=15715 MEMSZ=15715
+LOAD VMA=0x80008000 LMA=0x80003d64 FILESZ=0 MEMSZ=8244
+Entry: 0x80000000
+Created: benchmark_images/qrduino.hex
+Memory size: 65536 bytes
+START: cycle=1324522
+
+===== SODOR RESULT =====
+Cycles       = 1312105
+Retired      = 1017928
+Branches     = 208357
+Taken        = 122673
+Total stall  = 96776
+Branch stall = 87518
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c2_benchmark.sv:271: Verilog $finish
+===== TRACE COMPARISON =====
+Matched instructions = 2044134
+ROI retired          = 1017928
+ROI branches         = 208357
+ROI taken            = 122673
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS
+qrduino: FUNCTIONAL AND TRACE PASS
+
+========== sglib-combined ==========
+LOAD VMA=0x80000000 LMA=0x80000000 FILESZ=5676 MEMSZ=5676
+LOAD VMA=0x80008000 LMA=0x8000162c FILESZ=0 MEMSZ=8688
+Entry: 0x80000000
+Created: benchmark_images/sglib-combined.hex
+Memory size: 65536 bytes
+START: cycle=149938
+
+===== SODOR RESULT =====
+Cycles       = 1367956
+Retired      = 1003367
+Branches     = 203611
+Taken        = 94549
+Total stall  = 156090
+Branch stall = 128930
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c2_benchmark.sv:271: Verilog $finish
+===== TRACE COMPARISON =====
+Matched instructions = 1112477
+ROI retired          = 1003367
+ROI branches         = 203611
+ROI taken            = 94549
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS
+sglib-combined: FUNCTIONAL AND TRACE PASS
+
+========== slre ==========
+LOAD VMA=0x80000000 LMA=0x80000000 FILESZ=5345 MEMSZ=5345
+LOAD VMA=0x80008000 LMA=0x800014e4 FILESZ=64 MEMSZ=64
+Entry: 0x80000000
+Created: benchmark_images/slre.hex
+Memory size: 65536 bytes
+START: cycle=30615
+
+===== SODOR RESULT =====
+Cycles       = 1275795
+Retired      = 995352
+Branches     = 203785
+Taken        = 78833
+Total stall  = 114828
+Branch stall = 106344
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c2_benchmark.sv:271: Verilog $finish
+===== TRACE COMPARISON =====
+Matched instructions = 1019216
+ROI retired          = 995352
+ROI branches         = 203785
+ROI taken            = 78833
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS
+slre: FUNCTIONAL AND TRACE PASS
+
+========== st ==========
+LOAD VMA=0x80000000 LMA=0x80000000 FILESZ=12120 MEMSZ=12120
+LOAD VMA=0x80008000 LMA=0x80002f58 FILESZ=8 MEMSZ=1640
+Entry: 0x80000000
+Created: benchmark_images/st.hex
+Memory size: 65536 bytes
+START: cycle=1767653
+
+===== SODOR RESULT =====
+Cycles       = 1765136
+Retired      = 1273954
+Branches     = 367190
+Taken        = 239035
+Total stall  = 180165
+Branch stall = 179438
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c2_benchmark.sv:271: Verilog $finish
+===== TRACE COMPARISON =====
+Matched instructions = 2549586
+ROI retired          = 1273954
+ROI branches         = 367190
+ROI taken            = 239035
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS
+st: FUNCTIONAL AND TRACE PASS
+
+========== statemate ==========
+LOAD VMA=0x80000000 LMA=0x80000000 FILESZ=7792 MEMSZ=7792
+LOAD VMA=0x80008000 LMA=0x80001e70 FILESZ=0 MEMSZ=244
+Entry: 0x80000000
+Created: benchmark_images/statemate.hex
+Memory size: 65536 bytes
+START: cycle=1829
+
+===== SODOR RESULT =====
+Cycles       = 1166037
+Retired      = 976076
+Branches     = 94129
+Taken        = 78015
+Total stall  = 89888
+Branch stall = 89888
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c2_benchmark.sv:271: Verilog $finish
+===== TRACE COMPARISON =====
+Matched instructions = 977533
+ROI retired          = 976076
+ROI branches         = 94129
+ROI taken            = 78015
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS
+statemate: FUNCTIONAL AND TRACE PASS
+
+========== ud ==========
+LOAD VMA=0x80000000 LMA=0x80000000 FILESZ=5000 MEMSZ=5000
+LOAD VMA=0x80008000 LMA=0x80001388 FILESZ=0 MEMSZ=1764
+Entry: 0x80000000
+Created: benchmark_images/ud.hex
+Memory size: 65536 bytes
+START: cycle=8220
+
+===== SODOR RESULT =====
+Cycles       = 1290738
+Retired      = 988177
+Branches     = 200837
+Taken        = 94871
+Total stall  = 67968
+Branch stall = 66316
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c2_benchmark.sv:271: Verilog $finish
+===== TRACE COMPARISON =====
+Matched instructions = 994207
+ROI retired          = 988177
+ROI branches         = 200837
+ROI taken            = 94871
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS
+ud: FUNCTIONAL AND TRACE PASS
+
+========== wikisort ==========
+LOAD VMA=0x80000000 LMA=0x80000000 FILESZ=21492 MEMSZ=21492
+LOAD VMA=0x80008000 LMA=0x800053f4 FILESZ=8 MEMSZ=3212
+Entry: 0x80000000
+Created: benchmark_images/wikisort.hex
+Memory size: 65536 bytes
+START: cycle=4749223
+
+===== SODOR RESULT =====
+Cycles       = 4744348
+Retired      = 3429900
+Branches     = 857961
+Taken        = 567455
+Total stall  = 425375
+Branch stall = 360633
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c2_benchmark.sv:271: Verilog $finish
+===== TRACE COMPARISON =====
+Matched instructions = 6863050
+ROI retired          = 3429900
+ROI branches         = 857961
+ROI taken            = 567455
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS
+wikisort: FUNCTIONAL AND TRACE PASS
+
+========================================
+FUNCTIONAL + TRACE PASSED: 17 / 17
+FAILED: 0 / 17

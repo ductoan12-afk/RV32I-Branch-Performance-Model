@@ -1,0 +1,6 @@
+CPU  Stall BranchS StopS DeltaS Cycles CPI
+A        0       0     0      0      5 1.000000
+C        0       0     0      0      5 1.000000
+C1       1       1     0      1      6 1.200000
+C2       1       1     0      1      6 1.200000
+C3       2       2     0      2      7 1.400000

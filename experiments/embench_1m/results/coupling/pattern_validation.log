@@ -1,0 +1,23 @@
+Benchmark               Taken         K    DeltaS   Changed  StopD  Mismatch Status
+==========================================================================================
+aha-mont64             112657       114       114       114      0         0 PASS
+crc32                   27647         0         0         0      0         0 PASS
+edn                    195853      1095      1095      1095      0         0 PASS
+huffbench              136067     31832     31832     31832      0         0 PASS
+matmult-int            285675      6434      6434      6434      0         0 PASS
+minver                 181465      5535      5535      5535      0         0 PASS
+nettle-aes              19991       238       238       238      0         0 PASS
+nettle-sha256           27755     12852     12852     12852      0         0 PASS
+nsichneu                81540         0         0         0      0         0 PASS
+picojpeg                56392     10101     10101     10101      0         0 PASS
+qrduino                122673      2316      2316      2316      0         0 PASS
+sglib-combined          94549      5710      5710      5710      0         0 PASS
+slre                    78833      5880      5880      5880      0         0 PASS
+st                     239035       277       277       277      0         0 PASS
+statemate               78015         0         0         0      0         0 PASS
+ud                      94871      9204      9204      9204      0         0 PASS
+wikisort               567455     56555     56555     56555      0         0 PASS
+==========================================================================================
+Total K: 148143
+Total delta stalls: 148143
+PATTERN VALIDATION: 17/17 PASS

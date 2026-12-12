@@ -1,0 +1,29 @@
+CPU  Stall BranchS StopS DeltaS Cycles CPI
+A    13497    4236     0      0 1511533 1.484912
+C    13497    4236     0      0 1388860 1.364399
+C1   100502   91241     0  87005 1475865 1.449872
+C2   97356   88095     0  83859 1472719 1.446781
+C3   270895  261634     0 257398 1646258 1.617264
+	Command being timed: "python3 model_m1.py /home/ductoan/Branch_Performance_Model/traces/spike/embench_1m/qrduino.csv --baseline-cycles 1511533"
+	User time (seconds): 60.78
+	System time (seconds): 0.97
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:01.79
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1081052
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 270965
+	Voluntary context switches: 1
+	Involuntary context switches: 217
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

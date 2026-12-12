@@ -1,0 +1,20 @@
+aha-mont64         N=   957161 C=  1190557 S=      0 BS=      0
+crc32              N=   995632 C=  1189284 S=  27648 BS=      0
+edn                N=   854776 C=  1272884 S=     12 BS=      1
+huffbench          N=   993900 C=  1321900 S=  20712 BS=   1948
+matmult-int        N=  1286800 C=  1928584 S=   6400 BS=      0
+minver             N=  1004921 C=  1444121 S=   5822 BS=    123
+nettle-aes         N=  1024262 C=  1078806 S=      0 BS=      0
+nettle-sha256      N=  1000548 C=  1079396 S=  18360 BS=      0
+nsichneu           N=   981755 C=  1689165 S= 336960 BS= 336960
+picojpeg           N=   728604 C=   864095 S=   1961 BS=    877
+qrduino            N=  1017928 C=  1351496 S=  13494 BS=   4236
+sglib-combined     N=  1003367 C=  1373915 S=  67500 BS=  40340
+slre               N=   995352 C=  1258868 S=  19068 BS=  10584
+st                 N=  1273954 C=  1824734 S=    728 BS=      1
+statemate          N=   976076 C=  1171972 S=  17808 BS=  17808
+ud                 N=   988177 C=  1319293 S=   1652 BS=      0
+wikisort           N=  3429900 C=  4951440 S=  65012 BS=    270
+
+ALL 17 PREDICTIONS COMPLETED
+benchmark_results/sodor_a_predictions.csv

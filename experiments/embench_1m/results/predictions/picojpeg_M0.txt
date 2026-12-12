@@ -1,0 +1,29 @@
+CPU  Retired Branches Taken TakenEff Saved Cycles CPI
+A     728604    70496 56392    56392     0 930860 1.277594
+C     728604    70496 56392    56392 56392 874468 1.200197
+C1    728604    70496 56392    56392 56392 874468 1.200197
+C2    728604    70496 56392    56392 56392 874468 1.200197
+C3    728604    70496 56392    56392 56392 874468 1.200197
+	Command being timed: "python3 model_m0.py /home/ductoan/Branch_Performance_Model/traces/spike/embench_1m/picojpeg.csv --baseline-cycles 930860"
+	User time (seconds): 11.59
+	System time (seconds): 0.66
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.28
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 773632
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 193525
+	Voluntary context switches: 1
+	Involuntary context switches: 50
+	Swaps: 0
+	File system inputs: 103704
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

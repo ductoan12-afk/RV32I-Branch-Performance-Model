@@ -1,0 +1,50 @@
+Benchmark: minver
+ROI instructions: 1004921
+Base architecture: ArchitectureConfig(name='C2', branch_stage='ID', id_forwarding=('EX', 'WB'), branch_penalty=2, jump_penalty=3, ex_forwarding=('MEM', 'WB'), rf_wb_bypass=True, common_load_use_guard=True, startup_overhead=None)
+
+===========================================================================
+RF_WB_BYPASS = True
+===========================================================================
+ Penalty      TotalS     BranchS    NonBranchS     StopS
+       1      125419      119720          5699         0
+       2      125419      119720          5699         0
+       3      125419      119720          5699         0
+
+Delta total stalls:
+P1 - P2: 0
+P2 - P3: 0
+
+Instructions with changed stalls:
+P1 vs P2: 0
+P2 vs P3: 0
+
+First differing instructions:
+None
+
+===========================================================================
+RF_WB_BYPASS = False
+===========================================================================
+ Penalty      TotalS     BranchS    NonBranchS     StopS
+       1      160230      119720         40510         0
+       2      154695      119720         34975         0
+       3      154695      119720         34975         0
+
+Delta total stalls:
+P1 - P2: 5535
+P2 - P3: 0
+
+Instructions with changed stalls:
+P1 vs P2: 5535
+P2 vs P3: 0
+
+First differing instructions:
+24805 0x800009bc LB 1 0 0
+24811 0x800009bc LB 1 0 0
+24817 0x800009bc LB 1 0 0
+24823 0x800009bc LB 1 0 0
+24829 0x800009bc LB 1 0 0
+24835 0x800009bc LB 1 0 0
+24841 0x800009bc LB 1 0 0
+24847 0x800009bc LB 1 0 0
+24853 0x800009bc LB 1 0 0
+24859 0x800009bc LB 1 0 0

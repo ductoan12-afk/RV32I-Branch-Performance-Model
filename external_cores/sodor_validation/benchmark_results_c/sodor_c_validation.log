@@ -1,0 +1,22 @@
+Benchmark           Pred.Cycles   RTL Cycles   Delta C   Delta S  Delta BS Result
+------------------------------------------------------------------------------------------
+aha-mont64              1077900      1077900         0         0         0 PASS
+crc32                   1161637      1161637         0         0         0 PASS
+edn                     1077031      1077031         0         0         0 PASS
+huffbench               1185833      1185833         0         0         0 PASS
+matmult-int             1642909      1642909         0         0         0 PASS
+minver                  1262656      1262656         0         0         0 PASS
+nettle-aes              1058815      1058815         0         0         0 PASS
+nettle-sha256           1051641      1051641         0         0         0 PASS
+nsichneu                1607625      1607625         0         0         0 PASS
+picojpeg                 807703       807703         0         0         0 PASS
+qrduino                 1228823      1228823         0         0         0 PASS
+sglib-combined          1279366      1279366         0         0         0 PASS
+slre                    1180035      1180035         0         0         0 PASS
+st                      1585699      1585699         0         0         0 PASS
+statemate               1093957      1093957         0         0         0 PASS
+ud                      1224422      1224422         0         0         0 PASS
+wikisort                4383985      4383985         0         0         0 PASS
+==========================================================================================
+SODOR_C M2 VALIDATION PASSED: 17 / 17
+FAILED: 0 / 17

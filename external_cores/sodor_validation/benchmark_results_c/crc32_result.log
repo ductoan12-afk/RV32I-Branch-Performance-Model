@@ -1,0 +1,17 @@
+START: cycle=43122
+
+===== SODOR RESULT =====
+Cycles       = 1161637
+Retired      = 995632
+Branches     = 27676
+Taken        = 27647
+Total stall  = 27648
+Branch stall = 0
+STOP stall   = 0
+Full stall   = 0
+REPORT MMIO: 000000a5
+REPORT SIGNATURE: PASS
+EMBENCH: PASS
+
+SODOR_BENCHMARK: PASS
+- tb_sodor_c_benchmark.sv:271: Verilog $finish

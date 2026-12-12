@@ -1,0 +1,21 @@
+Benchmark             Retired     Branch      Taken   Status
+-----------------------------------------------------------------
+aha-mont64             957161     150771     112657     PASS
+crc32                  995632      27676      27647     PASS
+edn                    854776     282653     195853     PASS
+huffbench              993900     212997     136067     PASS
+matmult-int           1286800     403167     285675     PASS
+minver                1004921     277120     181465     PASS
+nettle-aes            1024262      40206      19991     PASS
+nettle-sha256         1000548      30133      27755     PASS
+nsichneu               981755     337501      81540     PASS
+picojpeg               728604      70496      56392     PASS
+qrduino               1017928     208357     122673     PASS
+sglib-combined        1003367     203611      94549     PASS
+slre                   995352     203785      78833     PASS
+st                    1273954     367190     239035     PASS
+statemate              976076      94129      78015     PASS
+ud                     988177     200837      94871     PASS
+wikisort              3429900     857961     567455     PASS
+-----------------------------------------------------------------
+TOTAL: 17/17 PASS

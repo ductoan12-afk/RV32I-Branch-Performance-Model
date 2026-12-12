@@ -1,0 +1,50 @@
+Benchmark: qrduino
+ROI instructions: 1017928
+Base architecture: ArchitectureConfig(name='C2', branch_stage='ID', id_forwarding=('EX', 'WB'), branch_penalty=2, jump_penalty=3, ex_forwarding=('MEM', 'WB'), rf_wb_bypass=True, common_load_use_guard=True, startup_overhead=None)
+
+===========================================================================
+RF_WB_BYPASS = True
+===========================================================================
+ Penalty      TotalS     BranchS    NonBranchS     StopS
+       1       96776       87518          9258         0
+       2       96776       87518          9258         0
+       3       96776       87518          9258         0
+
+Delta total stalls:
+P1 - P2: 0
+P2 - P3: 0
+
+Instructions with changed stalls:
+P1 vs P2: 0
+P2 vs P3: 0
+
+First differing instructions:
+None
+
+===========================================================================
+RF_WB_BYPASS = False
+===========================================================================
+ Penalty      TotalS     BranchS    NonBranchS     StopS
+       1      171790       87318         84472         0
+       2      169474       87318         82156         0
+       3      169474       87318         82156         0
+
+Delta total stalls:
+P1 - P2: 2316
+P2 - P3: 0
+
+Instructions with changed stalls:
+P1 vs P2: 2316
+P2 vs P3: 0
+
+First differing instructions:
+1026583 0x80003690 LB 1 0 0
+1026589 0x80003690 LB 1 0 0
+1026595 0x80003690 LB 1 0 0
+1026601 0x80003690 LB 1 0 0
+1026607 0x80003690 LB 1 0 0
+1026613 0x80003690 LB 1 0 0
+1026619 0x80003690 LB 1 0 0
+1026625 0x80003690 LB 1 0 0
+1026631 0x80003690 LB 1 0 0
+1026637 0x80003690 LB 1 0 0

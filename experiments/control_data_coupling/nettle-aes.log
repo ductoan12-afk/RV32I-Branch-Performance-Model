@@ -1,0 +1,50 @@
+Benchmark: nettle-aes
+ROI instructions: 1024262
+Base architecture: ArchitectureConfig(name='C2', branch_stage='ID', id_forwarding=('EX', 'WB'), branch_penalty=2, jump_penalty=3, ex_forwarding=('MEM', 'WB'), rf_wb_bypass=True, common_load_use_guard=True, startup_overhead=None)
+
+===========================================================================
+RF_WB_BYPASS = True
+===========================================================================
+ Penalty      TotalS     BranchS    NonBranchS     StopS
+       1       10931       10931             0         0
+       2       10931       10931             0         0
+       3       10931       10931             0         0
+
+Delta total stalls:
+P1 - P2: 0
+P2 - P3: 0
+
+Instructions with changed stalls:
+P1 vs P2: 0
+P2 vs P3: 0
+
+First differing instructions:
+None
+
+===========================================================================
+RF_WB_BYPASS = False
+===========================================================================
+ Penalty      TotalS     BranchS    NonBranchS     StopS
+       1       47669       10931         36738         0
+       2       47431       10931         36500         0
+       3       47431       10931         36500         0
+
+Delta total stalls:
+P1 - P2: 238
+P2 - P3: 0
+
+Instructions with changed stalls:
+P1 vs P2: 238
+P2 vs P3: 0
+
+First differing instructions:
+62375 0x80000d80 SRLI 1 0 0
+62747 0x80000d80 SRLI 1 0 0
+63185 0x80000d80 SRLI 1 0 0
+63635 0x80000d80 SRLI 1 0 0
+64137 0x80000d80 SRLI 1 0 0
+64653 0x80000d80 SRLI 1 0 0
+65171 0x80000d80 SRLI 1 0 0
+91638 0x80000d80 SRLI 1 0 0
+92010 0x80000d80 SRLI 1 0 0
+92448 0x80000d80 SRLI 1 0 0

@@ -1,0 +1,50 @@
+Benchmark: nettle-sha256
+ROI instructions: 1000548
+Base architecture: ArchitectureConfig(name='C2', branch_stage='ID', id_forwarding=('EX', 'WB'), branch_penalty=2, jump_penalty=3, ex_forwarding=('MEM', 'WB'), rf_wb_bypass=True, common_load_use_guard=True, startup_overhead=None)
+
+===========================================================================
+RF_WB_BYPASS = True
+===========================================================================
+ Penalty      TotalS     BranchS    NonBranchS     StopS
+       1       32940       14580         18360         0
+       2       32940       14580         18360         0
+       3       32940       14580         18360         0
+
+Delta total stalls:
+P1 - P2: 0
+P2 - P3: 0
+
+Instructions with changed stalls:
+P1 vs P2: 0
+P2 vs P3: 0
+
+First differing instructions:
+None
+
+===========================================================================
+RF_WB_BYPASS = False
+===========================================================================
+ Penalty      TotalS     BranchS    NonBranchS     StopS
+       1      110377       14580         95797         0
+       2       97525       14580         82945         0
+       3       97525       14580         82945         0
+
+Delta total stalls:
+P1 - P2: 12852
+P2 - P3: 0
+
+Instructions with changed stalls:
+P1 vs P2: 12852
+P2 vs P3: 0
+
+First differing instructions:
+9639 0x80001da4 LB 1 0 0
+9645 0x80001da4 LB 1 0 0
+9651 0x80001da4 LB 1 0 0
+9657 0x80001da4 LB 1 0 0
+9663 0x80001da4 LB 1 0 0
+9669 0x80001da4 LB 1 0 0
+9675 0x80001da4 LB 1 0 0
+9681 0x80001da4 LB 1 0 0
+9687 0x80001da4 LB 1 0 0
+9693 0x80001da4 LB 1 0 0

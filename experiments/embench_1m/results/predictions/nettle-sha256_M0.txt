@@ -1,0 +1,29 @@
+CPU  Retired Branches Taken TakenEff Saved Cycles CPI
+A    1000548    30133 27755    27755     0 1109640 1.109032
+C    1000548    30133 27755    27755 27755 1081885 1.081292
+C1   1000548    30133 27755    27755 27755 1081885 1.081292
+C2   1000548    30133 27755    27755 27755 1081885 1.081292
+C3   1000548    30133 27755    27755 27755 1081885 1.081292
+	Command being timed: "python3 model_m0.py /home/ductoan/Branch_Performance_Model/traces/spike/embench_1m/nettle-sha256.csv --baseline-cycles 1109640"
+	User time (seconds): 8.06
+	System time (seconds): 0.44
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.53
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 536800
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 134777
+	Voluntary context switches: 1
+	Involuntary context switches: 30
+	Swaps: 0
+	File system inputs: 70896
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

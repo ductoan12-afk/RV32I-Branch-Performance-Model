@@ -1,0 +1,50 @@
+Benchmark: huffbench
+ROI instructions: 993900
+Base architecture: ArchitectureConfig(name='C2', branch_stage='ID', id_forwarding=('EX', 'WB'), branch_penalty=2, jump_penalty=3, ex_forwarding=('MEM', 'WB'), rf_wb_bypass=True, common_load_use_guard=True, startup_overhead=None)
+
+===========================================================================
+RF_WB_BYPASS = True
+===========================================================================
+ Penalty      TotalS     BranchS    NonBranchS     StopS
+       1       77604       58840         18764         0
+       2       77604       58840         18764         0
+       3       77604       58840         18764         0
+
+Delta total stalls:
+P1 - P2: 0
+P2 - P3: 0
+
+Instructions with changed stalls:
+P1 vs P2: 0
+P2 vs P3: 0
+
+First differing instructions:
+None
+
+===========================================================================
+RF_WB_BYPASS = False
+===========================================================================
+ Penalty      TotalS     BranchS    NonBranchS     StopS
+       1      159889       58464        101425         0
+       2      128057       58464         69593         0
+       3      128057       58464         69593         0
+
+Delta total stalls:
+P1 - P2: 31832
+P2 - P3: 0
+
+Instructions with changed stalls:
+P1 vs P2: 31832
+P2 vs P3: 0
+
+First differing instructions:
+257287 0x80000c94 LB 1 0 0
+257293 0x80000c94 LB 1 0 0
+257299 0x80000c94 LB 1 0 0
+257305 0x80000c94 LB 1 0 0
+257311 0x80000c94 LB 1 0 0
+257317 0x80000c94 LB 1 0 0
+257323 0x80000c94 LB 1 0 0
+257329 0x80000c94 LB 1 0 0
+257335 0x80000c94 LB 1 0 0
+257341 0x80000c94 LB 1 0 0

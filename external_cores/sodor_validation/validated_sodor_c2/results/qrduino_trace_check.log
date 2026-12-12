@@ -1,0 +1,10 @@
+===== TRACE COMPARISON =====
+Matched instructions = 2044134
+ROI retired          = 1017928
+ROI branches         = 208357
+ROI taken            = 122673
+PC mismatches        = 0
+Instruction mismatch = 0
+Outcome mismatches   = 0
+Marker mismatches    = 0
+TRACE COMPARISON: PASS

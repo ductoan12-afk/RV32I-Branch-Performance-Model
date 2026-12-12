@@ -1,0 +1,29 @@
+CPU  Retired Branches Taken TakenEff Saved Cycles CPI
+A    1017928   208357 122673   122673     0 1511533 1.484912
+C    1017928   208357 122673   122673 122673 1388860 1.364399
+C1   1017928   208357 122673   122673 122673 1388860 1.364399
+C2   1017928   208357 122673   122673 122673 1388860 1.364399
+C3   1017928   208357 122673   122673 122673 1388860 1.364399
+	Command being timed: "python3 model_m0.py /home/ductoan/Branch_Performance_Model/traces/spike/embench_1m/qrduino.csv --baseline-cycles 1511533"
+	User time (seconds): 16.36
+	System time (seconds): 1.00
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:17.38
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1080932
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 270894
+	Voluntary context switches: 2
+	Involuntary context switches: 63
+	Swaps: 0
+	File system inputs: 146400
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

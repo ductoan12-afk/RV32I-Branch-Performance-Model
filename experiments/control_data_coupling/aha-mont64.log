@@ -1,0 +1,50 @@
+Benchmark: aha-mont64
+ROI instructions: 957161
+Base architecture: ArchitectureConfig(name='C2', branch_stage='ID', id_forwarding=('EX', 'WB'), branch_penalty=2, jump_penalty=3, ex_forwarding=('MEM', 'WB'), rf_wb_bypass=True, common_load_use_guard=True, startup_overhead=None)
+
+===========================================================================
+RF_WB_BYPASS = True
+===========================================================================
+ Penalty      TotalS     BranchS    NonBranchS     StopS
+       1       53398       53398             0         0
+       2       53398       53398             0         0
+       3       53398       53398             0         0
+
+Delta total stalls:
+P1 - P2: 0
+P2 - P3: 0
+
+Instructions with changed stalls:
+P1 vs P2: 0
+P2 vs P3: 0
+
+First differing instructions:
+None
+
+===========================================================================
+RF_WB_BYPASS = False
+===========================================================================
+ Penalty      TotalS     BranchS    NonBranchS     StopS
+       1       56446       53398          3048         0
+       2       56332       53398          2934         0
+       3       56332       53398          2934         0
+
+Delta total stalls:
+P1 - P2: 114
+P2 - P3: 0
+
+Instructions with changed stalls:
+P1 vs P2: 114
+P2 vs P3: 0
+
+First differing instructions:
+42671 0x8000040c AND 1 0 0
+46245 0x8000040c AND 1 0 0
+49714 0x8000040c AND 1 0 0
+67820 0x8000040c AND 1 0 0
+71394 0x8000040c AND 1 0 0
+74863 0x8000040c AND 1 0 0
+92969 0x8000040c AND 1 0 0
+96543 0x8000040c AND 1 0 0
+100012 0x8000040c AND 1 0 0
+118118 0x8000040c AND 1 0 0
