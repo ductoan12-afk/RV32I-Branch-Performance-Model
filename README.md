@@ -1,6 +1,4 @@
-# Early Conditional-Branch Resolution in Five-Stage RV32I Processors
-
-**Differential Performance Prediction and Control–Data Hazard Coupling**
+# Exact Differential Cycle Prediction and Control–Data Hazard Coupling for Early Branch Resolution in Five-Stage RV32I Processors
 
 Research artifact accompanying the manuscript of the same title.
 
@@ -59,7 +57,8 @@ The model-based coupling analysis identifies 148,143 additional stall cycles acr
 │   ├── benchmark_results*/
 │   └── original_build_logs/
 ├── rtl/fpga/                      # Custom processor Vivado projects
-└── fpga_timing/                   # Post-route timing evidence
+├── fpga_timing/                   # Earlier post-route timing evidence
+└── evidence/paper/               # Final RF1 design hashes, report excerpts and ILA captures
 ```
 
 ### Mapping to manuscript results
@@ -68,15 +67,15 @@ The section, table and figure numbers below refer to the accompanying manuscript
 
 | Manuscript reference | Experimental result | Artifact location |
 |---|---|---|
-| §6.1.1; Fig. 5 | Synthetic branch workloads | `experiments/synthetic_branch/results/` |
-| §6.1.2; Table 6 | Directed dependency tests | `experiments/directed_dependency/results/directed_dependency_results.csv`; `experiments/D1_*`, `experiments/D2_*`, `experiments/D3_*` |
-| §6.1.3; Figs. 6–7 | Synthetic dependency and mixed-hazard workloads | `experiments/synthetic_dependency/results/` |
-| §6.1.4; Fig. 8 | Register-file availability | `experiments/coremark/results/` (RF1/RF4 results) |
-| §6.2.1; Tables 7–8 | CoreMark cycle and stall predictions | `experiments/coremark/results/`; `coremark_m1_error_C2.csv`, `coremark_m1_error_C3.csv` |
-| §6.2.2; Fig. 9 and Table 9 | Embench-IoT prediction accuracy | `experiments/embench_1m/results/` (`cpu_a_measured.csv`, `predictions_summary.csv`, `fpga_validation_reconstructed.csv`) |
-| §6.3; Table 10 | Sodor cross-validation | `external_cores/sodor_validation/benchmark_results_all_models/accuracy_summary.csv` and `predictions_summary.csv`; individual `benchmark_results*` validation directories |
-| §6.4; Table 11 and Fig. 10 | Control–data hazard coupling | `experiments/control_data_coupling/`; `experiments/embench_1m/results/coupling/sensitivity.log` and `pattern_validation.log` |
-| §6.5; Table 12 | Frequency-aware evaluation | `fpga_timing/`; `experiments/coremark/results/` |
+| §6.1; Fig. 4 | Directed and synthetic workloads | `experiments/directed_dependency/results/`; `experiments/synthetic_branch/results/`; `experiments/synthetic_dependency/results/` |
+| §6.2 | Register-file availability | `experiments/coremark/results/coremark_register_file_results.csv`; `evidence/paper/CoreMark_RF4_validation.csv` |
+| §6.3; Table 2 | CoreMark RF1 and prediction errors | `experiments/coremark/results/coremark_iter10_results.csv` |
+| §6.4; Table 3, Fig. 5 | Prediction accuracy | `evidence/paper/Embench_FPGA_validation.csv`; `experiments/embench_1m/results/`; `external_cores/sodor_validation/benchmark_results_all_models/` |
+| §6.5; Fig. 6 | Control–data hazard coupling | `experiments/control_data_coupling/`; `experiments/embench_1m/results/coupling/` |
+| §6.6; Table 4, Fig. 7 | RF1 timing and resource utilization | `evidence/paper/rf1.csv`; `evidence/paper/CPU_*/`; `experiments/coremark/results/` |
+| §6.7; Fig. 8 | Break-even frequency | RF1 CoreMark and Embench cycle counts; `evidence/paper/rf1.csv` |
+| §6.8; Table 5 | First-order BTFN estimates | `evidence/paper/btfn.py`; archived Spike traces |
+| §6.9; Table 6 | Open-source core comparison | RF1 resources and CoreMark results; external references in manuscript |
 
 The tree describes the research archive. Distribution of hardware and third-party materials is governed by Section 8.
 
@@ -261,13 +260,24 @@ The following timing-compliant operating points are documented by the archived p
 | C2 | 125 |
 | C3 | 149 |
 
-The directories under `fpga_timing/` contain the corresponding timing reports and retained implementation evidence. Execution time is obtained by dividing the cycle count by the operating clock frequency. These frequencies describe the documented implementations and operating points, rather than a device-independent maximum frequency.
+The final report excerpts are in `evidence/paper/CPU_*/`, superseding earlier reports retained under `fpga_timing/` for the manuscript. LUT and FF counts are for the CPU subsystem (`u_cpu_demo`), including local memories and peripherals and excluding the ILA and debug hub. WNS and WHS are for the routed instrumented design. Execution time is obtained by dividing the cycle count by the operating clock frequency. These frequencies describe the documented implementations and operating points, rather than a device-independent maximum frequency.
 
 ## 7. Data provenance and interpretation
 
-The artifact distinguishes architectural traces, model predictions, reference measurements and validation records. For the custom Embench-IoT evaluation, `cpu_a_measured.csv` contains measured baseline counters and `predictions_summary.csv` contains model outputs. All 68 target configurations were validated using Vivado ILA, with exact agreement between the observed FPGA counters and M2 predictions, as reported by the researcher.
+The artifact distinguishes architectural traces, model predictions and independent reference measurements. The final 68 Embench-IoT target runs (four RF1 targets by 17 workloads) are documented by saved raw ILA captures and a comparison table in [evidence/paper](evidence/paper/README.md). All six counters agree with their respective reference values (cycles and two stall metrics against M2; retired, branch and taken counts against CPU A). Five saved RF4 CoreMark captures independently check both stall metrics across the five processors. CPU A baseline Embench measurements and RF1 CoreMark measurements use archived counter tables. Individual captures are unavailable for some earlier experiments.
 
-`fpga_validation_reconstructed.csv` summarizes those reported matches using the corresponding M2 values; raw target ILA captures were not retained. The reconstructed table is not an independent measurement reference for computing prediction accuracy. Independent Sodor simulation counters are preserved in the `sodor_*_validation.csv` tables. The FPGA timing reports document the reported operating points.
+The older `fpga_validation_reconstructed.csv` is retained for historical context only; it reconstructs reported observations from model values and is not an independent measurement reference. Use the new capture-derived table for the manuscript. Independent Sodor simulation counters are preserved in the `sodor_*_validation.csv` tables. The 102 target cycle predictions exclude baselines; the 136 cases for each stall metric include baselines. The 5 RF4 CoreMark captures are a separate experiment.
+
+Run the evidence verifier from the repository root:
+
+```bash
+python3 evidence/paper/verify.py
+```
+
+This checks archive and capture SHA-256 values, the six captured counters, timing closure, subsystem resource counts and 130 RF1 source/configuration hashes. It does not rerun Vivado or RTL simulation. The checked-in FPGA projects correspond to RF1; the RF4 captures and archived model configuration are provided separately. An independently archived RF4 project snapshot is not included in this update.
+
+For the first-order BTFN estimate, run `python3 evidence/paper/btfn.py` with the original compressed traces in place. This analysis holds stalls and operating frequencies fixed and does not represent a hardware implementation of BTFN.
+
 
 ## 8. Licensing and third-party software
 
@@ -277,4 +287,5 @@ The artifact distinguishes architectural traces, model predictions, reference me
 - **Vivado:** Xilinx/AMD IP, generated outputs and design checkpoints are subject to the applicable vendor terms. Recreate IP products using the licensed Vivado environment; distribute vendor-generated materials only where permitted.
 
 Third-party components retain their original licenses. No repository-wide license is granted by this README. Distribution of original research code and hardware designs is subject to the rights holders' authorization.
+
 

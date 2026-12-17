@@ -1,0 +1,8 @@
+Final RF1 numeric excerpt from Vivado post-route timing summary
+WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      0.025        0.000                      0                 8582        0.056        0.000                      0                 8566        1.100        0.000                       0                  3948  
+All user specified timing constraints are met.
+clk_out1_clk_wiz_0                                                                        {0.000 3.623}        7.246           138.000
+Data Path Delay:        6.864ns  (logic 2.533ns (36.903%)  route 4.331ns (63.097%))
+Logic Levels:           12  (CARRY4=2 LUT3=1 LUT4=1 LUT5=3 LUT6=5)

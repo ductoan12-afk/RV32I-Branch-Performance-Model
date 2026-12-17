@@ -554,7 +554,6 @@ module riscv_pipelined (
         .RdE       (RdE),
         .RdM       (RdM),
         .RdW       (RdW),
-        .regwriteE (regwriteE),
         .regwriteM (regwriteM),
         .regwriteW (regwriteW),
         .result_srcE(result_srcE),
