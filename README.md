@@ -20,6 +20,18 @@ The manuscript reports exact M2 cycle-count predictions for all 102 Embench-IoT 
 
 The model-based coupling analysis identifies 148,143 additional stall cycles across the 17 workloads when the taken-branch penalty decreases from two cycles to one under the studied C2 configuration with `rho = 0`. This offsets 6.17% of aggregate nominal cycle savings and up to 46.31% for an individual workload (nettle-sha256). The frequency-aware CoreMark evaluation identifies CPU C1 as the fastest of the five evaluated FPGA operating points, illustrating why a lower cycle count alone does not guarantee a lower execution time.
 
+### Supplementary evidence (18 December 2026)
+
+The original RF1/RF4 RTL, cycle measurements and timing-closed operating points are unchanged. The following directories add separate supporting experiments:
+
+| Directory | Evidence |
+|---|---|
+| [fpga_multiseed/](fpga_multiseed/) | Forty routed RF1 implementations (five cores × eight placer directives), original reports, consolidated CSVs, analysis and Vivado replay/export scripts. Thirty runs meet their configured timing constraints. Slack-derived frequency and execution-time estimates are sensitivity results, not new hardware-verified operating frequencies. |
+| [runtime/](runtime/) | Supplied M2 and Verilator runtime table for 17 Embench-IoT workloads, with a recorded-counter consistency check and clear measurement-scope limitations. |
+| [asic_sky130/](asic_sky130/) | Supplementary Yosys/ABC SKY130 pre-layout synthesis and timing artifacts, including five compressed original netlists, source scripts and CSVs. This archive does not substantiate the newer OpenROAD physical-design experiment; see its README for provenance and reproduction limitations. |
+
+From the repository root, run `python fpga_multiseed/verify.py`, `python runtime/verify.py`, and `sha256sum -c supplementary_evidence.sha256` to check and regenerate the report-derived statistics and verify the archived files.
+
 ## 2. Repository structure
 
 ```text

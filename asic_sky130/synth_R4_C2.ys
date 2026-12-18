@@ -1,0 +1,30 @@
+read_verilog /root/claude-science-work/claude-042486f3/.cache/asic/stubs.v
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/Alu_decoder.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/Branch_Comparator.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/Controller.sv
+read_verilog -sv -lib /root/claude-science-work/claude-042486f3/.cache/asic/C2/Data_memory_mmio_fpga.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/Hazard_Unit.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/Main_decoder.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/Register_file.sv
+read_verilog -sv -lib /root/claude-science-work/claude-042486f3/.cache/asic/C2/UART_RX.sv
+read_verilog -sv -lib /root/claude-science-work/claude-042486f3/.cache/asic/C2/UART_TX.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/adder.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/alu.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/extend.sv
+read_verilog -sv -lib /root/claude-science-work/claude-042486f3/.cache/asic/C2/fpga_test_loader.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/mux2.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/mux3.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/mux4.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/reg_ex_mem.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/reg_id_ex.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/reg_if_id.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/reg_mem_wb.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/riscv_pipelined.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/asic/C2/rv32i_top_mmio_demo.sv
+hierarchy -check -top rv32i_top_mmio_demo
+synth -flatten -top rv32i_top_mmio_demo
+dfflibmap -liberty /home/claude/pdk/orfs/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -dont_use *lpflow* -dont_use *probe* -dont_use *clkbuf* -dont_use *_0 -liberty /home/claude/pdk/orfs/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib -fast
+opt_clean
+tee -q -o /root/claude-science-work/claude-042486f3/.cache/asic/C2/stat_R5_fast.txt stat -liberty /home/claude/pdk/orfs/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_json /root/claude-science-work/claude-042486f3/.cache/asic/C2/flat.json
