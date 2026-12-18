@@ -1,0 +1,20 @@
+# Embench-IoT
+
+[Experiment index](../README.md) · [Results map](../../docs/RESULTS.md)
+
+Seventeen workloads provide the independent FPGA and Sodor comparison. Each workload uses a measured CPU A baseline for custom-core differential prediction.
+
+| Record | Role |
+|---|---|
+| [Baseline FPGA counters](results/cpu_a_measured.csv) | Measured CPU A input |
+| [Spike consistency check](results/cpu_a_spike_check.txt) | Baseline architectural counter agreement |
+| [Prediction summary](results/predictions_summary.csv) | M0/M1/M2 results for five custom cores |
+| [RF1 target capture comparisons](../../evidence/paper/Embench_FPGA_validation.csv) | Independent target observations |
+| [Raw target ILA archive](../../evidence/paper/Embench_FPGA_validation.zip) | 68 saved captures |
+| [Coupling sensitivity](results/coupling/sensitivity.log) | Model-based sweep |
+| [Sodor validation](../../external_cores/sodor_validation/) | Independent RTL comparison |
+| [Spike traces](../../traces/spike/embench_1m/) | Compressed architectural inputs |
+
+[Source](src/), [FPGA builds](build_fpga/), [Spike builds](build_spike/), [calibration](calibration/), [platform port](port/) and [support](support/) are included.
+
+After extracting traces, run `bash experiments/embench_1m/run_models_all.sh` from repository root in a working copy. The runner emits individual logs, not a new consolidated summary. The older [reconstructed table](results/fpga_validation_reconstructed.csv) is retained for provenance only and is not independent measurement evidence.

@@ -1,21 +1,36 @@
-# Final manuscript evidence
+# Primary FPGA evidence
 
-Supporting records for *Exact Differential Cycle Prediction and Control–Data Hazard Coupling for Early Branch Resolution in Five-Stage RV32I Processors*.
+[Repository home](../../README.md) · [Results map](../../docs/RESULTS.md) · [Provenance](../../docs/PROVENANCE.md)
 
-| Record | Scope |
-|---|---|
-| `Embench_FPGA_validation.zip` / `.csv` | 68 saved RF1 ILA target captures; six counters and model/reference comparisons |
-| `CoreMark_RF4_validation.zip` / `.csv` | Five saved RF4 ILA captures, ten iterations; both stall metrics compared with archived FPGA and M2 totals |
-| `CPU_A/`, `CPU_C/`, `CPU_C1/`, `CPU_C2/`, `CPU_C3/` | Final RF1 numerical excerpts from routed timing summaries and hierarchical resource reports |
-| `rf1.csv` | Table 4 values; CPU subsystem resource scope, routed design timing scope |
-| `design.sha256` | 130 RF1 synthesizable SystemVerilog, XDC and IP configuration files; CRLF normalized to LF |
-| `verify.py` | Independent reading of the captured counter data, report and design hash checks |
-| `btfn.py` | Trace-based first-order BTFN analysis |
+## Captured counters
+
+| Experiment | Comparison table | Raw archive |
+|---|---|---|
+| Embench-IoT RF1 targets (68 captures) | [Six-counter comparison](Embench_FPGA_validation.csv) | [ILA captures](Embench_FPGA_validation.zip) |
+| CoreMark RF4 (five captures) | [Stall-metric comparison](CoreMark_RF4_validation.csv) | [ILA captures](CoreMark_RF4_validation.zip) |
+
+CPU A baseline measurements and RF1 CoreMark totals are available in the [Embench baseline table](../../experiments/embench_1m/results/cpu_a_measured.csv) and [CoreMark results](../../experiments/coremark/results/coremark_iter10_results.csv). Some earlier measurements do not have individual captures. RF4 uses rising-edge write without internal same-cycle WB bypass. Checked-in FPGA projects and the source manifest cover RF1.
+
+## Final RF1 post-route timing and resources
+
+[RF1 table](rf1.csv) provides the values for manuscript Table IV. Report excerpts retain timing, path-delay and hierarchy resource metrics. Full original reports for the selected operating points remain with the experiment owners; the subsequent [40-run placement archive](../../fpga_multiseed/) provides full reports for the placement study.
+
+| CPU | Timing summary | Hierarchical utilization |
+|---|---|---|
+| A | [Report](CPU_A/timing_summary.rpt) | [Report](CPU_A/utilization_hierarchical.rpt) |
+| C | [Report](CPU_C/timing_summary.rpt) | [Report](CPU_C/utilization_hierarchical.rpt) |
+| C1 | [Report](CPU_C1/timing_summary.rpt) | [Report](CPU_C1/utilization_hierarchical.rpt) |
+| C2 | [Report](CPU_C2/timing_summary.rpt) | [Report](CPU_C2/utilization_hierarchical.rpt) |
+| C3 | [Report](CPU_C3/timing_summary.rpt) | [Report](CPU_C3/utilization_hierarchical.rpt) |
+
+LUT and FF values cover the CPU subsystem alone (processor, memories, local peripherals; excluding external debug logic). Timing is for the routed instrumented design. Frequencies are timing-compliant operating points, not a proof of a global maximum. [design.sha256](design.sha256) identifies 130 RF1 SystemVerilog, XDC and IP configuration files with normalized LF line endings.
 
 ## Verification
 
-From the repository root run `python3 evidence/paper/verify.py`. The ILA CSV format includes a radix metadata row before numeric samples. The verifier reads the recorded `perf_done` sample (512), verifies the archive and per-capture hashes and compares the six counters. The public report excerpts retain timing, path-delay and subsystem resource metrics; detailed original reports are retained privately.
+From the repository root:
 
-CPU A baseline and RF1 CoreMark totals are archived in the corresponding experiment result directories. The final Embench target captures supersede the earlier reconstruction table as independent evidence. RF4 captures preserve measured counter results; the RF4 model uses rising-edge write without internal same-cycle WB bypass. The source manifest covers RF1 only. The selected frequencies are the reported timing-compliant implemented operating points, not a proof of a global hardware maximum.
+```bash
+python3 evidence/paper/verify.py
+```
 
-The verifier checks saved records; full FPGA reproduction requires Vivado 2019.2, VC707 and the benchmark loading workflow. To rerun the models and Sodor simulations, follow the main README. For BTFN, use `python3 evidence/paper/btfn.py`; the script reads the compressed Spike traces, counts only conditional branches inside the ROI and uses the fixed-stall first-order model of Section 6.8.
+The verifier reads the saved ILA CSV radix metadata and the recorded `perf_done` sample (512), verifies archive and capture hashes, checks the counters and compares RF1 timing/resource metrics and source hashes. This verifies saved evidence; it does not perform FPGA measurements. [btfn.py](btfn.py) separately computes first-order BTFN estimates (VI-I) from compressed Spike traces with fixed stalls and frequencies.
