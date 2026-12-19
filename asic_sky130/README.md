@@ -2,9 +2,20 @@
 
 This directory preserves the supplied **pre-layout** SKY130 synthesis cross-check, separate from the FPGA results and from the newer OpenROAD physical-design experiment in the manuscript. It is not the evidence for the manuscript's OpenROAD/global-routing Table V. No OpenROAD reports are asserted to be present here.
 
+## Recorded synthesis configuration
+
+The following configuration is transcribed from the contributor's original synthesis notes. See the reproduction limitations below for discrepancies between the described R4 recipe and the supplied scripts.
+
+- Library: `sky130_fd_sc_hd__tt_025C_1v80.lib` (OpenROAD-flow-scripts, commit 1ee90fe7a1193170f59c69f67efd7c32da777b1f).
+- Tool: Yosys 0.72 (yowasp-yosys 0.72.0.0.post1310) with ABC.
+- RTL: `rtl/fpga/CPU_*` of repository commit 92bed9d; memories, clock wizard, UART and loader black-boxed (`stubs.v`, read with `-lib`).
+- Recipes: R1 default ABC liberty script; R2 `strash;map`; R3 `strash;dch,-f;map;topo;upsize;dnsize`; R4 `strash;dch,-f;map;topo;buffer,-p;upsize;dnsize` (`synth_R4_*.ys`).
+  Cells excluded: `*lpflow*`, `*probe*`, `*clkbuf*`, `*_0`.
+- Timing: `sta_sky130.py` (NLDM tables, pin cap + 1 fF per sink, 0.1 ns start transition, `setup_rising` at flip-flops; memory outputs ideal). Pre-layout, no placement or clock tree.
+- Results: `asic_sky130_recipes.csv`, `asic_sky130_breakeven.csv` (CoreMark cycles from Table II).
+
 ## Files and provenance
 
-- [README_original.md](README_original.md): contributor's original description, including library and RTL revision.
 - [asic_sky130_recipes.csv](asic_sky130_recipes.csv), [asic_sky130_breakeven.csv](asic_sky130_breakeven.csv), [asic_sky130_sweep.csv](asic_sky130_sweep.csv): original supplied tables.
 - `synth_R4_*.ys`: supplied Yosys scripts; `stubs.v` and `sta_sky130.py`: supplied black-box definitions and timing estimator.
 - [netlists/](netlists/): five original JSON netlists compressed individually with gzip (lossless); decompress using `gzip -dk netlists/*.json.gz`. The JSON creator identifies Yosys 0.72. [netlists/SHA256SUMS.uncompressed](netlists/SHA256SUMS.uncompressed) records hashes of the original uncompressed bytes.
