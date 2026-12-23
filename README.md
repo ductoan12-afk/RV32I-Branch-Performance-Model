@@ -14,7 +14,7 @@ The study predicts the cycle-count difference between a measured EX-resolution b
 | C2 | ID | EX, WB | 2 |
 | C3 | ID | WB | 2 |
 
-All five retain common EX-stage forwarding, the load-use interlock and EX-stage JAL/JALR resolution. For register-file policies, Sodor parameters and detailed model assumptions, see [Reproduction guide](docs/REPRODUCE.md).
+All five retain common EX-stage forwarding, the load-use interlock and EX-stage JAL/JALR resolution. For the author-confirmed RF4 register-file substitution, see [register-file variants](rtl/register_file_variants/). For register-file policies, Sodor parameters and detailed model assumptions, see [Reproduction guide](docs/REPRODUCE.md).
 
 ## Key results
 

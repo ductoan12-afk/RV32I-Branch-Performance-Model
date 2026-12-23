@@ -9,7 +9,7 @@
 | Embench-IoT RF1 targets (68 captures) | [Six-counter comparison](Embench_FPGA_validation.csv) | [ILA captures](Embench_FPGA_validation.zip) |
 | CoreMark RF4 (five captures) | [Stall-metric comparison](CoreMark_RF4_validation.csv) | [ILA captures](CoreMark_RF4_validation.zip) |
 
-CPU A baseline measurements and RF1 CoreMark totals are available in the [Embench baseline table](../../experiments/embench_1m/results/cpu_a_measured.csv) and [CoreMark results](../../experiments/coremark/results/coremark_iter10_results.csv). Some earlier measurements do not have individual captures. RF4 uses rising-edge write without internal same-cycle WB bypass. Checked-in FPGA projects and the source manifest cover RF1.
+CPU A baseline measurements and RF1 CoreMark totals are available in the [Embench baseline table](../../experiments/embench_1m/results/cpu_a_measured.csv) and [CoreMark results](../../experiments/coremark/results/coremark_iter10_results.csv). Some earlier measurements do not have individual captures. RF4 uses rising-edge write without internal same-cycle WB bypass. Checked-in FPGA projects and the source manifest cover RF1. The author-supplied [RF4 register-file module and substitution guide](../../rtl/register_file_variants/) describe the recovered RF4 RTL; original full RF4 project snapshots are not included.
 
 ## Final RF1 post-route timing and resources
 

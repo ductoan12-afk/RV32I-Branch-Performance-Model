@@ -43,7 +43,7 @@ The [architecture module](../models/architecture_config.py) specifies control ga
 | RF3 | Falling | No | 1 |
 | RF4 | Rising | No | 0 |
 
-RF1–RF3 share effective readiness behavior in these implementations. The `_RF4` architecture suffix denotes rho = 0. By default the differential CLI uses CPU A with RF1 behavior and reports the five RF1 configurations. Use `--baseline-config A_RF4` only with a measured RF4 baseline cycle count. The opt-in `--all-configs` reproduces the historical ten-configuration reporting mode against a single baseline; RF4 output with an RF1 baseline is not RF4-baseline differential validation.
+RF1–RF3 share effective readiness behavior in these implementations. The `_RF4` architecture suffix denotes rho = 0. The author-supplied [RF4 register-file module and substitution guide](../rtl/register_file_variants/) document the single RTL change for all five custom cores. By default the differential CLI uses CPU A with RF1 behavior and reports the five RF1 configurations. Use `--baseline-config A_RF4` only with a measured RF4 baseline cycle count. The opt-in `--all-configs` reproduces the historical ten-configuration reporting mode against a single baseline; RF4 output with an RF1 baseline is not RF4-baseline differential validation.
 
 SODOR_A uses a two-cycle taken-branch gap; SODOR_C and SODOR_C2 use one cycle. All three use a two-cycle jump gap. Sodor prediction scripts supply these separate architecture parameters.
 
@@ -144,7 +144,7 @@ The build script accepts a `VERILATOR` environment variable or uses the executab
 2. Regenerate the clock-wizard and instruction-memory IP products. Do not modify the clock configuration, RTL or VC707 XDC constraints if reproducing Table IV.
 3. The default simulation top is a marker-based counter test (A and C) or the configuration-specific interaction suite (C1–C3). Select the dependency test tops in the same simulation fileset to exercise directed hazards.
 4. Run synthesis and implementation and inspect setup/hold slack, clocks and hierarchical subsystem utilization. Check the counter signals at the ROI boundary using ILA.
-5. To repeat a board workload, load its archived program image through the UART loader (115200 baud, 8N1). The original PC-side UART upload script has not yet been identified in this snapshot; the five RF4 project variants are also not yet included.
+5. To repeat a board workload, load its archived program image through the UART loader (115200 baud, 8N1). The original PC-side UART upload script has not yet been identified in this snapshot. To recreate an RF4 variant, follow the [RF4 substitution guide](../rtl/register_file_variants/) on a separate copy of the corresponding RF1 project. The recovered module has not been rerun in Vivado.
 
 Run `python3 tools/verify_rtl_layout.py` for a static project-reference and clock check. The relocated RF1 projects have not yet been opened or rerun in Vivado. For exact provenance, use the manuscript's [commit 92bed9d](https://github.com/ductoan12-afk/RV32I-Branch-Performance-Model/tree/92bed9dba1ac892655942e592ad2d5bafdaa43c6); it retains the original project hierarchy.
 
