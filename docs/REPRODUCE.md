@@ -20,7 +20,7 @@ Run commands from the repository root unless stated otherwise. Preserve compress
 python3 tools/verify_artifact.py
 ```
 
-This cross-platform command runs the model unit tests, final evidence verifier, placement-report verifier and runtime-counter verifier, checks the supplementary file hashes, and compares regenerated placement tables to the archived tables without overwriting them. Expected counts: 93 unit tests; 68 RF1 target and five RF4 captures; 130 RF1 source/configuration hashes; 40 routed FPGA runs; 17 runtime workload comparisons.
+This cross-platform command checks the five RF1 project layouts, runs the model unit tests, final evidence verifier, placement-report verifier and runtime-counter verifier, checks the supplementary file hashes, and compares regenerated placement tables to the archived tables without overwriting them. Expected counts: 93 unit tests; 68 RF1 target and five RF4 captures; 130 RF1 source/configuration hashes; 40 routed FPGA runs; 17 runtime workload comparisons.
 
 Individual commands, if needed:
 
@@ -129,7 +129,13 @@ The build script accepts a `VERILATOR` environment variable or uses the executab
 
 ## 7. FPGA implementation
 
-Open the corresponding [.xpr project](../rtl/fpga/) in Vivado 2019.2, generate the required IP products, and use the archived VC707 constraints. Use the UART loader with the appropriate benchmark image and observe the performance counters at the ROI boundary using ILA.
+1. Select a CPU from the [FPGA RTL index](../rtl/fpga/) and open its `CPU_*.xpr` in Vivado 2019.2 using a working copy.
+2. Regenerate the clock-wizard and instruction-memory IP products. Do not modify the clock configuration, RTL or VC707 XDC constraints if reproducing Table IV.
+3. The default simulation top is a marker-based counter test (A and C) or the configuration-specific interaction suite (C1–C3). Select the dependency test tops in the same simulation fileset to exercise directed hazards.
+4. Run synthesis and implementation and inspect setup/hold slack, clocks and hierarchical subsystem utilization. Check the counter signals at the ROI boundary using ILA.
+5. To repeat a board workload, load its archived program image through the UART loader (115200 baud, 8N1). The original PC-side UART upload script has not yet been identified in this snapshot; the five RF4 project variants are also not yet included.
+
+Run `python3 tools/verify_rtl_layout.py` for a static project-reference and clock check. The relocated RF1 projects have not yet been opened or rerun in Vivado. For exact provenance, use the manuscript's [commit 92bed9d](https://github.com/ductoan12-afk/RV32I-Branch-Performance-Model/tree/92bed9dba1ac892655942e592ad2d5bafdaa43c6); it retains the original project hierarchy.
 
 | CPU | Documented timing-compliant operating frequency |
 |---|---:|

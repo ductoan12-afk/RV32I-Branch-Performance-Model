@@ -4,6 +4,7 @@
 
 | Guide | Purpose |
 |---|---|
-| [Results and evidence map](RESULTS.md) | Sections III–VII of the accompanying paper, mapped to artifact files; update this index if the manuscript numbering changes |
+| [FPGA RTL index](../rtl/fpga/) | CPU A/C/C1/C2/C3 sources, simulation tests and Vivado projects |
+| [Results and evidence map](RESULTS.md) | Sections III–VII of the submitted paper, mapped to artifact files |
 | [Reproduction guide](REPRODUCE.md) | Requirements, verification, prediction and benchmark workflows |
 | [Data provenance and limitations](PROVENANCE.md) | Measurement scope, integrity, model assumptions and software terms |

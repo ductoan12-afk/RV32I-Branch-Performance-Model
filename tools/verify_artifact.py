@@ -60,6 +60,7 @@ def main():
     if sys.version_info < (3, 10):
         raise SystemExit("Python 3.10 or later is required.")
     verify_manifest()
+    run("RF1 project layout", "tools/verify_rtl_layout.py")
     run("Model unit tests", "-m", "unittest", "discover", "-s", ".", "-p", "test_*.py")
     run("FPGA captures, RF1 reports, model tables and source hashes", "evidence/paper/verify.py")
     verify_placement()

@@ -1,6 +1,6 @@
-# Exact Differential Cycle Prediction and Control–Data Hazard Coupling for Early Branch Resolution in Five-Stage RV32I Processors
+# Cycle–Frequency Tradeoff of Early Branch Resolution in Five-Stage RV32I Processors: Exact Differential Prediction on FPGA and SKY130
 
-Research artifact accompanying the manuscript. This repository contains the prediction models, architectural traces, RTL implementations, benchmark materials and experimental evidence for a controlled comparison of five-stage, single-issue, in-order RV32I pipelines.
+Research artifact accompanying the submitted manuscript by Duc Toan Nguyen, Xuan Thanh Pham, Van Tung Nguyen, and Trung Kien Vu. This repository contains the prediction models, architectural traces, RTL implementations, benchmark materials and experimental evidence for a controlled comparison of five-stage, single-issue, in-order RV32I pipelines.
 
 ## Overview
 
@@ -32,6 +32,7 @@ The exactness results apply to the evaluated workloads and pipeline assumptions,
 
 | Resource | Purpose |
 |---|---|
+| [FPGA RTL and projects](rtl/fpga/) | Browse each CPU's sources, tests and Vivado project directly |
 | [Results and evidence map](docs/RESULTS.md) | Locate the files behind each experimental result, table and figure |
 | [Reproduction guide](docs/REPRODUCE.md) | Run the models, extract traces, reproduce benchmarks and rerun RTL |
 | [Data provenance and limitations](docs/PROVENANCE.md) | Distinguish independent measurements, model estimates and archival data; software terms |
@@ -47,7 +48,7 @@ cd RV32I-Branch-Performance-Model
 python3 tools/verify_artifact.py
 ```
 
-The workflow runs the 93 model unit tests, checks the saved 68 Embench RF1 and five CoreMark RF4 captures, validates recorded counters and final RF1 evidence, verifies the 40 FPGA placement runs and the runtime table, and checks the supplementary SHA-256 manifest. It does not rerun FPGA measurements or Sodor RTL. Derived placement statistics are regenerated in a temporary directory and compared with the archived tables.
+The workflow checks the five RF1 project layouts, runs the 93 model unit tests, checks the saved 68 Embench RF1 and five CoreMark RF4 captures, validates recorded counters and final RF1 evidence, verifies the 40 FPGA placement runs and the runtime table, and checks the supplementary SHA-256 manifest. It does not rerun FPGA measurements or Sodor RTL. Derived placement statistics are regenerated in a temporary directory and compared with the archived tables.
 
 For a small standalone model example after cloning (Linux/WSL shell):
 
@@ -65,7 +66,7 @@ See the [reproduction guide](docs/REPRODUCE.md) for expected output and full wor
 | [model_m0.py](model_m0.py), [model_m1.py](model_m1.py), [model_m2.py](model_m2.py) | Executable model implementations; supporting modules and unit tests at the root |
 | [experiments/](experiments/) | Directed, synthetic, CoreMark, Embench-IoT and coupling workloads; sources and results |
 | [traces/spike/](traces/spike/) | Architectural reference traces, including compressed benchmark traces |
-| [rtl/fpga/](rtl/fpga/) | Five RF1 Vivado project snapshots |
+| [rtl/fpga/](rtl/fpga/) | Five RF1 CPU designs with a consistent research-only source layout |
 | [external_cores/sodor_validation/](external_cores/sodor_validation/) | Independent Sodor RTL, testbenches, scripts and validation records |
 | [evidence/paper/](evidence/paper/) | Raw ILA capture archives, comparison tables, final FPGA timing excerpts and source checksums |
 | [fpga_multiseed/](fpga_multiseed/) | FPGA placement-directive sensitivity reports, analysis and replay scripts |
@@ -75,7 +76,7 @@ See the [reproduction guide](docs/REPRODUCE.md) for expected output and full wor
 | [docs/](docs/) | Evidence map, workflows and provenance |
 | [tools/](tools/) | Unified archive verification |
 
-The original file paths are preserved so previous commands, source hashes and cited repository revisions remain valid. The main experiment records are indexed by result rather than by upload date.
+The manuscript cites [commit 92bed9d](https://github.com/ductoan12-afk/RV32I-Branch-Performance-Model/tree/92bed9dba1ac892655942e592ad2d5bafdaa43c6). This revision reorganizes the FPGA source directories and removes legacy demo-only files; it preserves all 130 manifested design/configuration file contents and numerical evidence. The original snapshot remains accessible at the cited commit. The [FPGA index](rtl/fpga/) describes the layout and distinguishes static checks from a Vivado rerun.
 
 ## Scope and citation
 

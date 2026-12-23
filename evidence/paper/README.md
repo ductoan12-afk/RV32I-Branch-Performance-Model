@@ -23,7 +23,7 @@ CPU A baseline measurements and RF1 CoreMark totals are available in the [Embenc
 | C2 | [Report](CPU_C2/timing_summary.rpt) | [Report](CPU_C2/utilization_hierarchical.rpt) |
 | C3 | [Report](CPU_C3/timing_summary.rpt) | [Report](CPU_C3/utilization_hierarchical.rpt) |
 
-LUT and FF values cover the CPU subsystem alone (processor, memories, local peripherals; excluding external debug logic). Timing is for the routed instrumented design. Frequencies are timing-compliant operating points, not a proof of a global maximum. [design.sha256](design.sha256) identifies 130 RF1 SystemVerilog, XDC and IP configuration files with normalized LF line endings.
+LUT and FF values cover the CPU subsystem alone (processor, memories, local peripherals; excluding external debug logic). Timing is for the routed instrumented design. Frequencies are timing-compliant operating points, not a proof of a global maximum. [design.sha256](design.sha256) identifies 130 RF1 SystemVerilog, XDC and IP configuration files with normalized LF line endings. The cleaned RTL layout updates only paths, preserving the original expected hashes and underlying design bytes. The manuscript revision retains the original paths.
 
 ## Verification
 

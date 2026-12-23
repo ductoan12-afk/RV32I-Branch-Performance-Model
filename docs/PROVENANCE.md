@@ -30,7 +30,7 @@ The older [reconstructed FPGA validation table](../experiments/embench_1m/result
 
 Run `python3 tools/verify_artifact.py` at the repository root (Python 3.10+). The source manifest normalizes CRLF to LF, while the supplementary manifest hashes original bytes. Avoid changing line endings during checkout (e.g. use `git -c core.autocrlf=false clone ...` on Windows if necessary). The verifier checks saved records and derived key tables; it does not reexecute every hardware run.
 
-Original file paths and archived result values are preserved. The evidence synchronized at commit [92bed9d](https://github.com/ductoan12-afk/RV32I-Branch-Performance-Model/commit/92bed9dba1ac892655942e592ad2d5bafdaa43c6) and the placement/runtime/pre-layout archives at [1cc788e](https://github.com/ductoan12-afk/RV32I-Branch-Performance-Model/commit/1cc788e12d0d102fc665e954481c311a8f804a05) remain available through Git history.
+Archived result values and the original design-source hashes are preserved. The RF1 directory cleanup relocates the manifested SystemVerilog, XDC and XCI files without altering their bytes, updates the manifest paths, and revises the Vivado project metadata. Non-research demonstration files are excluded from the cleaned layout; the original project snapshots remain available in Git history. The relocated projects have not yet been rerun in Vivado. The evidence synchronized at commit [92bed9d](https://github.com/ductoan12-afk/RV32I-Branch-Performance-Model/commit/92bed9dba1ac892655942e592ad2d5bafdaa43c6) and the placement/runtime/pre-layout archives at [1cc788e](https://github.com/ductoan12-afk/RV32I-Branch-Performance-Model/commit/1cc788e12d0d102fc665e954481c311a8f804a05) remain available through Git history.
 
 ## Software and distribution terms
 

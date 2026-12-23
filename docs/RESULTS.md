@@ -2,7 +2,7 @@
 
 [Repository home](../README.md) · [Reproduction](REPRODUCE.md) · [Provenance](PROVENANCE.md)
 
-The links below identify the numerical evidence and the associated workflow. Manuscript references follow the 18 December 2026 IEEE-style draft; the topical labels remain applicable if numbering changes during submission.
+The links below identify the numerical evidence and the associated workflow. Manuscript references follow the initial submission of 19 December 2026, titled *Cycle–Frequency Tradeoff of Early Branch Resolution in Five-Stage RV32I Processors: Exact Differential Prediction on FPGA and SKY130*.
 
 ## Architecture, models and methodology (Sections III–V)
 
