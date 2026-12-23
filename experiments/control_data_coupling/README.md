@@ -7,6 +7,6 @@ This model-based experiment varies the nominal branch gap (one, two or three cyc
 - [Directed example](directed.csv) and [log](directed.log).
 - [Pattern validation (17 workloads)](pattern_validation.log).
 - [Full sensitivity log](../embench_1m/results/coupling/sensitivity.log).
-- [Sensitivity script](../../analyze_control_data_coupling.py) and [pattern verifier](../../verify_coupling_pattern.py).
+- [Sensitivity script](analyze_control_data_coupling.py) and [pattern verifier](verify_coupling_pattern.py).
 
 These are trace-replay estimates, not measurements on a one-cycle-gap FPGA implementation. Inspect the scripts' `--help` output for their arguments.

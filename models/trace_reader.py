@@ -1,6 +1,8 @@
 """Read a correct-path RV32I instruction trace without timing data."""
 
 import csv
+import gzip
+from pathlib import Path
 from dataclasses import dataclass
 from typing import Optional
 
@@ -21,7 +23,8 @@ def read_trace(path):
 
     entries = []
 
-    with open(path, encoding="utf-8-sig", newline="") as f:
+    opener = gzip.open if Path(path).suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8-sig", newline="") as f:
 
         reader = csv.DictReader(f)
 

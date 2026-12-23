@@ -1,0 +1,19 @@
+# Artifact availability and reproducibility status
+
+[Repository home](../README.md) · [Results map](RESULTS.md) · [Reproduction](REPRODUCE.md)
+
+The submitted manuscript's commit remains accessible unchanged. The reorganized snapshot retains the independent captures, numerical results and five RF1 design source manifests. Archive verification is distinct from rerunning synthesis, simulation or board measurements.
+
+| Scope | Available evidence | Outstanding prerequisite / qualification |
+|---|---|---|
+| FPGA RF1 | Five projects; 130 manifested design/configuration files; 68 RF1 target ILA captures; baseline and CoreMark tables; final timing reports; 40 placement reports | Relocated projects require Vivado 2019.2 rerun; original raw captures for all historical baseline, RF1 CoreMark and directed/synthetic tests are not in this snapshot. |
+| RF4 | Five CoreMark ILA captures and RF1/RF4 model settings | Original RF4 RTL/project snapshots to be supplied. Do not substitute reconstructed RF4 source as experimental provenance. |
+| FPGA board replay | Loader RTL, archived program images, UART protocol configuration | Original host-side UART loader script to be supplied. |
+| Model replay | Models, compressed Spike traces and tests | Full benchmark replay needs sufficient time and RAM; small traces are included in the quick checks. |
+| Embench rebuild / Spike regeneration | Sources, ports, archived binaries and traces | Original marker DTB/DTS, compiler and Picolibc revision/build commands have not been located; build/Spike scripts accept external paths. |
+| Sodor | Source, generated RTL, archived validation/predictions and trace-check logs | A fresh Verilator simulation requires the specified toolchain; archive checks do not replace it. |
+| Runtime | 17-workload table; author-confirmed ten configurations on one host | Exact host specifications and original timing commands remain unspecified. |
+| Table V (SKY130 global routing) | Manuscript summary only | Supply original 45-run OpenROAD physical-design archive, flow configuration, SRAM model, reports and aggregation scripts. |
+| Separate SKY130 pre-layout | Original Yosys/ABC archive, netlists, scripts and tables retained unchanged | Not Table V; recipe/units/library limitations in [ASIC README](../asic_sky130/README.md). |
+
+No missing measurement has been generated, imputed or relabeled as independent evidence.

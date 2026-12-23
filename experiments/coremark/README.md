@@ -13,4 +13,6 @@ Ten iterations are measured within the marker-defined ROI. The same workload sup
 | [FPGA build](build_fpga/iter_10/), [Spike build](build_spike/iter_10/) | Program builds |
 | [CoreMark source](src/), [compressed trace](../../traces/spike/coremark_iter10.csv.gz) | Workload and reference trace |
 
-After trace extraction, from repository root: `python3 model_m2.py traces/spike/coremark_iter10.csv --baseline-cycles 12340213`. See [reproduction](../../docs/REPRODUCE.md).
+From repository root: `python3 models/model_m2.py traces/spike/coremark_iter10.csv.gz --baseline-cycles 12340213`. See [reproduction](../../docs/REPRODUCE.md).
+
+[M1 error attribution script](analyze_coremark_m1_error.py) and archived [C2](results/coremark_m1_error_C2.csv) / [C3](results/coremark_m1_error_C3.csv) results are included.

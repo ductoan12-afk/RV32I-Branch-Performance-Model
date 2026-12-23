@@ -137,6 +137,10 @@ def main():
         required=True
     )
 
+    p.add_argument(
+        "--baseline-config", choices=("A", "A_RF4"), default="A",
+        help="Configuration supplying the measured baseline cycles and frequency."
+    )
     args = p.parse_args()
 
     freq = {}
@@ -162,10 +166,10 @@ def main():
                 f"Invalid --freq {item}: {exc}"
             )
 
-    if "A" not in freq:
+    if args.baseline_config not in freq:
 
         p.error(
-            "Supply baseline frequency A=MHz"
+            f"Supply baseline frequency {args.baseline_config}=MHz"
         )
 
     trace = read_trace(args.trace)
@@ -197,14 +201,17 @@ def main():
 
 
 
-    for name in ARCHITECTURES:
+    for name in sorted(ARCHITECTURES, key=lambda name: name.removesuffix("_RF4")):
+
+        if name.endswith("_RF4") != args.baseline_config.endswith("_RF4"):
+            continue
 
         m0 = predict_m0(
-            trace, na, name
+            trace, na, name, baseline=args.baseline_config
         )
 
         m2 = predict_m2(
-            trace, na, name
+            trace, na, name, baseline=args.baseline_config
         )
 
         r = analyze_timing(
@@ -212,7 +219,7 @@ def main():
             m2.predicted_cycles,
             m0.saved_cycles,
             m2.delta_stalls,
-            freq["A"],
+            freq[args.baseline_config],
             freq.get(name)
         )
 

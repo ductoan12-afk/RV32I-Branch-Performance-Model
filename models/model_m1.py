@@ -138,15 +138,16 @@ class M1Result:
         return self.predicted_cycles / self.retired
 
 
-def predict_m1(trace, baseline_cycles, target):
+def predict_m1(trace, baseline_cycles, target, *, baseline="A"):
 
     m0 = predict_m0(
         trace,
         baseline_cycles,
-        target
+        target,
+        baseline=baseline
     )
 
-    sa = estimate_stalls_m1(trace, "A")
+    sa = estimate_stalls_m1(trace, baseline)
 
     sx = estimate_stalls_m1(trace, target)
 
@@ -190,6 +191,16 @@ if __name__ == "__main__":
         required=True
     )
 
+    p.add_argument(
+        "--baseline-config", choices=("A", "A_RF4"), default="A",
+        help="Architecture whose measured cycle count is supplied (default: RF1 CPU A)."
+    )
+
+    p.add_argument(
+        "--all-configs", action="store_true",
+        help="Include RF1 and RF4 against the one supplied baseline (historical ten-configuration mode)."
+    )
+
     args = p.parse_args()
 
     trace = read_trace(args.trace)
@@ -198,12 +209,16 @@ if __name__ == "__main__":
         "CPU  Stall BranchS StopS DeltaS Cycles CPI"
     )
 
-    for name in ARCHITECTURES:
+    for name in (ARCHITECTURES if args.all_configs else sorted(ARCHITECTURES, key=lambda name: name.removesuffix("_RF4"))):
+
+        if not args.all_configs and name.endswith("_RF4") != args.baseline_config.endswith("_RF4"):
+            continue
 
         r = predict_m1(
             trace,
             args.baseline_cycles,
-            name
+            name,
+            baseline=args.baseline_config
         )
 
         s = r.stalls

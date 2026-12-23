@@ -20,12 +20,16 @@ do
     echo "BASELINE CYCLES: $cycles"
     echo "========================================"
 
+    trace="$TRACE/$name.csv"
+    [[ -f "$trace" ]] || trace="$trace.gz"
+    [[ -f "$trace" ]] || { echo "Missing trace: $name" >&2; exit 1; }
+
     for model in m0 m1 m2; do
 
         echo "RUNNING ${model^^}: $name"
 
-        /usr/bin/time -v python3 "model_${model}.py" \
-            "$TRACE/$name.csv" \
+        /usr/bin/time -v python3 "models/model_${model}.py" \
+            "$trace" \
             --baseline-cycles "$cycles" \
             2>&1 | tee "$EXP/results/predictions/${name}_${model^^}.txt"
 

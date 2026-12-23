@@ -36,6 +36,7 @@ The exactness results apply to the evaluated workloads and pipeline assumptions,
 | [Results and evidence map](docs/RESULTS.md) | Locate the files behind each experimental result, table and figure |
 | [Reproduction guide](docs/REPRODUCE.md) | Run the models, extract traces, reproduce benchmarks and rerun RTL |
 | [Data provenance and limitations](docs/PROVENANCE.md) | Distinguish independent measurements, model estimates and archival data; software terms |
+| [Artifact status](docs/ARTIFACT_STATUS.md) | Evidence availability and outstanding reproduction prerequisites |
 | [Verification workflow](#quick-verification) | Check model tests, archived counters, timing records and supplementary file integrity |
 
 ## Quick verification
@@ -48,22 +49,21 @@ cd RV32I-Branch-Performance-Model
 python3 tools/verify_artifact.py
 ```
 
-The workflow checks the five RF1 project layouts, runs the 93 model unit tests, checks the saved 68 Embench RF1 and five CoreMark RF4 captures, validates recorded counters and final RF1 evidence, verifies the 40 FPGA placement runs and the runtime table, and checks the supplementary SHA-256 manifest. It does not rerun FPGA measurements or Sodor RTL. Derived placement statistics are regenerated in a temporary directory and compared with the archived tables.
+The workflow checks the five RF1 project layouts, runs 98 model unit tests (93 original plus 5 interface/trace tests), checks the saved 68 Embench RF1 and five CoreMark RF4 captures, validates recorded counters and final RF1 evidence, replays 23 small traces (276 target predictions), checks 51 archived Sodor trace comparisons and recomputes manuscript metrics, verifies the 40 FPGA placement runs and the runtime table, and checks the supplementary SHA-256 manifest. It does not rerun FPGA measurements or Sodor RTL. Derived placement statistics are regenerated in a temporary directory and compared with the archived tables.
 
 For a small standalone model example after cloning (Linux/WSL shell):
 
 ```bash
-[ -f traces/spike/embench_1m/aha-mont64.csv ] || gzip -dk traces/spike/embench_1m/aha-mont64.csv.gz
-python3 model_m2.py traces/spike/embench_1m/aha-mont64.csv --baseline-cycles 1307255
+python3 models/model_m2.py traces/spike/embench_1m/aha-mont64.csv.gz --baseline-cycles 1307255
 ```
 
-See the [reproduction guide](docs/REPRODUCE.md) for expected output and full workflows.
+To replay the three models against the archived benchmark prediction tables, use `python3 tools/replay_models.py --benchmark aha-mont64`. See the [reproduction guide](docs/REPRODUCE.md) for the full workflows.
 
 ## Repository layout
 
 | Location | Contents |
 |---|---|
-| [model_m0.py](model_m0.py), [model_m1.py](model_m1.py), [model_m2.py](model_m2.py) | Executable model implementations; supporting modules and unit tests at the root |
+| [models/](models/) | M0–M2, architecture definitions, trace processing and unit tests |
 | [experiments/](experiments/) | Directed, synthetic, CoreMark, Embench-IoT and coupling workloads; sources and results |
 | [traces/spike/](traces/spike/) | Architectural reference traces, including compressed benchmark traces |
 | [rtl/fpga/](rtl/fpga/) | Five RF1 CPU designs with a consistent research-only source layout |
@@ -76,7 +76,7 @@ See the [reproduction guide](docs/REPRODUCE.md) for expected output and full wor
 | [docs/](docs/) | Evidence map, workflows and provenance |
 | [tools/](tools/) | Unified archive verification |
 
-The manuscript cites [commit 92bed9d](https://github.com/ductoan12-afk/RV32I-Branch-Performance-Model/tree/92bed9dba1ac892655942e592ad2d5bafdaa43c6). This revision reorganizes the FPGA source directories and removes legacy demo-only files; it preserves all 130 manifested design/configuration file contents and numerical evidence. The original snapshot remains accessible at the cited commit. The [FPGA index](rtl/fpga/) describes the layout and distinguishes static checks from a Vivado rerun.
+The manuscript cites [commit 92bed9d](https://github.com/ductoan12-afk/RV32I-Branch-Performance-Model/tree/92bed9dba1ac892655942e592ad2d5bafdaa43c6). This revision reorganizes the FPGA source directories and model code, removes legacy demo-only files, and improves replay and verification workflows; it preserves all 130 manifested design/configuration file contents and numerical evidence. The original snapshot remains accessible at the cited commit. The [FPGA index](rtl/fpga/) describes the layout and distinguishes static checks from a Vivado rerun.
 
 ## Scope and citation
 

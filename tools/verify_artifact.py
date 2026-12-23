@@ -2,6 +2,7 @@
 """Check the public research artifact without modifying archived results."""
 import csv
 import hashlib
+import gzip
 import shutil
 import subprocess
 import sys
@@ -61,10 +62,19 @@ def main():
         raise SystemExit("Python 3.10 or later is required.")
     verify_manifest()
     run("RF1 project layout", "tools/verify_rtl_layout.py")
-    run("Model unit tests", "-m", "unittest", "discover", "-s", ".", "-p", "test_*.py")
+    run("Model unit tests", "-m", "unittest", "discover", "-s", "models", "-p", "test_*.py")
     run("FPGA captures, RF1 reports, model tables and source hashes", "evidence/paper/verify.py")
+    run("Manuscript results and small-trace replay", "tools/verify_paper_results.py")
     verify_placement()
     run("Runtime counter consistency", "runtime/verify.py")
+    directory = ROOT / "asic_sky130/netlists"
+    for line in (directory / "SHA256SUMS.uncompressed").read_text().splitlines():
+        digest, name = line.split(maxsplit=1)
+        with gzip.open(directory / (name.strip() + ".gz"), "rb") as f:
+            actual = hashlib.sha256(f.read()).hexdigest()
+        if actual != digest:
+            raise ValueError(f"Uncompressed ASIC netlist mismatch: {name}")
+    print("PASS: five uncompressed pre-layout netlist hashes.")
     print("\nPASS: all archive verification checks completed. No hardware runs were executed.")
 
 

@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+cd "$(dirname "$0")"
+
+passed=0
+failed=0
+
 BENCHMARKS=(
     aha-mont64
     crc32
@@ -8,7 +13,6 @@ BENCHMARKS=(
     huffbench
     matmult-int
     minver
-    nbody
     nettle-aes
     nettle-sha256
     nsichneu
@@ -37,6 +41,7 @@ for name in "${BENCHMARKS[@]}"; do
         echo "BUILD $name: PASS"
     else
         echo "BUILD $name: FAIL"
+        failed=$((failed+1))
         continue
     fi
 
@@ -49,6 +54,8 @@ for name in "${BENCHMARKS[@]}"; do
         echo "$name: TEXT IDENTICAL"
     else
         echo "$name: TEXT NEED INSPECTION"
+        failed=$((failed+1))
+        continue
     fi
 
     if cmp -s "$fpga/$name.bin" \
@@ -65,11 +72,14 @@ for name in "${BENCHMARKS[@]}"; do
 
     if (( bytes > 0 && bytes <= 32768 )); then
         echo "BRAM SIZE: PASS"
+        passed=$((passed+1))
     else
         echo "BRAM SIZE: FAIL"
+        failed=$((failed+1))
     fi
 
 done
 
 echo
-echo "BUILD BATCH COMPLETE"
+echo "BUILD BATCH: $passed/17 PASS; $failed FAIL"
+[[ "$passed" -eq 17 && "$failed" -eq 0 ]]

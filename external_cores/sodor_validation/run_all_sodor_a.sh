@@ -81,3 +81,7 @@ echo
 echo "========================================"
 echo "FUNCTIONAL + TRACE PASSED: $passed / 17"
 echo "FAILED: $failed / 17"
+
+# A functional trace check alone does not establish counter agreement.
+if [[ "$passed" -ne 17 || "$failed" -ne 0 ]]; then exit 1; fi
+python3 validate_sodor_a.py

@@ -2,8 +2,20 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-SPIKE="$HOME/riscv-isa-sim/build/spike"
-DTB="$ROOT/experiments/marker_smoke/spike_marker.dtb"
+SPIKE="${SPIKE:-$HOME/riscv-isa-sim/build/spike}"
+DTB="${SPIKE_DTB:-$ROOT/experiments/marker_smoke/spike_marker.dtb}"
+
+if [[ ! -x "$SPIKE" ]] && ! command -v "$SPIKE" > /dev/null 2>&1; then
+    echo "Spike executable not found; set SPIKE to its executable path." >&2
+    exit 1
+fi
+if [[ ! -f "$DTB" ]]; then
+    echo "Original marker/MMIO DTB is not included. Set SPIKE_DTB to the original compatible DTB." >&2
+    exit 1
+fi
+# Resolve relative overrides before changing working directory.
+DTB="$(realpath "$DTB")"
+if [[ "$SPIKE" == */* ]]; then SPIKE="$(realpath "$SPIKE")"; fi
 TRACE_DIR="$ROOT/traces/spike/embench_1m"
 
 cd "$ROOT/experiments/embench_1m"
@@ -106,7 +118,7 @@ for name in "${BENCHMARKS[@]}"; do
     echo "FUNCTIONAL VERIFICATION: PASS"
     echo "ROI retired: $roi"
 
-    python3 "$ROOT/spike_trace_extractor.py" \
+    python3 "$ROOT/models/spike_trace_extractor.py" \
         "$raw" "$csv" \
         --start-pc "$START_PC" \
         --stop-pc "$STOP_PC" \

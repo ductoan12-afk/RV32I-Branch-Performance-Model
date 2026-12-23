@@ -10,8 +10,13 @@ OBJCOPY=riscv64-unknown-elf-objcopy
 OBJDUMP=riscv64-unknown-elf-objdump
 SIZE=riscv64-unknown-elf-size
 
-PIC="$HOME/embench_rv32i/picolibc_local/usr/lib/picolibc/riscv64-unknown-elf"
+PIC="${PICOLIBC_ROOT:-$HOME/embench_rv32i/picolibc_local/usr/lib/picolibc/riscv64-unknown-elf}"
 LIBDIR="$PIC/lib/rv32i/ilp32"
+
+if [[ ! -d "$PIC/include" || ! -f "$LIBDIR/libc.a" || ! -f "$LIBDIR/libm.a" ]]; then
+    echo "Missing Picolibc headers or RV32I/ILP32 libraries. Set PICOLIBC_ROOT to the correct installation." >&2
+    exit 1
+fi
 
 FLAGS=(
     -march=rv32i
@@ -127,7 +132,8 @@ if cmp -s \
 then
     echo "TEXT IDENTICAL: PASS"
 else
-    echo "TEXT DIFFERENT: NEED INSPECTION"
+    echo "TEXT DIFFERENT: NEED INSPECTION" >&2
+    exit 1
 fi
 
 echo "BUILD COMPLETE: $NAME"

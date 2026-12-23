@@ -5,7 +5,7 @@ from dataclasses import replace
 
 ROOT = Path(__file__).resolve().parents[2]
 
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "models"))
 
 from trace_reader import read_trace
 from architecture_config import get_architecture

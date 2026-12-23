@@ -1,6 +1,10 @@
 import argparse
 from dataclasses import replace
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "models"))
 
 import model_m2
 from architecture_config import get_architecture
@@ -44,7 +48,7 @@ configs = {
 def verify_benchmark(name):
 
     path = (
-        Path("traces/spike/embench_1m")
+        ROOT / "traces/spike/embench_1m"
         / f"{name}.csv"
     )
 

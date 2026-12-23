@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-ITERATIONS="${1:-1}"
+ITERATIONS="${1:-10}"  # ten-iteration ROI used in the manuscript
 
 CC=riscv64-unknown-elf-gcc
 OBJCOPY=riscv64-unknown-elf-objcopy

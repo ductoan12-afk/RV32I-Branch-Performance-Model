@@ -8,8 +8,8 @@ The links below identify the numerical evidence and the associated workflow. Man
 
 | Manuscript reference | Artifact |
 |---|---|
-| III; Table I; Figs. 1–2 | [Architecture definitions](../architecture_config.py), [five FPGA RTL configurations](../rtl/fpga/) |
-| IV-A–IV-F | [M0](../model_m0.py), [M1](../model_m1.py), [M2](../model_m2.py), [absolute model](../model_absolute.py), [trace reader](../trace_reader.py), [unit-test record](../unit_test_results_final.log) |
+| III; Table I; Figs. 1–2 | [Architecture definitions](../models/architecture_config.py), [five FPGA RTL configurations](../rtl/fpga/) |
+| IV-A–IV-F | [M0](../models/model_m0.py), [M1](../models/model_m1.py), [M2](../models/model_m2.py), [absolute model](../models/model_absolute.py), [trace reader](../models/trace_reader.py), [unit-test record](../models/tests/unit_test_results_final.log) |
 | IV-G | [Coupling method and pattern analysis](../experiments/control_data_coupling/) |
 | V-A–V-B | [Workloads](../experiments/), [Spike traces and ROI schema](../traces/spike/), [reproduction guide](REPRODUCE.md) |
 | V-C | [Sodor architecture, simulation and trace checks](../external_cores/sodor_validation/) |
@@ -51,4 +51,4 @@ See [provenance](PROVENANCE.md) for measurement scope, placement variation, ASIC
 - The **ten CoreMark register-file cases** and **20 directed target cases** are separate from the Embench totals.
 - The 68 FPGA target records include raw ILA captures. Earlier CPU A baseline and RF1 CoreMark counters are archived tables. Sodor adds independent RTL counters and architectural trace comparisons.
 
-For the exact procedure used to check each archive, see [Verification and reproduction](REPRODUCE.md). For qualifications on measured and estimated quantities, see [Provenance](PROVENANCE.md).
+For outstanding prerequisites, see [artifact status](ARTIFACT_STATUS.md). For the exact procedure used to check each archive, see [Verification and reproduction](REPRODUCE.md). For qualifications on measured and estimated quantities, see [Provenance](PROVENANCE.md).

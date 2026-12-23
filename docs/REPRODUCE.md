@@ -20,12 +20,12 @@ Run commands from the repository root unless stated otherwise. Preserve compress
 python3 tools/verify_artifact.py
 ```
 
-This cross-platform command checks the five RF1 project layouts, runs the model unit tests, final evidence verifier, placement-report verifier and runtime-counter verifier, checks the supplementary file hashes, and compares regenerated placement tables to the archived tables without overwriting them. Expected counts: 93 unit tests; 68 RF1 target and five RF4 captures; 130 RF1 source/configuration hashes; 40 routed FPGA runs; 17 runtime workload comparisons.
+This cross-platform command checks the five RF1 project layouts, runs the model unit tests, final evidence verifier, placement-report verifier and runtime-counter verifier, checks the supplementary file hashes, and compares regenerated placement tables to the archived tables without overwriting them. Expected counts: 98 unit tests (93 original and 5 additional); 68 RF1 target and five RF4 captures; 130 RF1 source/configuration hashes; 40 routed FPGA runs; 17 runtime workload comparisons; 23 small trace replays (276 target predictions); 51 archived Sodor trace comparisons; recomputed Table III and break-even metrics.
 
 Individual commands, if needed:
 
 ```bash
-python3 -m unittest discover -s . -p 'test_*.py' -v
+python3 -m unittest discover -s models -p 'test_*.py' -v
 python3 evidence/paper/verify.py
 python3 runtime/verify.py
 # Regenerates CSVs in place: use only in a working copy.
@@ -34,7 +34,7 @@ python3 fpga_multiseed/verify.py
 
 ## 3. Model configuration
 
-The [architecture module](../architecture_config.py) specifies control gaps, forwarding and operand-readiness rules. CPU A resolves conditional branches in EX, while C, C1, C2 and C3 resolve in ID. Their taken-branch gaps are 3/2 cycles; all five retain a three-cycle jump gap, common EX forwarding and the load-use interlock.
+The [architecture module](../models/architecture_config.py) specifies control gaps, forwarding and operand-readiness rules. CPU A resolves conditional branches in EX, while C, C1, C2 and C3 resolve in ID. Their taken-branch gaps are 3/2 cycles; all five retain a three-cycle jump gap, common EX forwarding and the load-use interlock.
 
 | Register file | Write edge | Internal WB bypass | Effective same-cycle WB availability (rho) |
 |---|---|---|---:|
@@ -43,7 +43,7 @@ The [architecture module](../architecture_config.py) specifies control gaps, for
 | RF3 | Falling | No | 1 |
 | RF4 | Rising | No | 0 |
 
-RF1–RF3 share effective readiness behavior in these implementations. The `_RF4` architecture suffix denotes rho = 0. The differential CLI uses CPU A with RF1 behavior as its baseline; with an RF1 cycle-count input, the printed RF4 cycle outputs are not RF4-baseline differential validation. RF4 stall estimations can still be evaluated with the corresponding architecture.
+RF1–RF3 share effective readiness behavior in these implementations. The `_RF4` architecture suffix denotes rho = 0. By default the differential CLI uses CPU A with RF1 behavior and reports the five RF1 configurations. Use `--baseline-config A_RF4` only with a measured RF4 baseline cycle count. The opt-in `--all-configs` reproduces the historical ten-configuration reporting mode against a single baseline; RF4 output with an RF1 baseline is not RF4-baseline differential validation.
 
 SODOR_A uses a two-cycle taken-branch gap; SODOR_C and SODOR_C2 use one cycle. All three use a two-cycle jump gap. Sodor prediction scripts supply these separate architecture parameters.
 
@@ -51,7 +51,7 @@ SODOR_A uses a two-cycle taken-branch gap; SODOR_C and SODOR_C2 use one cycle. A
 
 The trace CSV header is `index,pc,instr,taken,marker`. Indices are consecutive, addresses and words are hexadecimal, and ROI markers use the trace reader/extractor conventions. START and STOP are excluded from the ROI retired count; relevant boundary timing costs are modeled.
 
-Extract benchmark traces while retaining compressed copies (Bash):
+The Python model CLIs read compressed CSV directly. Extract traces only for workflows that require uncompressed CSV (including the historical Sodor and coupling scripts), retaining compressed copies (Bash):
 
 ```bash
 find traces/spike -type f -name '*.csv.gz' -print0 |
@@ -63,11 +63,11 @@ done
 For the Embench-IoT aha-mont64 example, the CPU A baseline is 1,307,255 cycles.
 
 ```bash
-TRACE=traces/spike/embench_1m/aha-mont64.csv
+TRACE=traces/spike/embench_1m/aha-mont64.csv.gz
 BASELINE=1307255
-python3 model_m0.py "$TRACE" --baseline-cycles "$BASELINE"
-python3 model_m1.py "$TRACE" --baseline-cycles "$BASELINE"
-python3 model_m2.py "$TRACE" --baseline-cycles "$BASELINE"
+python3 models/model_m0.py "$TRACE" --baseline-cycles "$BASELINE"
+python3 models/model_m1.py "$TRACE" --baseline-cycles "$BASELINE"
+python3 models/model_m2.py "$TRACE" --baseline-cycles "$BASELINE"
 ```
 
 Expected M2 RF1 results:
@@ -80,21 +80,21 @@ Expected M2 RF1 results:
 | C2 | 1,247,996 | 53,398 | 53,398 |
 | C3 | 1,266,996 | 72,398 | 72,398 |
 
-M1 and M2 also report STOP-boundary stalls and CPI. `python3 model_m2.py --help` lists the interface; use `--detail C2` on a short directed trace to inspect its dynamic timeline.
+M1 and M2 also report STOP-boundary stalls and CPI. `python3 models/model_m2.py --help` lists the interface; use `--detail C2` on a short directed trace to inspect its dynamic timeline.
 
 ## 5. Workload workflows
 
 **Directed and synthetic.** Use the [workload index](../experiments/README.md) and the matching baseline counts in the archived results. The same model interface applies to the corresponding traces.
 
-**CoreMark.** The measurement uses ten iterations inside the marker-defined ROI. After extracting traces:
+**CoreMark.** The measurement uses ten iterations inside the marker-defined ROI. Using the archived compressed trace:
 
 ```bash
-python3 model_m2.py traces/spike/coremark_iter10.csv --baseline-cycles 12340213
+python3 models/model_m2.py traces/spike/coremark_iter10.csv.gz --baseline-cycles 12340213
 ```
 
-M0 and M1 accept the same baseline and trace. [CoreMark materials](../experiments/coremark/) include sources, ports and build results. The [M1 error analysis](../analyze_coremark_m1_error.py) and [C2](../coremark_m1_error_C2.csv) / [C3](../coremark_m1_error_C3.csv) CSVs support error attribution.
+M0 and M1 accept the same baseline and trace. [CoreMark materials](../experiments/coremark/) include sources, ports and build results. The [M1 error analysis](../experiments/coremark/analyze_coremark_m1_error.py) and [C2](../experiments/coremark/results/coremark_m1_error_C2.csv) / [C3](../experiments/coremark/results/coremark_m1_error_C3.csv) CSVs support error attribution.
 
-**Embench-IoT.** After extracting traces:
+**Embench-IoT.** The model runner accepts compressed traces:
 
 ```bash
 bash experiments/embench_1m/run_models_all.sh
@@ -112,6 +112,14 @@ python3 evidence/paper/btfn.py
 
 This counts conditional-branch mispredictions in the ROI and applies the fixed-stall/frequency first-order model (VI-I).
 
+To replay the benchmark predictions without rewriting archived tables (potentially long-running):
+```bash
+python3 tools/replay_models.py --benchmark aha-mont64
+python3 tools/replay_models.py            # all 17 Embench workloads
+python3 tools/replay_models.py --coremark # RF1 CoreMark
+```
+The original Embench compiler/Picolibc versions and Spike marker DTB are not yet identified. For rebuilding, provide `PICOLIBC_ROOT`; for regenerating traces, provide `SPIKE_DTB` and `SPIKE` (see [Embench build notes](../experiments/embench_1m/)). The archived program images and compressed traces allow model replay without those prerequisites.
+
 ## 6. Independent Sodor simulation
 
 After extracting Embench traces, use a working copy of [the Sodor archive](../external_cores/sodor_validation/):
@@ -122,6 +130,9 @@ bash build_sodor_all.sh
 bash run_all_sodor_a.sh
 bash run_all_sodor_c.sh
 bash run_all_sodor_c2.sh
+python3 predict_sodor_a.py
+python3 predict_sodor_c.py
+python3 predict_sodor_c2.py
 python3 predict_sodor_all_models.py
 ```
 

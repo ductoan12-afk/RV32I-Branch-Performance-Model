@@ -1,4 +1,4 @@
-"""Reproduce the first-order BTFN analysis (paper Section 6.8 / Table 5)."""
+"""Reproduce the first-order BTFN analysis (submitted manuscript Section VI-I / Table VI)."""
 import csv
 import gzip
 from pathlib import Path

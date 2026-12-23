@@ -2,7 +2,7 @@
 
 [Repository home](../../README.md) · [Reproduction guide](../../docs/REPRODUCE.md)
 
-These Spike RV32I traces supply the architectural input to the prediction models. The common CSV schema is `index,pc,instr,taken,marker`; ROI markers define the measurement convention. Trace interpretation is implemented by [trace_reader.py](../../trace_reader.py) and [spike_trace_extractor.py](../../spike_trace_extractor.py).
+These Spike RV32I traces supply the architectural input to the prediction models. The common CSV schema is `index,pc,instr,taken,marker`; ROI markers define the measurement convention. Trace interpretation is implemented by [trace_reader.py](../../models/trace_reader.py) and [spike_trace_extractor.py](../../models/spike_trace_extractor.py).
 
 | Inputs | Files |
 |---|---|

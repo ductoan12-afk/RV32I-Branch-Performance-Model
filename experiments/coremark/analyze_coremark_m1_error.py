@@ -5,6 +5,10 @@ import csv
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "models"))
 
 from architecture_config import get_architecture
 from model_m1 import operand_wait
@@ -397,9 +401,7 @@ def analyze(path, cpu):
     # Export branch error patterns
     # ========================================================
 
-    output = Path(
-        f"coremark_m1_error_{cpu}.csv"
-    )
+    output = Path(__file__).resolve().parent / "results" / f"coremark_m1_error_{cpu}.csv"
 
     with output.open("w", newline="") as f:
 
@@ -464,7 +466,7 @@ if __name__ == "__main__":
     p.add_argument(
         "trace",
         nargs="?",
-        default="traces/spike/coremark_iter10.csv"
+        default=str(ROOT / "traces/spike/coremark_iter10.csv")
     )
 
     p.add_argument(

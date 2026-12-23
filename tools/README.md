@@ -2,6 +2,8 @@
 
 [Repository home](../README.md) · [Reproduction guide](../docs/REPRODUCE.md)
 
-Run `python3 tools/verify_artifact.py` from the repository root with Python 3.10+. It invokes the original model and evidence checks, validates supplementary file checksums and regenerates placement-derived tables in a temporary directory.
+Run `python3 tools/verify_artifact.py` from the repository root with Python 3.10+. It invokes the model unit tests, project checks, archive evidence checks, small-trace replays and manuscript arithmetic, validates supplementary file checksums and regenerates placement-derived tables in a temporary directory.
 
 The verifier performs archive and model-unit-test validation, not hardware remeasurement or full RTL simulation. Original archived result files are not overwritten.
+
+`python3 tools/replay_models.py --benchmark aha-mont64` replays all three models for a full archived benchmark and checks the saved predictions. Omit the benchmark argument to replay all 17 Embench workloads, or select `--coremark`.

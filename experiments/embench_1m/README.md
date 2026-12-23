@@ -17,4 +17,14 @@ Seventeen workloads provide the independent FPGA and Sodor comparison. Each work
 
 [Source](src/), [FPGA builds](build_fpga/), [Spike builds](build_spike/), [calibration](calibration/), [platform port](port/) and [support](support/) are included.
 
-After extracting traces, run `bash experiments/embench_1m/run_models_all.sh` from repository root in a working copy. The runner emits individual logs, not a new consolidated summary. The older [reconstructed table](results/fpga_validation_reconstructed.csv) is retained for provenance only and is not independent measurement evidence.
+With archived compressed or extracted traces, run `bash experiments/embench_1m/run_models_all.sh` from repository root in a working copy. The runner emits individual logs, not a new consolidated summary. The older [reconstructed table](results/fpga_validation_reconstructed.csv) is retained for provenance only and is not independent measurement evidence.
+
+## Rebuild and regenerate traces
+
+The archived ELF/images and traces are sufficient for replay. The exact original GCC/Picolibc revision and marker DTB are outstanding provenance items. To rebuild with your own compatible environment (not a claim of bit-identical binaries):
+
+```bash
+PICOLIBC_ROOT=/path/to/picolibc-install bash experiments/embench_1m/build_1m_all.sh
+SPIKE=spike SPIKE_DTB=/path/to/original-marker.dtb bash experiments/embench_1m/run_spike_1m_all.sh
+```
+Use a separate working copy; the scripts generate build files and traces. The original DTB must support the measurement marker address and memory map.
