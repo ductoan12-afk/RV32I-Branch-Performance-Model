@@ -21,7 +21,7 @@ With archived compressed or extracted traces, run `bash experiments/embench_1m/r
 
 ## Rebuild and regenerate traces
 
-Archived traces are sufficient for model replay. For FPGA loading, use a complete original binary or convert the archived FPGA ELF (not the isolated text section); see the [UART loading guide](../../docs/REPRODUCE.md#uart-program-loading). Archived ELF metadata identifies GCC 10.2.0 in the sampled FPGA/Spike binaries (aha-mont64 and crc32); see [toolchain evidence](../../docs/TOOLCHAIN.md). The exact GCC build and Picolibc revision are outstanding provenance items. The original marker DTB is included at the default runner path. To rebuild with your own compatible environment (not a claim of bit-identical binaries):
+Archived traces are sufficient for model replay. For FPGA loading, use a complete original binary or convert the archived FPGA ELF (not the isolated text section); see the [UART loading guide](../../docs/REPRODUCE.md#uart-program-loading). The recovered toolchain uses GCC 10.2.0 and Picolibc package 1.7.4-1. See [toolchain setup and package checksum](../../docs/TOOLCHAIN.md). The original marker DTB is included at the default runner path. To rebuild with your own compatible environment (not a claim of bit-identical binaries):
 
 ```bash
 PICOLIBC_ROOT=/path/to/picolibc-install bash experiments/embench_1m/build_1m_all.sh

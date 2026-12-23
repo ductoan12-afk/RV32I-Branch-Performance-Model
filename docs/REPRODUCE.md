@@ -119,7 +119,7 @@ python3 tools/replay_models.py --benchmark aha-mont64
 python3 tools/replay_models.py            # all 17 Embench workloads
 python3 tools/replay_models.py --coremark # RF1 CoreMark
 ```
-The archived ELF metadata identifies GCC 10.2.0 and RV32I 2.0 in sampled FPGA/Spike Embench and CoreMark builds. The exact toolchain build and Picolibc revision remain unidentified. For rebuilding, provide `PICOLIBC_ROOT`; for regenerating traces, set `SPIKE` (see [Embench build notes](../experiments/embench_1m/)). The runner uses the original [marker DTB](../experiments/marker_smoke/spike_marker.dtb) by default; the matching [decompiled DTS](../experiments/marker_smoke/spike_marker.dts) is included. The archived program images and compressed traces allow model replay without those prerequisites.
+The archived ELF metadata identifies GCC 10.2.0 and RV32I 2.0 in sampled FPGA/Spike Embench and CoreMark builds. The original environment reports GCC 10.2.0, and the recovered Picolibc package is version 1.7.4-1. See [toolchain setup and package checksum](TOOLCHAIN.md). For rebuilding, provide `PICOLIBC_ROOT` if not using the documented default; for regenerating traces, set `SPIKE` (see [Embench build notes](../experiments/embench_1m/)). The runner uses the original [marker DTB](../experiments/marker_smoke/spike_marker.dtb) by default; the matching [decompiled DTS](../experiments/marker_smoke/spike_marker.dts) is included. The archived program images and compressed traces allow model replay without those prerequisites.
 
 ## 6. Independent Sodor simulation
 
