@@ -10,7 +10,7 @@ if [[ ! -x "$SPIKE" ]] && ! command -v "$SPIKE" > /dev/null 2>&1; then
     exit 1
 fi
 if [[ ! -f "$DTB" ]]; then
-    echo "Original marker/MMIO DTB is not included. Set SPIKE_DTB to the original compatible DTB." >&2
+    echo "Marker DTB not found. Restore experiments/marker_smoke/spike_marker.dtb or set SPIKE_DTB." >&2
     exit 1
 fi
 # Resolve relative overrides before changing working directory.

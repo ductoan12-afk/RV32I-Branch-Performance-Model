@@ -21,10 +21,10 @@ With archived compressed or extracted traces, run `bash experiments/embench_1m/r
 
 ## Rebuild and regenerate traces
 
-Archived traces are sufficient for model replay. For FPGA loading, use a complete original binary or convert the archived FPGA ELF (not the isolated text section); see the [UART loading guide](../../docs/REPRODUCE.md#uart-program-loading). Archived ELF metadata identifies GCC 10.2.0 in the sampled FPGA/Spike binaries (aha-mont64 and crc32); see [toolchain evidence](../../docs/TOOLCHAIN.md). The exact GCC build, Picolibc revision and marker DTB are outstanding provenance items. To rebuild with your own compatible environment (not a claim of bit-identical binaries):
+Archived traces are sufficient for model replay. For FPGA loading, use a complete original binary or convert the archived FPGA ELF (not the isolated text section); see the [UART loading guide](../../docs/REPRODUCE.md#uart-program-loading). Archived ELF metadata identifies GCC 10.2.0 in the sampled FPGA/Spike binaries (aha-mont64 and crc32); see [toolchain evidence](../../docs/TOOLCHAIN.md). The exact GCC build and Picolibc revision are outstanding provenance items. The original marker DTB is included at the default runner path. To rebuild with your own compatible environment (not a claim of bit-identical binaries):
 
 ```bash
 PICOLIBC_ROOT=/path/to/picolibc-install bash experiments/embench_1m/build_1m_all.sh
-SPIKE=spike SPIKE_DTB=/path/to/original-marker.dtb bash experiments/embench_1m/run_spike_1m_all.sh
+SPIKE=spike bash experiments/embench_1m/run_spike_1m_all.sh
 ```
-Use a separate working copy; the scripts generate build files and traces. The original DTB must support the measurement marker address and memory map.
+Use a separate working copy; the scripts generate build files and traces. The runner uses [spike_marker.dtb](../marker_smoke/spike_marker.dtb) (author-recovered original; 1478 bytes), with its matching [DTS](../marker_smoke/spike_marker.dts) decompiled from it. The device tree contains RV32I and 64 MiB DRAM at 0x80000000; the UART node at 0x10000000 is absent, and the runner maps marker/MMIO RAM separately with `-m0x10000000:0x1000,0x80000000:0x04000000`. The recovered DTB is kept byte-for-byte, including its historical chosen/stdout-path setting. It has been parsed and compared with the DTS, but Spike has not been rerun here.

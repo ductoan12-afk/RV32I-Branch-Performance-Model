@@ -13,4 +13,4 @@ Inspect with GNU binutils (for example, from the repository root):
 readelf -p .comment -A experiments/embench_1m/build_spike/aha-mont64/aha-mont64.elf
 ```
 
-This recovers the compiler version string from six original artifacts, not the exact toolchain package/build identifier or the complete command line used in the measurement. The Embench build script records the RV32I/ILP32 compilation and linking flags, but the exact original Picolibc version and marker DTB remain unidentified. No substitute binary has been represented as original evidence.
+This recovers the compiler version string from six original artifacts, not the exact toolchain package/build identifier or the complete command line used in the measurement. The Embench build script records the RV32I/ILP32 compilation and linking flags, but the exact original Picolibc version remains unidentified. No substitute binary has been represented as original evidence.
