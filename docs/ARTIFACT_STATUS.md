@@ -10,7 +10,7 @@ The submitted manuscript's commit remains accessible unchanged. The reorganized 
 | RF4 | Five CoreMark ILA captures and RF1/RF4 model settings | Original RF4 RTL/project snapshots to be supplied. Do not substitute reconstructed RF4 source as experimental provenance. |
 | FPGA board replay | Loader RTL, archived program images, UART protocol configuration | Original host-side UART loader script to be supplied. |
 | Model replay | Models, compressed Spike traces and tests | Full benchmark replay needs sufficient time and RAM; small traces are included in the quick checks. |
-| Embench rebuild / Spike regeneration | Sources, ports, archived binaries and traces | Original marker DTB/DTS, compiler and Picolibc revision/build commands have not been located; build/Spike scripts accept external paths. |
+| Embench rebuild / Spike regeneration | Sources, ports, archived binaries and traces | Original marker DTB/DTS, exact GCC build and Picolibc revision/build commands have not been located; sampled ELF files identify GCC 10.2.0 ([toolchain evidence](TOOLCHAIN.md)); build/Spike scripts accept external paths. |
 | Sodor | Source, generated RTL, archived validation/predictions and trace-check logs | A fresh Verilator simulation requires the specified toolchain; archive checks do not replace it. |
 | Runtime | 17-workload table; author-confirmed ten configurations on one host | Exact host specifications and original timing commands remain unspecified. |
 | Table V (SKY130 global routing) | Manuscript summary only | Supply original 45-run OpenROAD physical-design archive, flow configuration, SRAM model, reports and aggregation scripts. |
