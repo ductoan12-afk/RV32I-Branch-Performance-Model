@@ -18,4 +18,4 @@ From repository root: `python3 models/model_m2.py traces/spike/coremark_iter10.c
 
 [M1 error attribution script](analyze_coremark_m1_error.py) and archived [C2](results/coremark_m1_error_C2.csv) / [C3](results/coremark_m1_error_C3.csv) results are included.
 
-To load the archived CoreMark FPGA HEX via UART, see the [FPGA UART loading guide](../../docs/FPGA_UART.md).
+To load the archived CoreMark FPGA HEX via UART, see the [FPGA UART loading guide](../../docs/REPRODUCE.md#uart-program-loading).

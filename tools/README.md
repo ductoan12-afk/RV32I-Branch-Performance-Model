@@ -8,4 +8,4 @@ The verifier performs archive and model-unit-test validation, not hardware remea
 
 `python3 tools/replay_models.py --benchmark aha-mont64` replays all three models for a full archived benchmark and checks the saved predictions. Omit the benchmark argument to replay all 17 Embench workloads, or select `--coremark`.
 
-[UART loading](../docs/FPGA_UART.md): `uart_load.py` sends a validated HEX/BIN image with the shared FPGA loader protocol, and supports an offline dry run and optional Embench UART result log.
+[UART loading](../docs/REPRODUCE.md#uart-program-loading): `uart_load.py` sends a validated HEX/BIN image with the shared FPGA loader protocol, and supports an offline dry run and optional Embench UART result log.

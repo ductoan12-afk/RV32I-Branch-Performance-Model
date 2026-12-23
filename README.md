@@ -36,7 +36,6 @@ The exactness results apply to the evaluated workloads and pipeline assumptions,
 | [Results and evidence map](docs/RESULTS.md) | Locate the files behind each experimental result, table and figure |
 | [Reproduction guide](docs/REPRODUCE.md) | Run the models, extract traces, reproduce benchmarks and rerun RTL |
 | [Data provenance and limitations](docs/PROVENANCE.md) | Distinguish independent measurements, model estimates and archival data; software terms |
-| [FPGA UART loading](docs/FPGA_UART.md) | Load the archived FPGA program images and collect UART output |
 | [Artifact status](docs/ARTIFACT_STATUS.md) | Evidence availability and outstanding reproduction prerequisites |
 | [Verification workflow](#quick-verification) | Check model tests, archived counters, timing records and supplementary file integrity |
 
