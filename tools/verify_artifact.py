@@ -63,6 +63,7 @@ def main():
     verify_manifest()
     run("RF1 project layout", "tools/verify_rtl_layout.py")
     run("Model unit tests", "-m", "unittest", "discover", "-s", "models", "-p", "test_*.py")
+    run("UART packet unit tests", "-m", "unittest", "discover", "-s", "tools/tests", "-p", "test_*.py")
     run("FPGA captures, RF1 reports, model tables and source hashes", "evidence/paper/verify.py")
     run("Manuscript results and small-trace replay", "tools/verify_paper_results.py")
     verify_placement()

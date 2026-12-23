@@ -20,12 +20,13 @@ Run commands from the repository root unless stated otherwise. Preserve compress
 python3 tools/verify_artifact.py
 ```
 
-This cross-platform command checks the five RF1 project layouts, runs the model unit tests, final evidence verifier, placement-report verifier and runtime-counter verifier, checks the supplementary file hashes, and compares regenerated placement tables to the archived tables without overwriting them. Expected counts: 98 unit tests (93 original and 5 additional); 68 RF1 target and five RF4 captures; 130 RF1 source/configuration hashes; 40 routed FPGA runs; 17 runtime workload comparisons; 23 small trace replays (276 target predictions); 51 archived Sodor trace comparisons; recomputed Table III and break-even metrics.
+This cross-platform command checks the five RF1 project layouts, runs the model unit tests, final evidence verifier, placement-report verifier and runtime-counter verifier, checks the supplementary file hashes, and compares regenerated placement tables to the archived tables without overwriting them. Expected counts: 98 model unit tests (93 original and 5 additional) and 11 offline UART tests; 68 RF1 target and five RF4 captures; 130 RF1 source/configuration hashes; 40 routed FPGA runs; 17 runtime workload comparisons; 23 small trace replays (276 target predictions); 51 archived Sodor trace comparisons; recomputed Table III and break-even metrics.
 
 Individual commands, if needed:
 
 ```bash
 python3 -m unittest discover -s models -p 'test_*.py' -v
+python3 -m unittest discover -s tools/tests -p 'test_*.py' -v
 python3 evidence/paper/verify.py
 python3 runtime/verify.py
 # Regenerates CSVs in place: use only in a working copy.
@@ -144,7 +145,7 @@ The build script accepts a `VERILATOR` environment variable or uses the executab
 2. Regenerate the clock-wizard and instruction-memory IP products. Do not modify the clock configuration, RTL or VC707 XDC constraints if reproducing Table IV.
 3. The default simulation top is a marker-based counter test (A and C) or the configuration-specific interaction suite (C1–C3). Select the dependency test tops in the same simulation fileset to exercise directed hazards.
 4. Run synthesis and implementation and inspect setup/hold slack, clocks and hierarchical subsystem utilization. Check the counter signals at the ROI boundary using ILA.
-5. To repeat a board workload, load its archived program image through the UART loader (115200 baud, 8N1). The original PC-side UART upload script has not yet been identified in this snapshot. To recreate an RF4 variant, follow the [RF4 substitution guide](../rtl/register_file_variants/) on a separate copy of the corresponding RF1 project. The recovered module has not been rerun in Vivado.
+5. To repeat a board workload, use the [consolidated UART loading tool and guide](FPGA_UART.md) based on the author-supplied CoreMark and Embench scripts (115200 baud, 8N1). For Embench, recover a complete program binary from the archived FPGA ELF if the original full binary is unavailable; the isolated text section is not a complete image. To recreate an RF4 variant, follow the [RF4 substitution guide](../rtl/register_file_variants/) on a separate copy of the corresponding RF1 project. The recovered module has not been rerun in Vivado.
 
 Run `python3 tools/verify_rtl_layout.py` for a static project-reference and clock check. The relocated RF1 projects have not yet been opened or rerun in Vivado. For exact provenance, use the manuscript's [commit 92bed9d](https://github.com/ductoan12-afk/RV32I-Branch-Performance-Model/tree/92bed9dba1ac892655942e592ad2d5bafdaa43c6); it retains the original project hierarchy.
 
