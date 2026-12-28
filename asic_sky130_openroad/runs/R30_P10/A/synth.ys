@@ -1,0 +1,29 @@
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/src/Alu_decoder.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/src/Controller.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/src/Hazard_Unit.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/src/Main_decoder.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/src/Register_file.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/src/adder.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/src/alu.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/src/extend.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/src/mux2.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/src/mux3.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/src/reg_ex_mem.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/src/reg_id_ex.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/src/reg_if_id.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/src/reg_mem_wb.sv
+read_verilog -sv /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/src/riscv_pipelined.sv
+read_verilog /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/cpu_core.v
+hierarchy -check -top cpu_core
+synth -flatten -top cpu_core
+dfflibmap -liberty /home/claude/pdk/orfs/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+opt
+abc -dont_use *lpflow* -dont_use *probe* -dont_use *clkbuf* -dont_use *_0 -dont_use *dlygate* -dont_use *dlymetal* -dont_use *clkdlybuf* -liberty /home/claude/pdk/orfs/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib -script +strash;dch,-f;map;topo;buffer,-p;upsize;dnsize
+opt_clean -purge
+setundef -zero
+hilomap -singleton -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+splitnets -ports
+insbuf -buf sky130_fd_sc_hd__buf_4 A X
+opt_clean -purge
+tee -q -o /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/synth_stat.txt stat -liberty /home/claude/pdk/orfs/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr -noexpr -nohex -nodec /root/claude-science-work/claude-042486f3/.cache/pnr_sram_A2/R30_P10/A/netlist.v

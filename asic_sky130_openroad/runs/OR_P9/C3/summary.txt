@@ -1,0 +1,1 @@
+SUMMARY C3 period=9.0 worst_slack=1.67 fmax=136.4256480218281 r2r_slack=2.27 fmax_r2r=148.58841010401187 area=127860.0 util=46.0 p_internal=0.0245 p_switch=0.0109 p_leak=5.03e-08 p_total=0.0354

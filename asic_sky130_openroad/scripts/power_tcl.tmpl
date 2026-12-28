@@ -1,0 +1,27 @@
+read_liberty {LIB}
+read_db {D}/final.odb
+create_clock -name clk -period 10 [get_ports clk]
+set_propagated_clock [all_clocks]
+source {PL}/setRC.tcl
+set_global_routing_layer_adjustment met1-met5 0.2
+set_routing_layers -signal met1-met5 -clock met3-met5
+global_route
+estimate_parasitics -global_routing
+proc set_act {{name a}} {{
+  global n_ok n_miss
+  set port [get_ports -quiet $name]
+  if {{[llength $port]}} {{
+    if {{[get_property $port direction] == "input"}} {{ set_power_activity -input_ports $port -activity $a -duty 0.5 }}
+    incr n_ok; return
+  }}
+  set net [get_nets -quiet $name]
+  if {{![llength $net]}} {{ incr n_miss; return }}
+  set drv {{}}
+  foreach p [get_pins -quiet -of_objects $net] {{ if {{[get_property $p direction] == "output"}} {{ lappend drv $p }} }}
+  if {{[llength $drv]}} {{ set_power_activity -pins $drv -activity $a -duty 0.5; incr n_ok }} else {{ incr n_miss }}
+}}
+source {ACT}
+puts "ACT_MATCHED $n_ok MISSING $n_miss"
+puts "RESULT_BEGIN"
+report_power
+puts "RESULT_END"

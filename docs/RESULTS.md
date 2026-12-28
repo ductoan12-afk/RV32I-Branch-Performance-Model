@@ -15,7 +15,7 @@ The links below identify the numerical evidence and the associated workflow. Man
 | V-C | [Sodor architecture, simulation and trace checks](../external_cores/sodor_validation/) |
 | V-D | [FPGA prediction tables](../experiments/embench_1m/results/predictions_summary.csv), [Sodor accuracy summary](../external_cores/sodor_validation/benchmark_results_all_models/accuracy_summary.csv) |
 | V-E | [FPGA projects](../rtl/fpga/), [post-route timing and resources](../evidence/paper/) |
-| V-F | SKY130 global-routing flow: see the Table V evidence status below. [Separate pre-layout cross-check](../asic_sky130/). |
+| V-F | [SKY130 global-routing flow and SRAM models](../asic_sky130_openroad/ARCHIVE_NOTES.md), [original scripts](../asic_sky130_openroad/scripts/). |
 
 ## Experimental results (Section VI)
 
@@ -29,7 +29,7 @@ The links below identify the numerical evidence and the associated workflow. Man
 | VI-E; Fig. 5 | Control–data hazard coupling | [Workload sensitivity log](../experiments/embench_1m/results/coupling/sensitivity.log), [pattern validation](../experiments/control_data_coupling/pattern_validation.log) | [Coupling scripts and directed case](../experiments/control_data_coupling/) |
 | VI-F; Table IV; Fig. 6 | FPGA timing, resources and CoreMark execution time | [RF1 timing/resource table](../evidence/paper/rf1.csv), [CoreMark results](../experiments/coremark/results/coremark_iter10_results.csv) | [Final report excerpts](../evidence/paper/), [earlier reports](../fpga_timing/) |
 | VI-G; Fig. 7 | Break-even operating frequency | [CoreMark results](../experiments/coremark/results/coremark_iter10_results.csv), [Embench baseline](../experiments/embench_1m/results/cpu_a_measured.csv), [Embench target counts](../evidence/paper/Embench_FPGA_validation.csv) | Apply Eq. (12), with [documented frequencies](../evidence/paper/rf1.csv) |
-| VI-H; Table V | SKY130 implementation after global routing | Physical-design archive not included in this repository snapshot | [Separate pre-layout synthesis cross-check](../asic_sky130/); not the Table V evidence |
+| VI-H; Table V | SKY130 implementation after global routing | [Summary](../asic_sky130_openroad/results/openroad_sram_table_v3.csv), [45 runs](../asic_sky130_openroad/results/openroad_sram_runs_v2.csv) | [Implementation reports](../asic_sky130_openroad/runs/), [power reports](../asic_sky130_openroad/power/), [archive guide](../asic_sky130_openroad/ARCHIVE_NOTES.md) |
 | VI-I; Table VI | First-order BTFN estimates | [BTFN analysis script](../evidence/paper/btfn.py) | [Spike traces](../traces/spike/), [CoreMark results](../experiments/coremark/results/coremark_iter10_results.csv) |
 | VI-J; Table VII | Comparison with published RV32 cores | [CoreMark results](../experiments/coremark/results/coremark_iter10_results.csv), [RF1 resource data](../evidence/paper/rf1.csv) | External core metrics follow the manuscript's references; benchmark protocols differ |
 

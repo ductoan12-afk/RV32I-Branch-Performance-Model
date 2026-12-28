@@ -1,6 +1,6 @@
 # Supplementary SKY130 pre-layout synthesis and timing archive
 
-This directory preserves the supplied **pre-layout** SKY130 synthesis cross-check, separate from the FPGA results and from the newer OpenROAD physical-design experiment in the manuscript. This preliminary flow does not use the later study's SRAM-interface timing constraints. It is not the evidence for the manuscript's SKY130 global-routing table (Section VI-H, Table 5 in the 28 December 2026 IEEE Access draft). The later study comprises 45 runs (five cores × three SRAM models × three clock targets) and includes area, power and energy estimates. Its original OpenROAD scripts, netlists and reports are designated as separate supplementary material and are not included here. A different core ranking in this preliminary archive is not a contradiction of the later constrained physical-design results.
+This directory preserves the supplied **pre-layout** SKY130 synthesis cross-check using four Yosys/ABC recipes, without the SRAM-interface timing constraints of the manuscript's physical-design experiment. It is not the evidence for the manuscript's global-routing ASIC table (Section VI-H). The [separate OpenROAD archive](../asic_sky130_openroad/ARCHIVE_NOTES.md) contains the 45 constrained runs and the associated area, power and energy records. Different core rankings reflect the different experimental conditions.
 
 ## Recorded synthesis configuration
 
@@ -26,4 +26,4 @@ The supplied Yosys scripts have machine-specific absolute paths. Although named 
 
 The `time_us` column in the break-even CSV is retained as supplied. Its numerical values are consistent with milliseconds (cycles divided by MHz and then by 1,000), not microseconds. Do not use the column label as a unit without correction. The delay values in the supplied sweep repeat across the five settings for each CPU; no additional independent run is implied by repeated values.
 
-The pre-layout timing estimator excludes physical placement, routed parasitics and clock-tree synthesis. These results should not be described as post-route ASIC timing or verified silicon frequency. A complete, independently identified OpenROAD archive is needed to substantiate the later physical-design comparison.
+The pre-layout timing estimator excludes physical placement, routed parasitics and clock-tree synthesis. These results should not be described as post-route ASIC timing or verified silicon frequency. Use the [OpenROAD archive](../asic_sky130_openroad/ARCHIVE_NOTES.md) for the later physical-design comparison.

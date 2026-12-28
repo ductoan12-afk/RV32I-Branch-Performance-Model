@@ -2,7 +2,7 @@
 
 [Repository home](../README.md) · [Reproduction guide](../docs/REPRODUCE.md)
 
-Run `python3 tools/verify_artifact.py` from the repository root with Python 3.10+. It invokes the model unit tests, project checks, archive evidence checks, small-trace replays and manuscript arithmetic, validates supplementary file checksums and regenerates placement-derived tables in a temporary directory.
+Run `python3 tools/verify_artifact.py` from the repository root with Python 3.10+. It invokes the model unit tests, project checks, archive evidence checks, small-trace replays and manuscript arithmetic, validates supplementary file checksums, regenerates placement-derived tables in a temporary directory, and checks the SKY130 global-routing records against their logs and summary table.
 
 The verifier performs archive and model-unit-test validation, not hardware remeasurement or full RTL simulation. Original archived result files are not overwritten.
 

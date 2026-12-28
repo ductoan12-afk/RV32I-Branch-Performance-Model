@@ -68,6 +68,7 @@ def main():
     run("Manuscript results and small-trace replay", "tools/verify_paper_results.py")
     verify_placement()
     run("Runtime counter consistency", "runtime/verify.py")
+    run("SKY130 global-routing archive", "asic_sky130_openroad/verify.py")
     directory = ROOT / "asic_sky130/netlists"
     for line in (directory / "SHA256SUMS.uncompressed").read_text().splitlines():
         digest, name = line.split(maxsplit=1)

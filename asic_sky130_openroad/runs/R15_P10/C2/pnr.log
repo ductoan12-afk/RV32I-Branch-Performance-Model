@@ -1,0 +1,387 @@
+OpenROAD f12e2f474102bfb875eeee57fb610d7d7de17770 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0222] Reading LEF file: /home/claude/pdk/orfs/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef
+[INFO ODB-0223]     Created 13 technology layers
+[INFO ODB-0224]     Created 25 technology vias
+[INFO ODB-0226] Finished LEF file:  /home/claude/pdk/orfs/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef
+[INFO ODB-0222] Reading LEF file: /home/claude/pdk/orfs/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef
+[INFO ODB-0225]     Created 441 library cells
+[INFO ODB-0226] Finished LEF file:  /home/claude/pdk/orfs/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef
+[WARNING IFP-0028] Core area lower left (2.000, 2.000) snapped to (2.300, 2.720).
+[INFO IFP-0001] Added 195 rows of 1154 sites.
+Found 0 macro blocks.
+Using 1u default distance from corners.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0010] Tentative 0 to set up sections.
+[INFO PPL-0001] Number of slots          1952
+[INFO PPL-0002] Number of I/O            237
+[INFO PPL-0003] Number of I/O w/sink     237
+[INFO PPL-0004] Number of I/O w/o sink   0
+[INFO PPL-0005] Slots per section        200
+[INFO PPL-0006] Slots increase factor    0.01
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 73052.33 um.
+[INFO TAP-0001] Found 0 macro blocks.
+[INFO TAP-0002] Original rows: 195
+[INFO TAP-0003] Created 0 rows for a total of 195 rows.
+[INFO TAP-0004] Inserted 390 endcaps.
+[INFO TAP-0005] Inserted 3743 tapcells.
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: 460 2720
+[INFO GPL-0004] CoreAreaLxLy: 2300 2720
+[INFO GPL-0005] CoreAreaUxUy: 533140 533120
+[INFO GPL-0006] NumInstances: 16237
+[INFO GPL-0007] NumPlaceInstances: 12104
+[INFO GPL-0008] NumFixedInstances: 4133
+[INFO GPL-0009] NumDummyInstances: 0
+[INFO GPL-0010] NumNets: 12170
+[INFO GPL-0011] NumPins: 42119
+[INFO GPL-0012] DieAreaLxLy: 0 0
+[INFO GPL-0013] DieAreaUxUy: 535600 535600
+[INFO GPL-0014] CoreAreaLxLy: 2300 2720
+[INFO GPL-0015] CoreAreaUxUy: 533140 533120
+[INFO GPL-0016] CoreArea: 281557536000
+[INFO GPL-0017] NonPlaceInstsArea: 6147145600
+[INFO GPL-0018] PlaceInstsArea: 84778809600
+[INFO GPL-0019] Util(%): 30.78
+[INFO GPL-0020] StdInstsArea: 84778809600
+[INFO GPL-0021] MacroInstsArea: 0
+[InitialPlace]  Iter: 1 CG residual: 0.00018153 HPWL: 161985040
+[InitialPlace]  Iter: 2 CG residual: 0.00048935 HPWL: 126148549
+[InitialPlace]  Iter: 3 CG residual: 0.00004199 HPWL: 115811334
+[InitialPlace]  Iter: 4 CG residual: 0.00001371 HPWL: 113964034
+[InitialPlace]  Iter: 5 CG residual: 0.00000362 HPWL: 113387847
+[INFO GPL-0031] FillerInit: NumGCells: 25056
+[INFO GPL-0032] FillerInit: NumGNets: 12170
+[INFO GPL-0033] FillerInit: NumGPins: 42119
+[INFO GPL-0023] TargetDensity: 0.60
+[INFO GPL-0024] AveragePlaceInstArea: 7004197
+[INFO GPL-0025] IdealBinArea: 11673661
+[INFO GPL-0026] IdealBinCnt: 24119
+[INFO GPL-0027] TotalBinArea: 281557536000
+[INFO GPL-0028] BinCnt: 128 128
+[INFO GPL-0029] BinSize: 4148 4144
+[INFO GPL-0030] NumBins: 16384
+[NesterovSolve] Iter: 1 overflow: 0.993154 HPWL: 46810855
+[NesterovSolve] Iter: 10 overflow: 0.974904 HPWL: 68049105
+[NesterovSolve] Iter: 20 overflow: 0.968244 HPWL: 77663722
+[NesterovSolve] Iter: 30 overflow: 0.966353 HPWL: 79398957
+[NesterovSolve] Iter: 40 overflow: 0.96487 HPWL: 81018955
+[NesterovSolve] Iter: 50 overflow: 0.963579 HPWL: 82696411
+[NesterovSolve] Iter: 60 overflow: 0.963176 HPWL: 83290878
+[NesterovSolve] Iter: 70 overflow: 0.963014 HPWL: 83275795
+[NesterovSolve] Iter: 80 overflow: 0.962557 HPWL: 82635789
+[NesterovSolve] Iter: 90 overflow: 0.961741 HPWL: 81937653
+[NesterovSolve] Iter: 100 overflow: 0.960658 HPWL: 81704598
+[NesterovSolve] Iter: 110 overflow: 0.960212 HPWL: 82022416
+[NesterovSolve] Iter: 120 overflow: 0.959981 HPWL: 82683134
+[NesterovSolve] Iter: 130 overflow: 0.959488 HPWL: 83391761
+[NesterovSolve] Iter: 140 overflow: 0.959036 HPWL: 84028508
+[NesterovSolve] Iter: 150 overflow: 0.958822 HPWL: 84570997
+[NesterovSolve] Iter: 160 overflow: 0.958653 HPWL: 85041206
+[NesterovSolve] Iter: 170 overflow: 0.958446 HPWL: 85489729
+[NesterovSolve] Iter: 180 overflow: 0.958133 HPWL: 86250914
+[NesterovSolve] Iter: 190 overflow: 0.957636 HPWL: 87713555
+[NesterovSolve] Iter: 200 overflow: 0.956876 HPWL: 90688540
+[NesterovSolve] Iter: 210 overflow: 0.954887 HPWL: 95347574
+[NesterovSolve] Iter: 220 overflow: 0.951775 HPWL: 101331783
+[NesterovSolve] Iter: 230 overflow: 0.946754 HPWL: 108709141
+[NesterovSolve] Iter: 240 overflow: 0.939462 HPWL: 119172706
+[NesterovSolve] Iter: 250 overflow: 0.928197 HPWL: 134382107
+[NesterovSolve] Iter: 260 overflow: 0.911968 HPWL: 151311383
+[NesterovSolve] Iter: 270 overflow: 0.890822 HPWL: 168660829
+[NesterovSolve] Iter: 280 overflow: 0.864926 HPWL: 184770199
+[NesterovSolve] Iter: 290 overflow: 0.833898 HPWL: 204852790
+[NesterovSolve] Iter: 300 overflow: 0.801763 HPWL: 223444762
+[NesterovSolve] Iter: 310 overflow: 0.762387 HPWL: 246365057
+[NesterovSolve] Iter: 320 overflow: 0.721375 HPWL: 258607848
+[NesterovSolve] Iter: 330 overflow: 0.675144 HPWL: 277574702
+[NesterovSolve] Iter: 340 overflow: 0.62498 HPWL: 290887136
+[NesterovSolve] Iter: 350 overflow: 0.565141 HPWL: 306639765
+[NesterovSolve] Iter: 360 overflow: 0.508371 HPWL: 317782702
+[NesterovSolve] Iter: 370 overflow: 0.458154 HPWL: 325543035
+[NesterovSolve] Iter: 380 overflow: 0.413781 HPWL: 336480252
+[NesterovSolve] Iter: 390 overflow: 0.370224 HPWL: 336732284
+[NesterovSolve] Iter: 400 overflow: 0.327812 HPWL: 341315923
+[NesterovSolve] Iter: 410 overflow: 0.293769 HPWL: 340966503
+[NesterovSolve] Iter: 420 overflow: 0.265419 HPWL: 342253761
+[NesterovSolve] Iter: 430 overflow: 0.236711 HPWL: 342941582
+[NesterovSolve] Iter: 440 overflow: 0.20874 HPWL: 343568274
+[NesterovSolve] Iter: 450 overflow: 0.184191 HPWL: 344148636
+[NesterovSolve] Iter: 460 overflow: 0.161685 HPWL: 344762733
+[NesterovSolve] Iter: 470 overflow: 0.141111 HPWL: 345369490
+[NesterovSolve] Iter: 480 overflow: 0.122589 HPWL: 345957486
+[NesterovSolve] Iter: 490 overflow: 0.106779 HPWL: 346495340
+[NesterovSolve] Finished with Overflow: 0.098960
+[INFO RSZ-0058] Using max wire length 1828um.
+[INFO RSZ-0034] Found 1178 slew violations.
+[INFO RSZ-0036] Found 9 capacitance violations.
+[INFO RSZ-0038] Inserted 46 buffers in 1178 nets.
+[INFO RSZ-0039] Resized 3739 instances.
+[WARNING DPL-0011] Could not find power special net.
+Placement Analysis
+---------------------------------
+total displacement      34888.0 u
+average displacement        2.1 u
+max displacement           41.2 u
+original HPWL          358971.1 u
+legalized HPWL         389698.6 u
+delta HPWL                    9 %
+
+[INFO CTS-0039] Number of created patterns = 11880.
+[INFO CTS-0084] Compiling LUT.
+Min. len    Max. len    Min. cap    Max. cap    Min. slew   Max. slew
+2           8           1           38          1           88          
+[WARNING CTS-0043] 1584 wires are pure wire and no slew degradation.
+TritonCTS forced slew degradation on these wires.
+[INFO CTS-0046]     Number of wire segments: 11880.
+[INFO CTS-0047]     Number of keys in characterization LUT: 1912.
+[INFO CTS-0048]     Actual min input cap: 2.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 1623 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 1 buffer(s) types.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 1623.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13000  dbu (13 um).
+[INFO CTS-0019]  Total number of sinks after clustering: 845.
+[INFO CTS-0024]  Normalized sink region: [(9.13192, 0.418462), (35.3873, 40.8)].
+[INFO CTS-0025]     Width:  26.2554.
+[INFO CTS-0026]     Height: 40.3815.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 423
+    Sub-region size: 26.2554 X 20.1908
+[INFO CTS-0034]     Segment length (rounded): 10.
+    Key: 334 outSlew: 11 load: 1 length: 8 isBuffered: true
+    Key: 16 outSlew: 7 load: 1 length: 2 isBuffered: true
+ Out of 845 sinks, 28 sinks closer to other cluster.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 212
+    Sub-region size: 13.1277 X 20.1908
+[INFO CTS-0034]     Segment length (rounded): 6.
+    Key: 145 outSlew: 9 load: 1 length: 6 isBuffered: true
+ Level 3
+    Direction: Vertical
+    Sinks per sub-region: 106
+    Sub-region size: 13.1277 X 10.0954
+[INFO CTS-0034]     Segment length (rounded): 6.
+    Key: 147 outSlew: 9 load: 1 length: 6 isBuffered: true
+ Level 4
+    Direction: Horizontal
+    Sinks per sub-region: 53
+    Sub-region size: 6.5638 X 10.0954
+[INFO CTS-0034]     Segment length (rounded): 4.
+    Key: 50 outSlew: 7 load: 1 length: 4 isBuffered: true
+ Out of 68 sinks, 3 sinks closer to other cluster.
+ Out of 90 sinks, 2 sinks closer to other cluster.
+ Level 5
+    Direction: Vertical
+    Sinks per sub-region: 27
+    Sub-region size: 6.5638 X 5.0477
+[INFO CTS-0034]     Segment length (rounded): 2.
+    Key: 12 outSlew: 7 load: 1 length: 2 isBuffered: true
+ Out of 40 sinks, 3 sinks closer to other cluster.
+ Out of 54 sinks, 1 sinks closer to other cluster.
+[WARNING CTS-0045] Creating fake entries in the LUT.
+ Level 6
+    Direction: Horizontal
+    Sinks per sub-region: 14
+    Sub-region size: 3.2819 X 5.0477
+[INFO CTS-0034]     Segment length (rounded): 1.
+    Key: 11903 outSlew: 7 load: 1 length: 1 isBuffered: true
+ Out of 24 sinks, 2 sinks closer to other cluster.
+ Out of 32 sinks, 1 sinks closer to other cluster.
+ Out of 35 sinks, 1 sinks closer to other cluster.
+ Out of 31 sinks, 1 sinks closer to other cluster.
+ Out of 26 sinks, 1 sinks closer to other cluster.
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 845.
+[INFO CTS-0036]  Average source sink dist: 21045.31 dbu.
+[INFO CTS-0037]  Number of outlier sinks: 0.
+[INFO CTS-0018]     Created 907 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 8.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 9.
+[INFO CTS-0015]     Created 907 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 2:778, 5:1, 6:1, 7:3, 8:5, 9:4, 10:8, 11:2, 12:3, 13:7, 14:6, 15:3, 16:3, 17:10, 18:1, 19:3, 20:1, 21:1, 22:1, 23:1..
+[INFO CTS-0017]     Max level of the clock tree: 6.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 1623
+[INFO CTS-0100]  Leaf buffers 778
+[INFO CTS-0101]  Average sink wire length 679.39 um
+[INFO CTS-0102]  Path depth 8 - 9
+[INFO RSZ-0046] Found 61 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 62 hold buffers.
+[WARNING DPL-0011] Could not find power special net.
+Placement Analysis
+---------------------------------
+total displacement      31837.6 u
+average displacement        1.8 u
+max displacement           60.3 u
+original HPWL          409514.5 u
+legalized HPWL         441366.7 u
+delta HPWL                    8 %
+
+RESULT_BEGIN
+wns -0.02
+tns -0.05
+worst slack -0.02
+Startpoint: _22445_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _22255_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------
+                   0.00    0.00   clock clk (rise edge)
+                   0.00    0.00   clock source latency
+   0.10    0.00    0.00    0.00 ^ clk (in)
+   0.02    0.04    0.12    0.12 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.01    0.05    0.14    0.25 ^ clkbuf_1_0_0_clk/X (sky130_fd_sc_hd__clkbuf_4)
+   0.04    0.13    0.20    0.45 ^ clkbuf_1_0_1_clk/X (sky130_fd_sc_hd__clkbuf_4)
+   0.02    0.06    0.18    0.63 ^ clkbuf_2_1_0_clk/X (sky130_fd_sc_hd__clkbuf_4)
+   0.03    0.10    0.18    0.81 ^ clkbuf_3_3_0_clk/X (sky130_fd_sc_hd__clkbuf_4)
+   0.02    0.07    0.17    0.98 ^ clkbuf_4_6_0_clk/X (sky130_fd_sc_hd__clkbuf_4)
+   0.01    0.04    0.13    1.11 ^ clkbuf_5_12_0_clk/X (sky130_fd_sc_hd__clkbuf_4)
+   0.18    0.52    0.47    1.58 ^ clkbuf_6_25_0_clk/X (sky130_fd_sc_hd__clkbuf_4)
+   0.01    0.04    0.23    1.81 ^ clkbuf_leaf_731_clk/X (sky130_fd_sc_hd__clkbuf_16)
+           0.04    0.00    1.81 ^ _22445_/CLK (sky130_fd_sc_hd__dfrtp_4)
+   0.18    0.51    0.74    2.56 ^ _22445_/Q (sky130_fd_sc_hd__dfrtp_4)
+   0.14    0.19    0.23    2.79 v _10492_/Y (sky130_fd_sc_hd__nor2_8)
+   0.04    0.36    0.40    3.19 ^ _10495_/Y (sky130_fd_sc_hd__a31oi_4)
+   0.05    0.26    0.28    3.47 v _10877_/Y (sky130_fd_sc_hd__nand4_4)
+   0.06    0.43    0.45    3.92 ^ _10880_/Y (sky130_fd_sc_hd__o21ai_4)
+   0.02    0.15    0.21    4.13 v _10881_/Y (sky130_fd_sc_hd__clkinv_2)
+   0.06    0.08    0.24    4.36 v _10882_/X (sky130_fd_sc_hd__buf_4)
+   0.06    0.58    0.45    4.82 ^ _10926_/Y (sky130_fd_sc_hd__nand2_1)
+   0.01    0.17    0.20    5.02 v _10927_/Y (sky130_fd_sc_hd__nand2_1)
+   0.04    0.29    0.30    5.32 ^ _10930_/Y (sky130_fd_sc_hd__o21ai_4)
+   0.01    0.11    0.15    5.47 v _11632_/Y (sky130_fd_sc_hd__nand2_1)
+   0.01    0.13    0.15    5.62 ^ _12010_/Y (sky130_fd_sc_hd__nand3_1)
+   0.00    0.06    0.08    5.70 v _12122_/Y (sky130_fd_sc_hd__nand2_1)
+   0.01    0.08    0.08    5.78 ^ _12123_/Y (sky130_fd_sc_hd__nand2_1)
+   0.01    0.15    0.15    5.93 v _12124_/Y (sky130_fd_sc_hd__nand3_1)
+   0.01    0.14    0.18    6.11 ^ _12128_/Y (sky130_fd_sc_hd__nand2_1)
+   0.01    0.09    0.11    6.22 v _12521_/Y (sky130_fd_sc_hd__o22ai_2)
+   0.03    0.17    0.16    6.38 ^ _12522_/Y (sky130_fd_sc_hd__nand2_2)
+   0.01    1.14    0.90    7.29 v _12531_/Y (sky130_fd_sc_hd__nand3_1)
+   0.01    0.40    0.67    7.96 ^ _16947_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.02    0.14    0.18    8.14 v _16948_/Y (sky130_fd_sc_hd__nor3_1)
+   0.01    0.27    0.29    8.43 ^ _16950_/Y (sky130_fd_sc_hd__nor3_1)
+   0.01    0.10    0.13    8.56 v _16969_/Y (sky130_fd_sc_hd__nand3_1)
+   0.01    0.30    0.26    8.82 ^ _16970_/Y (sky130_fd_sc_hd__nor3_1)
+   0.02    0.17    0.20    9.02 v _17050_/Y (sky130_fd_sc_hd__nand4_2)
+   0.02    0.31    0.32    9.34 ^ _17115_/Y (sky130_fd_sc_hd__nor2_1)
+   0.01    0.13    0.17    9.50 v _17116_/Y (sky130_fd_sc_hd__a31oi_2)
+   0.01    0.20    0.23    9.74 ^ _17117_/Y (sky130_fd_sc_hd__a41oi_4)
+   0.08    0.37    0.34   10.08 v _17118_/Y (sky130_fd_sc_hd__nand4_4)
+   0.03    0.19    0.29   10.36 ^ _17136_/Y (sky130_fd_sc_hd__nand2_2)
+   0.04    0.14    0.26   10.62 ^ _17137_/X (sky130_fd_sc_hd__clkbuf_4)
+   0.00    0.09    0.11   10.73 v _17225_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.01    0.65    0.51   11.25 ^ _17226_/Y (sky130_fd_sc_hd__o22ai_1)
+   0.00    0.13    0.13   11.38 v _20734_/Y (sky130_fd_sc_hd__nand2_1)
+   0.00    0.22    0.15   11.53 ^ _20736_/Y (sky130_fd_sc_hd__a21oi_1)
+           0.22    0.00   11.53 ^ _22255_/D (sky130_fd_sc_hd__dfxtp_1)
+                          11.53   data arrival time
+
+                  10.00   10.00   clock clk (rise edge)
+                   0.00   10.00   clock source latency
+   0.10    0.00    0.00   10.00 ^ clk (in)
+   0.02    0.04    0.12   10.12 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+   0.01    0.05    0.14   10.25 ^ clkbuf_1_0_0_clk/X (sky130_fd_sc_hd__clkbuf_4)
+   0.04    0.13    0.20   10.45 ^ clkbuf_1_0_1_clk/X (sky130_fd_sc_hd__clkbuf_4)
+   0.02    0.06    0.18   10.63 ^ clkbuf_2_1_0_clk/X (sky130_fd_sc_hd__clkbuf_4)
+   0.02    0.08    0.17   10.80 ^ clkbuf_3_2_0_clk/X (sky130_fd_sc_hd__clkbuf_4)
+   0.02    0.07    0.17   10.96 ^ clkbuf_4_5_0_clk/X (sky130_fd_sc_hd__clkbuf_4)
+   0.01    0.05    0.14   11.11 ^ clkbuf_5_11_0_clk/X (sky130_fd_sc_hd__clkbuf_4)
+   0.09    0.28    0.31   11.41 ^ clkbuf_6_23_0_clk/X (sky130_fd_sc_hd__clkbuf_4)
+   0.01    0.04    0.19   11.60 ^ clkbuf_leaf_687_clk/X (sky130_fd_sc_hd__clkbuf_16)
+           0.04    0.00   11.60 ^ _22255_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                   0.00   11.60   clock reconvergence pessimism
+                  -0.09   11.51   library setup time
+                          11.51   data required time
+-----------------------------------------------------------------------
+                          11.51   data required time
+                         -11.53   data arrival time
+-----------------------------------------------------------------------
+                          -0.02   slack (VIOLATED)
+
+
+Startpoint: _22445_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _22255_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   1.81    1.81   clock network delay (propagated)
+   0.00    1.81 ^ _22445_/CLK (sky130_fd_sc_hd__dfrtp_4)
+   0.74    2.56 ^ _22445_/Q (sky130_fd_sc_hd__dfrtp_4)
+   0.23    2.79 v _10492_/Y (sky130_fd_sc_hd__nor2_8)
+   0.40    3.19 ^ _10495_/Y (sky130_fd_sc_hd__a31oi_4)
+   0.28    3.47 v _10877_/Y (sky130_fd_sc_hd__nand4_4)
+   0.45    3.92 ^ _10880_/Y (sky130_fd_sc_hd__o21ai_4)
+   0.21    4.13 v _10881_/Y (sky130_fd_sc_hd__clkinv_2)
+   0.24    4.36 v _10882_/X (sky130_fd_sc_hd__buf_4)
+   0.45    4.82 ^ _10926_/Y (sky130_fd_sc_hd__nand2_1)
+   0.20    5.02 v _10927_/Y (sky130_fd_sc_hd__nand2_1)
+   0.30    5.32 ^ _10930_/Y (sky130_fd_sc_hd__o21ai_4)
+   0.15    5.47 v _11632_/Y (sky130_fd_sc_hd__nand2_1)
+   0.15    5.62 ^ _12010_/Y (sky130_fd_sc_hd__nand3_1)
+   0.08    5.70 v _12122_/Y (sky130_fd_sc_hd__nand2_1)
+   0.08    5.78 ^ _12123_/Y (sky130_fd_sc_hd__nand2_1)
+   0.15    5.93 v _12124_/Y (sky130_fd_sc_hd__nand3_1)
+   0.18    6.11 ^ _12128_/Y (sky130_fd_sc_hd__nand2_1)
+   0.11    6.22 v _12521_/Y (sky130_fd_sc_hd__o22ai_2)
+   0.16    6.38 ^ _12522_/Y (sky130_fd_sc_hd__nand2_2)
+   0.90    7.29 v _12531_/Y (sky130_fd_sc_hd__nand3_1)
+   0.67    7.96 ^ _16947_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.18    8.14 v _16948_/Y (sky130_fd_sc_hd__nor3_1)
+   0.29    8.43 ^ _16950_/Y (sky130_fd_sc_hd__nor3_1)
+   0.13    8.56 v _16969_/Y (sky130_fd_sc_hd__nand3_1)
+   0.26    8.82 ^ _16970_/Y (sky130_fd_sc_hd__nor3_1)
+   0.20    9.02 v _17050_/Y (sky130_fd_sc_hd__nand4_2)
+   0.32    9.34 ^ _17115_/Y (sky130_fd_sc_hd__nor2_1)
+   0.17    9.50 v _17116_/Y (sky130_fd_sc_hd__a31oi_2)
+   0.23    9.74 ^ _17117_/Y (sky130_fd_sc_hd__a41oi_4)
+   0.34   10.08 v _17118_/Y (sky130_fd_sc_hd__nand4_4)
+   0.29   10.36 ^ _17136_/Y (sky130_fd_sc_hd__nand2_2)
+   0.26   10.62 ^ _17137_/X (sky130_fd_sc_hd__clkbuf_4)
+   0.11   10.73 v _17225_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.51   11.25 ^ _17226_/Y (sky130_fd_sc_hd__o22ai_1)
+   0.13   11.38 v _20734_/Y (sky130_fd_sc_hd__nand2_1)
+   0.15   11.53 ^ _20736_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.00   11.53 ^ _22255_/D (sky130_fd_sc_hd__dfxtp_1)
+          11.53   data arrival time
+
+  10.00   10.00   clock clk (rise edge)
+   1.60   11.60   clock network delay (propagated)
+   0.00   11.60   clock reconvergence pessimism
+          11.60 ^ _22255_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.09   11.51   library setup time
+          11.51   data required time
+---------------------------------------------------------
+          11.51   data required time
+         -11.53   data arrival time
+---------------------------------------------------------
+          -0.02   slack (VIOLATED)
+
+
+Design area 128530 u^2 46% utilization.
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power
+----------------------------------------------------------------
+Sequential             6.88e-03   4.19e-04   1.38e-08   7.30e-03  22.8%
+Combinational          1.53e-02   9.45e-03   3.74e-08   2.48e-02  77.2%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  2.22e-02   9.87e-03   5.12e-08   3.21e-02 100.0%
+                          69.2%      30.8%       0.0%
+RESULT_END
+

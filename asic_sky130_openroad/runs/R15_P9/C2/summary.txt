@@ -1,0 +1,1 @@
+SUMMARY C2 period=9.0 worst_slack=-1.02 fmax=99.8003992015968 r2r_slack=-1.02 fmax_r2r=99.8003992015968 area=128530.0 util=46.0 p_internal=0.0247 p_switch=0.011 p_leak=5.12e-08 p_total=0.0356
