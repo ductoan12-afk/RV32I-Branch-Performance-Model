@@ -14,7 +14,7 @@ The study predicts the cycle-count difference between a measured EX-resolution b
 | C2 | ID | EX, WB | 2 |
 | C3 | ID | WB | 2 |
 
-All five retain common EX-stage forwarding, the load-use interlock and EX-stage JAL/JALR resolution. For the author-confirmed RF4 register-file substitution, see [register-file variants](rtl/register_file_variants/). For register-file policies, Sodor parameters and detailed model assumptions, see [Reproduction guide](docs/REPRODUCE.md).
+All five retain common EX-stage forwarding, the load-use interlock and EX-stage JAL/JALR resolution. See the [reproduction guide](docs/REPRODUCE.md) for model assumptions and the [register-file variants](rtl/register_file_variants/) for RF1/RF4.
 
 ## Key results
 
@@ -25,27 +25,19 @@ All five retain common EX-stage forwarding, the load-use interlock and EX-stage 
 | Control–data coupling | 148,143 additional modeled holds; 6.17% of nominal saving offset for C2 at the studied gap change with no internal WB bypass | [Coupling analysis](experiments/control_data_coupling/) |
 | CoreMark, FPGA RF1 | C minimizes CPI; C1 minimizes estimated time (85.55 ms at 138 MHz, 5.02% below A) | [CoreMark results](experiments/coremark/results/coremark_iter10_results.csv), [RF1 timing](evidence/paper/rf1.csv) |
 | FPGA placement sensitivity | 40 routed implementations across eight matched directives per core; 30 meet their original clock constraints | [Placement sensitivity](fpga_multiseed/) |
-| SKY130 global routing | 45 implementations with SRAM-interface timing constraints; no ID-resolution variant exceeds A in matched CoreMark execution-time estimates | [SKY130 results](asic_sky130_openroad/results/openroad_sram_table_v3.csv), [run-level evidence](asic_sky130_openroad/ARCHIVE_NOTES.md) |
+| SKY130 global routing | 45 implementations (5 cores × 3 SRAM timing models × 3 clock targets); baseline median 124.7 MHz; no ID-resolution variant is faster than A in matched CoreMark time estimates | [Summary](asic_sky130_openroad/results/openroad_sram_table_v3.csv), [run-level evidence](asic_sky130_openroad/results/openroad_sram_runs_v2.csv), [archive guide](asic_sky130_openroad/ARCHIVE_NOTES.md) |
+| Model runtime | M2: 5.94 µs per trace instruction per configuration (10 author-confirmed configurations); Verilator/Sodor C2: 3.99 µs per trace instruction | [Runtime data and scope](runtime/README.md) |
 
-The exactness results apply to the evaluated workloads and pipeline assumptions, not to arbitrary processors. Execution-time comparisons use measured cycle counts and the documented operating frequencies; the placement-sensitivity study instead uses slack-derived estimates.
+The exactness results apply to the evaluated workloads and pipeline assumptions. FPGA operating-point time estimates use measured cycle counts and documented clocks; FPGA placement sensitivity and SKY130 use slack-derived frequency estimates.
 
-## ASIC evidence and runtime scope
-
-- **SKY130 global-routing study:** [asic_sky130_openroad/](asic_sky130_openroad/) contains the manuscript's official ASIC evidence (Section VI-H, SKY130 table): 45 runs (five cores × three SRAM timing models × three clock targets), synthesized netlists, OpenROAD logs and power/energy records. The median baseline frequency is 124.6883 MHz. See the [archive guide](asic_sky130_openroad/ARCHIVE_NOTES.md) and [summary table](asic_sky130_openroad/results/openroad_sram_table_v3.csv).
-- **Separate SKY130 preliminary study:** [asic_sky130/](asic_sky130/) preserves four Yosys/ABC pre-layout recipes without SRAM-interface timing constraints. These are not the manuscript's global-routing results; core rankings can differ.
-- **M2 runtime:** the researcher confirmed that the archived total covers ten configurations (A, C, C1, C2 and C3 under RF1 and RF4) on the same host as the single Sodor C2 Verilator run. The 17-workload totals give 5.94 µs per trace instruction per configuration for M2 and 3.99 µs per trace instruction for Verilator. See [runtime normalization and limitations](runtime/MEASUREMENT_CONTEXT.md) and [the original table](runtime/m2_vs_verilator.csv).
-- **FPGA placement sensitivity:** the [original 40-run report archive](fpga_multiseed/FPGA_multiseed.zip), [run-level data](fpga_multiseed/results.csv), [summary](fpga_multiseed/summary.csv) and [verification workflow](fpga_multiseed/) support the placement experiment in Section VI-F. These results are separate from SKY130.
+**ASIC evidence:** [asic_sky130_openroad/](asic_sky130_openroad/) is the source of the manuscript's global-routing results, including SRAM-interface constraints, netlists, logs and power/energy data. [asic_sky130/](asic_sky130/) is a separate preliminary study using four Yosys/ABC pre-layout recipes without SRAM-interface timing constraints; it is not the source of the manuscript's ASIC table.
 
 ## Start here
 
-| Resource | Purpose |
-|---|---|
-| [FPGA RTL and projects](rtl/fpga/) | Browse each CPU's sources, tests and Vivado project directly |
-| [Results and evidence map](docs/RESULTS.md) | Locate the files behind each experimental result, table and figure |
-| [Reproduction guide](docs/REPRODUCE.md) | Run the models, extract traces, reproduce benchmarks and rerun RTL |
-| [Data provenance and limitations](docs/PROVENANCE.md) | Distinguish independent measurements, model estimates and archival data; software terms |
-| [Artifact status](docs/ARTIFACT_STATUS.md) | Evidence availability and outstanding reproduction prerequisites |
-| [Verification workflow](#quick-verification) | Check model tests, archived counters, timing records and supplementary file integrity |
+- [Results and evidence map](docs/RESULTS.md): locate the supporting files for each manuscript result.
+- [Reproduction guide](docs/REPRODUCE.md): run model predictions and reproduce experiments.
+- [Provenance and limitations](docs/PROVENANCE.md): interpret measurements, estimates, source history and software terms.
+- [Artifact status](docs/ARTIFACT_STATUS.md): check evidence availability and rerun prerequisites.
 
 ## Quick verification
 
@@ -57,7 +49,7 @@ cd RV32I-Branch-Performance-Model
 python3 tools/verify_artifact.py
 ```
 
-The workflow checks the five RF1 project layouts, runs 98 model unit tests (93 original plus 5 interface/trace tests) and 11 offline UART tests, checks the saved 68 Embench RF1 and five CoreMark RF4 captures, validates recorded counters and final RF1 evidence, replays 23 small traces (276 target predictions), checks 51 archived Sodor trace comparisons and recomputes manuscript metrics, verifies the 40 FPGA placement runs, the 45 SKY130 global-routing records and the runtime table, and checks the supplementary SHA-256 manifest. It does not rerun FPGA measurements, Sodor RTL or OpenROAD. Derived placement statistics are regenerated in a temporary directory and compared with the archived tables.
+The verifier runs model and offline UART tests, checks RTL project references and source hashes, validates archived FPGA and Sodor counters, replays small traces, checks the 40 FPGA placement and 45 SKY130 global-routing records, and verifies runtime arithmetic and supplementary SHA-256 hashes. It does not rerun hardware measurements or full RTL/physical-design flows. See the [verification scope](docs/REPRODUCE.md#2-verify-saved-results) for detailed counts.
 
 For a small standalone model example after cloning (Linux/WSL shell):
 
@@ -85,8 +77,6 @@ To replay the three models against the archived benchmark prediction tables, use
 | [docs/](docs/) | Evidence map, workflows and provenance |
 | [tools/](tools/) | Unified archive verification |
 
-The manuscript cites [commit 92bed9d](https://github.com/ductoan12-afk/RV32I-Branch-Performance-Model/tree/92bed9dba1ac892655942e592ad2d5bafdaa43c6). The current main branch reorganizes the FPGA source directories and model code, removes legacy demo-only files, improves replay and verification workflows, and includes the supplementary OpenROAD evidence and runtime normalization; it preserves all 130 manifested design/configuration file contents and numerical evidence. The original snapshot remains accessible at the cited commit. The [FPGA index](rtl/fpga/) describes the layout and distinguishes static checks from a Vivado rerun.
-
 ## Scope and citation
 
-The [provenance notes](docs/PROVENANCE.md) describe the available evidence, including the distinction between the SKY130 pre-layout archive and the manuscript's separate global-routing ASIC study. Cite the accompanying manuscript and the exact repository commit used for evaluation. Third-party materials retain their respective licenses; see [software and distribution terms](docs/PROVENANCE.md#software-and-distribution-terms).
+Cite the accompanying manuscript and the exact repository commit used. The original artifact snapshot and subsequent additions are documented in [provenance](docs/PROVENANCE.md). Third-party materials retain their respective licenses; see [software and distribution terms](docs/PROVENANCE.md#software-and-distribution-terms).

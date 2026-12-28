@@ -18,7 +18,7 @@ SRAM interface models: OR (OpenRAM 2 KB timing: output delay T/2 + 0.41 ns, setu
 
 ## Provenance and integrity
 
-The 369 files under the supplied `Access_supplementary/sky130/` directory were imported without byte changes. The original outer `Access_supplementary/README.md` is preserved verbatim as [README.md](README.md); its original paths refer to the ZIP layout. Its FPGA-placement section is covered separately by the repository's [FPGA placement archive](../fpga_multiseed/). No older 118 MHz baseline archive was substituted.
+The 369 files under the supplied `Access_supplementary/sky130/` directory were imported without byte changes. The original outer `Access_supplementary/README.md` is preserved verbatim as [README.md](README.md); its original paths refer to the ZIP layout. Its FPGA-placement section is covered separately by the repository's [FPGA placement archive](../fpga_multiseed/).
 
 Source archive: `Access_supplementary.zip`  
 SHA-256: `642d0dc64b3dfde7776922078fb01e3e3f3dd81b2e0b11d412eb9419c1c45fbc`

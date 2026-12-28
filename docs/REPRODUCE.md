@@ -148,7 +148,7 @@ The build script accepts a `VERILATOR` environment variable or uses the executab
 4. Run synthesis and implementation and inspect setup/hold slack, clocks and hierarchical subsystem utilization. Check the counter signals at the ROI boundary using ILA.
 5. To repeat a board workload, use the [UART loading procedure](#uart-program-loading) below. To recreate an RF4 variant, follow the [RF4 substitution guide](../rtl/register_file_variants/) on a separate copy of the corresponding RF1 project. The recovered module has not been rerun in Vivado.
 
-Run `python3 tools/verify_rtl_layout.py` for a static project-reference and clock check. The relocated RF1 projects have not yet been opened or rerun in Vivado. For exact provenance, use the manuscript's [commit 92bed9d](https://github.com/ductoan12-afk/RV32I-Branch-Performance-Model/tree/92bed9dba1ac892655942e592ad2d5bafdaa43c6); it retains the original project hierarchy.
+Run `python3 tools/verify_rtl_layout.py` for a static project-reference and clock check. The relocated RF1 projects have not yet been opened or rerun in Vivado. The original project hierarchy is available in the historical snapshot documented in [provenance](PROVENANCE.md).
 
 | CPU | Documented timing-compliant operating frequency |
 |---|---:|

@@ -1,6 +1,6 @@
 # FPGA RTL and implementation projects
 
-[Repository home](../../README.md) · [Reproduction guide](../../docs/REPRODUCE.md) · [Original manuscript revision](https://github.com/ductoan12-afk/RV32I-Branch-Performance-Model/tree/92bed9dba1ac892655942e592ad2d5bafdaa43c6/rtl/fpga)
+[Repository home](../../README.md) · [Reproduction guide](../../docs/REPRODUCE.md) · [Provenance](../../docs/PROVENANCE.md)
 
 Five independent RF1 designs for the Xilinx VC707 (`xc7vx485tffg1761-2`), Vivado 2019.2. All use rising-edge register-file writes with internal WB bypass. Conditional branches differ only in resolution stage and available ID forwarding; JAL/JALR remain in EX.
 
@@ -35,6 +35,6 @@ The instruction BRAM does not use a COE initialization file. Research workloads 
 - Open each CPU's `.xpr` in a working copy, regenerate IP output products, and rerun synthesis/implementation; use the [reproduction guide](../../docs/REPRODUCE.md).
 - Run `python3 tools/verify_rtl_layout.py` from the repository root for static checks of project references, source coverage, device, simulation top and clock configuration. Run `python3 tools/verify_artifact.py` for the archive verification.
 
-The [130-file RF1 manifest](../../evidence/paper/design.sha256) retains the original SHA-256 values (115 SystemVerilog files, five XDCs and ten XCIs). Only the manifest paths and project metadata have been updated; retained design files are byte-identical to the manuscript revision. The original project snapshot, demo COEs, obsolete peripheral/100 MHz UART simulation tests and unreferenced helpers are available in [commit 92bed9d](https://github.com/ductoan12-afk/RV32I-Branch-Performance-Model/tree/92bed9dba1ac892655942e592ad2d5bafdaa43c6/rtl/fpga). CPU C3's old project filename contained CPU_C4; the cleaned project name matches Table I. The relocated projects require a Vivado 2019.2 rerun before claiming successful reproduction from this layout.
+The [130-file RF1 manifest](../../evidence/paper/design.sha256) retains the original SHA-256 values (115 SystemVerilog files, five XDCs and ten XCIs). The retained design/configuration files are byte-identical to the manuscript revision. Project metadata and paths have been reorganized; the original project hierarchy is documented in [provenance](../../docs/PROVENANCE.md). A fresh Vivado 2019.2 rerun is required to verify reproduction from this layout.
 
 [Final RF1 timing evidence](../../evidence/paper/) · [Placement sensitivity](../../fpga_multiseed/) · [RF4 captures](../../evidence/paper/CoreMark_RF4_validation.csv) · [RF4 register-file RTL and substitution guide](../register_file_variants/) (original complete RF4 projects are not included).
