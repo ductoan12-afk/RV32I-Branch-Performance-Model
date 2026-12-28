@@ -1,6 +1,6 @@
 # Cycle–Frequency Tradeoff of Early Branch Resolution in Five-Stage RV32I Processors: Exact Differential Prediction on FPGA and SKY130
 
-Research artifact accompanying the submitted manuscript by Duc Toan Nguyen, Xuan Thanh Pham, Van Tung Nguyen, and Trung Kien Vu. This repository contains the prediction models, architectural traces, RTL implementations, benchmark materials and experimental evidence for a controlled comparison of five-stage, single-issue, in-order RV32I pipelines.
+Research artifact accompanying the manuscript by Xuan Thanh Pham, Duc Toan Nguyen, Trung Kien Vu, Ngoc Duy Hien Lai, and Van Thai Le. This repository contains the prediction models, architectural traces, RTL implementations, benchmark materials and experimental evidence for a controlled comparison of five-stage, single-issue, in-order RV32I pipelines.
 
 ## Overview
 
@@ -27,6 +27,12 @@ All five retain common EX-stage forwarding, the load-use interlock and EX-stage 
 | FPGA placement sensitivity | 40 routed implementations across eight matched directives per core; 30 meet their original clock constraints | [Placement sensitivity](fpga_multiseed/) |
 
 The exactness results apply to the evaluated workloads and pipeline assumptions, not to arbitrary processors. Execution-time comparisons use measured cycle counts and the documented operating frequencies; the placement-sensitivity study instead uses slack-derived estimates.
+
+## ASIC evidence and runtime scope
+
+- **SKY130 preliminary study:** [asic_sky130/](asic_sky130/) preserves a separate Yosys/ABC pre-layout sensitivity study without the SRAM-interface constraints of the physical-design experiment. It does not support the manuscript's SKY130 global-routing table (Section VI-H, Table 5 in the 28 December 2026 IEEE Access draft). The ranking may differ between these two flows. The manuscript's table instead uses OpenROAD up to global routing, three SRAM timing models and three clock targets per core (45 runs in total), with power and energy estimates. Its original scripts, netlists and reports are designated as separate supplementary material in the manuscript and are **not contained in this repository snapshot**. Do not substitute the preliminary results for that table.
+- **M2 runtime:** the researcher confirmed that the archived total covers ten configurations (A, C, C1, C2 and C3 under RF1 and RF4) on the same host as the single Sodor C2 Verilator run. The 17-workload totals give 5.94 µs per trace instruction per configuration for M2 and 3.99 µs per trace instruction for Verilator. See [runtime normalization and limitations](runtime/MEASUREMENT_CONTEXT.md) and [the original table](runtime/m2_vs_verilator.csv).
+- **FPGA placement sensitivity:** the [original 40-run report archive](fpga_multiseed/FPGA_multiseed.zip), [run-level data](fpga_multiseed/results.csv), [summary](fpga_multiseed/summary.csv) and [verification workflow](fpga_multiseed/) support the placement experiment in Section VI-F. These results are separate from SKY130.
 
 ## Start here
 
@@ -76,7 +82,7 @@ To replay the three models against the archived benchmark prediction tables, use
 | [docs/](docs/) | Evidence map, workflows and provenance |
 | [tools/](tools/) | Unified archive verification |
 
-The manuscript cites [commit 92bed9d](https://github.com/ductoan12-afk/RV32I-Branch-Performance-Model/tree/92bed9dba1ac892655942e592ad2d5bafdaa43c6). This revision reorganizes the FPGA source directories and model code, removes legacy demo-only files, and improves replay and verification workflows; it preserves all 130 manifested design/configuration file contents and numerical evidence. The original snapshot remains accessible at the cited commit. The [FPGA index](rtl/fpga/) describes the layout and distinguishes static checks from a Vivado rerun.
+The manuscript cites [commit 92bed9d](https://github.com/ductoan12-afk/RV32I-Branch-Performance-Model/tree/92bed9dba1ac892655942e592ad2d5bafdaa43c6). The current main branch reorganizes the FPGA source directories and model code, removes legacy demo-only files, improves replay and verification workflows, and clarifies the supplementary evidence and runtime normalization; it preserves all 130 manifested design/configuration file contents and numerical evidence. The original snapshot remains accessible at the cited commit. The [FPGA index](rtl/fpga/) describes the layout and distinguishes static checks from a Vivado rerun.
 
 ## Scope and citation
 

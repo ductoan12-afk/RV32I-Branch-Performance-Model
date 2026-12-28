@@ -1,6 +1,6 @@
 # Supplementary SKY130 pre-layout synthesis and timing archive
 
-This directory preserves the supplied **pre-layout** SKY130 synthesis cross-check, separate from the FPGA results and from the newer OpenROAD physical-design experiment in the manuscript. It is not the evidence for the manuscript's OpenROAD/global-routing Table V. No OpenROAD reports are asserted to be present here.
+This directory preserves the supplied **pre-layout** SKY130 synthesis cross-check, separate from the FPGA results and from the newer OpenROAD physical-design experiment in the manuscript. This preliminary flow does not use the later study's SRAM-interface timing constraints. It is not the evidence for the manuscript's SKY130 global-routing table (Section VI-H, Table 5 in the 28 December 2026 IEEE Access draft). The later study comprises 45 runs (five cores × three SRAM models × three clock targets) and includes area, power and energy estimates. Its original OpenROAD scripts, netlists and reports are designated as separate supplementary material and are not included here. A different core ranking in this preliminary archive is not a contradiction of the later constrained physical-design results.
 
 ## Recorded synthesis configuration
 

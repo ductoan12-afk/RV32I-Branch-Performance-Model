@@ -2,7 +2,7 @@
 
 [Repository home](../README.md) · [Reproduction](REPRODUCE.md) · [Provenance](PROVENANCE.md)
 
-The links below identify the numerical evidence and the associated workflow. Manuscript references follow the initial submission of 19 December 2026, titled *Cycle–Frequency Tradeoff of Early Branch Resolution in Five-Stage RV32I Processors: Exact Differential Prediction on FPGA and SKY130*.
+The links below identify the numerical evidence and the associated workflow. Manuscript references follow the paper structure, including the 28 December 2026 IEEE Access draft, titled *Cycle–Frequency Tradeoff of Early Branch Resolution in Five-Stage RV32I Processors: Exact Differential Prediction on FPGA and SKY130*.
 
 ## Architecture, models and methodology (Sections III–V)
 
@@ -25,7 +25,7 @@ The links below identify the numerical evidence and the associated workflow. Man
 | VI-B | Register-file availability (RF1/RF4) | [CoreMark register-file results](../experiments/coremark/results/coremark_register_file_results.csv) | [RF4 RTL](../rtl/register_file_variants/), [five RF4 capture checks](../evidence/paper/CoreMark_RF4_validation.csv), [raw archive](../evidence/paper/CoreMark_RF4_validation.zip) |
 | VI-C; Table II | CoreMark RF1: cycle counts, stalls, prediction errors and execution time | [CoreMark results](../experiments/coremark/results/coremark_iter10_results.csv) | [CoreMark materials](../experiments/coremark/), [RF1 frequencies](../evidence/paper/rf1.csv) |
 | VI-D; Table III; Fig. 4 | FPGA and Sodor prediction accuracy | [68 FPGA target captures](../evidence/paper/Embench_FPGA_validation.csv), [Sodor model comparison](../external_cores/sodor_validation/benchmark_results_all_models/predictions_summary.csv) | [Raw FPGA captures](../evidence/paper/Embench_FPGA_validation.zip), [CPU A baseline](../experiments/embench_1m/results/cpu_a_measured.csv), [M0/M1/M2 predictions](../experiments/embench_1m/results/predictions_summary.csv), [Sodor accuracy](../external_cores/sodor_validation/benchmark_results_all_models/accuracy_summary.csv) |
-| VI-D (runtime) | Python M2 and compiled Sodor C2 timing | [Runtime table](../runtime/m2_vs_verilator.csv) | [Measurement scope and verification](../runtime/) |
+| VI-D (runtime) | Python M2 and compiled Sodor C2 timing | [Runtime table](../runtime/m2_vs_verilator.csv) | [Measurement scope and verification](../runtime/), [ten-configuration normalization](../runtime/MEASUREMENT_CONTEXT.md) |
 | VI-E; Fig. 5 | Control–data hazard coupling | [Workload sensitivity log](../experiments/embench_1m/results/coupling/sensitivity.log), [pattern validation](../experiments/control_data_coupling/pattern_validation.log) | [Coupling scripts and directed case](../experiments/control_data_coupling/) |
 | VI-F; Table IV; Fig. 6 | FPGA timing, resources and CoreMark execution time | [RF1 timing/resource table](../evidence/paper/rf1.csv), [CoreMark results](../experiments/coremark/results/coremark_iter10_results.csv) | [Final report excerpts](../evidence/paper/), [earlier reports](../fpga_timing/) |
 | VI-G; Fig. 7 | Break-even operating frequency | [CoreMark results](../experiments/coremark/results/coremark_iter10_results.csv), [Embench baseline](../experiments/embench_1m/results/cpu_a_measured.csv), [Embench target counts](../evidence/paper/Embench_FPGA_validation.csv) | Apply Eq. (12), with [documented frequencies](../evidence/paper/rf1.csv) |
